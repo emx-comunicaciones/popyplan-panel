@@ -1,0 +1,4 @@
+{
+  "disabledLabels": ["sin-greptile"],
+  "ignorePatterns": "**/*.po\n**/*.mo\nlocales/*.json\nmessages/*.json\ndocs/schema.yaml\npackage-lock.json\npoetry.lock"
+}
