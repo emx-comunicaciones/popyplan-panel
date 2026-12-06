@@ -60,7 +60,17 @@ describe("middleware", () => {
       "/paraguas/:path*",
       "/plataforma/:path*",
       "/elegir-entidad",
+      "/cuenta/:path*",
     ]);
+  });
+
+  it("sin sesión, /cuenta/suscripcion?plan= va al login conservando el destino", async () => {
+    const req = new NextRequest("http://panel.test/cuenta/suscripcion?plan=organizer");
+    const res = await middleware(req);
+    expect(res.status).toBe(307);
+    expect(new URL(res.headers.get("location")!).searchParams.get("returnTo")).toBe(
+      "/cuenta/suscripcion?plan=organizer",
+    );
   });
 
   it("sin cookie de sesión, redirige al login con el destino y sin llamar al backend", async () => {

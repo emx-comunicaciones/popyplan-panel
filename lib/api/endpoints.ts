@@ -830,3 +830,23 @@ export const CRM = {
   EXPORT: (resource: "accounts" | "contacts" | "opportunities" | "activities") =>
     `/api/crm/export/${resource}/`,
 } as const;
+
+/**
+ * Suscripciones de pago (`/api/memberships/`, contrato en
+ * `popyplan/docs/superpowers/plans/2026-12-06-suscripciones-de-pago.md`).
+ * El pago se hace solo en el panel web, nunca en las apps.
+ */
+export const MEMBERSHIPS = {
+  /** `GET` público: precios de los dos planes. */
+  PLANS: "/api/memberships/plans/",
+  /** `GET` autenticado: plan, estado y permisos efectivos de la cuenta. */
+  ME: "/api/memberships/me/",
+  /**
+   * `POST {plan, success_url, cancel_url}` → `{url}` (Stripe Checkout).
+   * 409 `already_subscribed` / `exempt`; 400 si la URL no es de un origen
+   * permitido (`MEMBERSHIP_RETURN_ORIGINS`).
+   */
+  CHECKOUT: "/api/memberships/checkout/",
+  /** `POST {return_url}` → `{url}` (Customer Portal); 404 `no_customer`. */
+  PORTAL: "/api/memberships/portal/",
+} as const;

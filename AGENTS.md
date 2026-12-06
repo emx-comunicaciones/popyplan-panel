@@ -41,6 +41,14 @@ Tres áreas por rol, cada una bajo su propia ruta, más la web pública:
   Notificaciones, Nomencladores, Búsqueda del tesoro) son **solo
   `superadmin`** porque el backend las abre por `is_staff`, no por
   `PlatformRole`.
+- **`/cuenta/*`** — área personal de **cualquier** cuenta con sesión (también
+  sin roles; `resolveArea` sigue dando `sin-acceso`, el layout `app/cuenta`
+  solo exige sesión). `/cuenta/suscripcion[?plan=organizer|community_owner]`
+  (planes, estado, checkout y portal de Stripe vía `/api/memberships/`,
+  casilla de consentimiento obligatoria antes de «Suscribirme») y
+  `/cuenta/suscripcion/gracias` (sondea `/me/` cada 2 s hasta 30 s: solo el
+  webhook activa el acceso). El backend debe listar el origen del panel en
+  `MEMBERSHIP_RETURN_ORIGINS`. `returnTo` admite `/cuenta`.
 - **`/`** — sin sesión, la landing pública (`components/landing/`); con
   sesión, repartidor de áreas; con sesión sin rol de panel,
   `AppAccountScreen` («Tu cuenta es de la app»).

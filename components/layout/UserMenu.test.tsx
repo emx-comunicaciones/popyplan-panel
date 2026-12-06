@@ -28,6 +28,12 @@ function wrap(ui: ReactElement) {
 }
 
 describe("UserMenu", () => {
+  it("abierto: enlaza a Mi suscripción", async () => {
+    render(<UserMenu email="ana@alfaville.test" />);
+    await userEvent.click(screen.getByRole("button", { name: "Cuenta de ana@alfaville.test" }));
+    expect(screen.getByRole("link", { name: "Mi suscripción" })).toHaveAttribute("href", "/cuenta/suscripcion");
+  });
+
   it("cerrado: solo el botón de cuenta, con el email en su nombre accesible", () => {
     render(<UserMenu email="ana@alfaville.test" name="Ana Gómez" />);
 
