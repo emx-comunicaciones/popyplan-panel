@@ -50,17 +50,10 @@ export function formatPlanPrice(priceCents: number, currency: string, locale: st
   }).format(priceCents / 100);
 }
 
-/**
- * URLs de vuelta de Stripe. `{CHECKOUT_SESSION_ID}` es un marcador literal
- * que rellena Stripe: se manda sin codificar (va en el cuerpo JSON).
- */
+/** URLs de vuelta del TPV; el backend añade `?order=` a `success_url`. */
 export function checkoutReturnUrls(origin: string) {
   return {
-    success_url: `${origin}/cuenta/suscripcion/gracias?session_id={CHECKOUT_SESSION_ID}`,
+    success_url: `${origin}/cuenta/suscripcion/gracias`,
     cancel_url: `${origin}/cuenta/suscripcion`,
   };
-}
-
-export function portalReturnUrl(origin: string): string {
-  return `${origin}/cuenta/suscripcion`;
 }

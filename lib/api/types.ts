@@ -1602,4 +1602,21 @@ export interface MembershipMe {
   enforced: boolean;
   can_create_events: boolean;
   can_own_community: boolean;
+  /** Plan al que se pasará en la próxima renovación (bajada de plan), o `null`. */
+  pending_plan?: MembershipPlanCode | null;
+  /** `true` si el último cobro de renovación falló. */
+  last_charge_failed?: boolean;
+}
+
+/** Cuerpo de `POST /checkout/`: formulario que hay que enviar por POST al TPV de Redsys. */
+export interface MembershipCheckoutResponse {
+  redsys: {
+    url: string;
+    params: {
+      Ds_SignatureVersion: string;
+      Ds_MerchantParameters: string;
+      Ds_Signature: string;
+    };
+  };
+  order: string;
 }

@@ -44,10 +44,15 @@ Tres áreas por rol, cada una bajo su propia ruta, más la web pública:
 - **`/cuenta/*`** — área personal de **cualquier** cuenta con sesión (también
   sin roles; `resolveArea` sigue dando `sin-acceso`, el layout `app/cuenta`
   solo exige sesión). `/cuenta/suscripcion[?plan=organizer|community_owner]`
-  (planes, estado, checkout y portal de Stripe vía `/api/memberships/`,
-  casilla de consentimiento obligatoria antes de «Suscribirme») y
-  `/cuenta/suscripcion/gracias` (sondea `/me/` cada 2 s hasta 30 s: solo el
-  webhook activa el acceso). El backend debe listar el origen del panel en
+  (planes, estado y pago con Redsys vía `/api/memberships/`: el checkout
+  devuelve `{redsys:{url,params},order}` y el panel envía un formulario POST
+  oculto al TPV —solo `https://`, `lib/memberships/redsys.ts`—; gestión en la
+  propia página: cancelar con confirmación, reanudar, bajar de plan por
+  `/change-plan/`, subir de plan y «Pagar ahora con otra tarjeta» (si
+  `last_charge_failed`) por un checkout nuevo; casilla de consentimiento
+  obligatoria antes de cualquier pago; sin portal) y
+  `/cuenta/suscripcion/gracias` (sondea `/me/` cada 2 s hasta 30 s, puede llegar con `?order=`: solo la
+  notificación de Redsys activa el acceso). El backend debe listar el origen del panel en
   `MEMBERSHIP_RETURN_ORIGINS`. `returnTo` admite `/cuenta`.
 - **`/`** — sin sesión, la landing pública (`components/landing/`); con
   sesión, repartidor de áreas; con sesión sin rol de panel,
