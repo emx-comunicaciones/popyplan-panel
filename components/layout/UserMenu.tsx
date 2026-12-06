@@ -20,6 +20,7 @@
  * cabecera (viven sobre el color de marca de la entidad).
  */
 import { useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 
@@ -110,6 +111,12 @@ export function UserMenu({ email, name }: UserMenuProps) {
           <div className="my-3 border-t border-border" />
           <LanguageSwitcher labelVisible />
           <div className="my-3 border-t border-border" />
+          <Link
+            href="/cuenta/suscripcion"
+            className="mb-3 block text-sm font-medium text-primary-700 underline underline-offset-2"
+          >
+            {t("subscription")}
+          </Link>
           <LogoutButton className="w-full" />
         </div>
       ) : null}

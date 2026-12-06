@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { LogoutButton } from "@/components/LogoutButton";
@@ -7,7 +8,7 @@ import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 import { SkipLink } from "@/components/ui/SkipLink";
 
 import { LANDING_FONT_CLASS } from "./fonts";
-import { DARK_BUTTON_CLASS } from "./linkStyles";
+import { DARK_BUTTON_CLASS, QUIET_LINK_CLASS } from "./linkStyles";
 import { StoreLinks } from "./StoreLinks";
 
 /**
@@ -80,6 +81,12 @@ export function AppAccountScreen() {
             <a href="popyplan://" className={DARK_BUTTON_CLASS}>
               {t("openApp")}
             </a>
+            <Link
+              href="/cuenta/suscripcion"
+              className={QUIET_LINK_CLASS}
+            >
+              {t("subscription")}
+            </Link>
             <LogoutButton />
           </div>
         </div>

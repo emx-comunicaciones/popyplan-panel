@@ -265,5 +265,6 @@ export const config = {
     "/paraguas/:path*",
     "/plataforma/:path*",
     "/elegir-entidad",
+    "/cuenta/:path*",
   ],
 };
