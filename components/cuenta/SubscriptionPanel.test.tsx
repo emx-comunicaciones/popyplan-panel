@@ -262,14 +262,28 @@ describe("SubscriptionPanel", () => {
     expect(call?.[1].body.plan).toBe("community_owner");
   });
 
-  it("cobro fallido: aviso y «Pagar ahora con otra tarjeta» con el plan actual", async () => {
+  it("cobro fallido: aviso y «Volver a suscribirme» con el plan actual", async () => {
     mockApi({ ...COMMUNITY, status: "past_due", last_charge_failed: true }, PLANS, {
       "/api/memberships/checkout/": REDSYS_RESPONSE,
     });
     render(<SubscriptionPanel initialPlan={null} />);
     expect((await screen.findAllByText(/No hemos podido cobrar la renovación/)).length).toBeGreaterThan(0);
-    const button = screen.getByRole("button", { name: "Pagar ahora con otra tarjeta" });
+    const button = screen.getByRole("button", { name: "Volver a suscribirme" });
     expect(button).toBeDisabled();
+    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(button);
+    await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
+    const call = apiFetchMock.mock.calls.find((c) => c[0] === "/api/memberships/checkout/");
+    expect(call?.[1].body.plan).toBe("community_owner");
+  });
+
+  it("cobro fallido y baja: aviso y los planes para volver a suscribirse", async () => {
+    mockApi({ ...COMMUNITY, status: "canceled", last_charge_failed: true }, PLANS, {
+      "/api/memberships/checkout/": REDSYS_RESPONSE,
+    });
+    render(<SubscriptionPanel initialPlan={null} />);
+    expect((await screen.findAllByText(/se ha dado de baja/)).length).toBeGreaterThan(0);
+    const button = screen.getByRole("button", { name: /Suscribirme al plan Comunidad/ });
     await userEvent.click(screen.getByRole("checkbox"));
     await userEvent.click(button);
     await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));

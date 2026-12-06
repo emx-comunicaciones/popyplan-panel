@@ -5700,7 +5700,7 @@
         "renewsOn": "Active until {date}, when it renews automatically.",
         "endsOn": "Active until {date}.",
         "cancelNotice": "You have cancelled: it will not renew after that date.",
-        "chargeFailed": "We couldn't charge your renewal. Pay now with another card to keep your access."
+        "chargeFailed": "We couldn't charge your renewal, so your subscription has been cancelled. You can subscribe again whenever you want."
       },
       "plans": {
         "heading": "Choose your plan",
@@ -5727,8 +5727,8 @@
         "title": "Manage subscription",
         "working": "One moment…",
         "payNow": {
-          "description": "We couldn't charge your renewal. You can pay now with another card; your new period starts today.",
-          "button": "Pay now with another card"
+          "description": "You can subscribe again with another card; your new period starts today.",
+          "button": "Subscribe again"
         },
         "upgrade": {
           "title": "Upgrade to Community",

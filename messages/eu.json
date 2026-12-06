@@ -5700,7 +5700,7 @@
         "renewsOn": "{date} arte aktibo, orduan automatikoki berritzen da.",
         "endsOn": "{date} arte aktibo.",
         "cancelNotice": "Ezeztatu duzu: data horren ondoren ez da berrituko.",
-        "chargeFailed": "Ezin izan dugu berritzea kobratu. Ordaindu orain beste txartel batekin sarbidea ez galtzeko."
+        "chargeFailed": "Ezin izan dugu berritzea kobratu, eta zure harpidetzari baja eman zaio. Nahi duzunean harpidetu zaitezke berriro."
       },
       "plans": {
         "heading": "Aukeratu zure plana",
@@ -5727,8 +5727,8 @@
         "title": "Harpidetza kudeatu",
         "working": "Une bat…",
         "payNow": {
-          "description": "Ezin izan dugu berritzea kobratu. Orain ordain dezakezu beste txartel batekin; epe berria gaur hasiko da.",
-          "button": "Ordaindu orain beste txartel batekin"
+          "description": "Berriro harpidetu zaitezke beste txartel batekin; aldi berria gaur hasten da.",
+          "button": "Berriro harpidetu"
         },
         "upgrade": {
           "title": "Komunitate planera igo",

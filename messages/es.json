@@ -5700,7 +5700,7 @@
         "renewsOn": "Activa hasta el {date}, cuando se renueva automáticamente.",
         "endsOn": "Activa hasta el {date}.",
         "cancelNotice": "Has cancelado: no se renovará después de esa fecha.",
-        "chargeFailed": "No hemos podido cobrar la renovación. Paga ahora con otra tarjeta para no perder el acceso."
+        "chargeFailed": "No hemos podido cobrar la renovación y tu suscripción se ha dado de baja. Puedes volver a suscribirte cuando quieras."
       },
       "plans": {
         "heading": "Elige tu plan",
@@ -5727,8 +5727,8 @@
         "title": "Gestionar suscripción",
         "working": "Un momento…",
         "payNow": {
-          "description": "No hemos podido cobrar la renovación. Puedes pagar ahora con otra tarjeta; el periodo empieza hoy.",
-          "button": "Pagar ahora con otra tarjeta"
+          "description": "Puedes volver a suscribirte con otra tarjeta; el nuevo periodo empieza hoy.",
+          "button": "Volver a suscribirme"
         },
         "upgrade": {
           "title": "Subir a Comunidad",

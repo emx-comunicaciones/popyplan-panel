@@ -5700,7 +5700,7 @@
         "renewsOn": "Activa fins al {date}, quan es renova automàticament.",
         "endsOn": "Activa fins al {date}.",
         "cancelNotice": "Has cancel·lat: no es renovarà després d'aquesta data.",
-        "chargeFailed": "No hem pogut cobrar la renovació. Paga ara amb una altra targeta per no perdre l'accés."
+        "chargeFailed": "No hem pogut cobrar la renovació i la teva subscripció s'ha donat de baixa. Pots tornar a subscriure't quan vulguis."
       },
       "plans": {
         "heading": "Tria el teu pla",
@@ -5727,8 +5727,8 @@
         "title": "Gestionar la subscripció",
         "working": "Un moment…",
         "payNow": {
-          "description": "No hem pogut cobrar la renovació. Pots pagar ara amb una altra targeta; el període nou comença avui.",
-          "button": "Pagar ara amb una altra targeta"
+          "description": "Pots tornar a subscriure't amb una altra targeta; el nou període comença avui.",
+          "button": "Tornar a subscriure'm"
         },
         "upgrade": {
           "title": "Pujar a Comunitat",

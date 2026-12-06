@@ -367,9 +367,15 @@ function StatusCard({ me, subscribed, locale }: { me: MembershipMe; subscribed: 
   if (!subscribed) {
     return (
       <Card title={t("status.title")}>
-        <p className="text-[15px] text-text-base">
-          {me.status === "none" ? t("status.none") : t("status.inactive")}
-        </p>
+        {me.last_charge_failed ? (
+          <p role="alert" className="text-[15px] text-error">
+            {t("status.chargeFailed")}
+          </p>
+        ) : (
+          <p className="text-[15px] text-text-base">
+            {me.status === "none" ? t("status.none") : t("status.inactive")}
+          </p>
+        )}
       </Card>
     );
   }
