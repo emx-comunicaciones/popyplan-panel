@@ -42,7 +42,7 @@ test("sin sesión, la raíz muestra la landing y «Entrar» lleva al login", asy
     page.getByRole("heading", { level: 2, name: "Funcionalidades" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { level: 3, name: "100 % libre de alcohol y drogas" }),
+    page.getByRole("heading", { level: 3, name: "Planes saludables y seguros" }),
   ).toBeVisible();
 
   // Las insignias de tienda salen sin declarar ninguna variable de

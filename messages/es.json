@@ -419,7 +419,7 @@
   "landing": {
     "meta": {
       "title": "Popyplan · Planes sanos, gente activa",
-      "description": "Deporte, naturaleza y buena compañía. Planes y comunidades sin alcohol ni drogas, cerca de ti."
+      "description": "Planes saludables y seguros: deporte, naturaleza, cultura y buena compañía, cerca de ti."
     },
     "header": {
       "brand": "Popyplan",
@@ -433,7 +433,7 @@
     },
     "hero": {
       "title": "Planes sanos, gente activa.",
-      "subtitle": "Deporte, naturaleza y buena compañía. Sin alcohol ni drogas.",
+      "subtitle": "Planes saludables y seguros: deporte, naturaleza, cultura y buena compañía.",
       "mockupAlt": "La app de Popyplan mostrando una comunidad de deporte"
     },
     "stores": {
@@ -464,8 +464,8 @@
     },
     "values": {
       "title": "Lo que nos diferencia",
-      "cleanTitle": "100 % libre de alcohol y drogas",
-      "cleanBody": "Todos los planes y comunidades de Popyplan son sin alcohol, sin humo y sin sustancias. Aquí se viene a estar bien.",
+      "cleanTitle": "Planes saludables y seguros",
+      "cleanBody": "Deporte, naturaleza y cultura en entornos cuidados, con moderación y opciones para bloquear y reportar. Aquí se viene a estar bien.",
       "realTitle": "Gente real, planes reales",
       "realBody": "Quedadas de verdad, con asistencia por QR: nada de perfiles fantasma.",
       "privacyTitle": "Tu privacidad, primero",
@@ -706,9 +706,16 @@
         "startsAtPast": "La actividad tiene que empezar en el futuro.",
         "endsAtBeforeStartsAt": "La actividad no puede terminar antes de empezar.",
         "capacityTooLow": "El aforo mínimo es de una plaza.",
-        "communityRequired": "Una actividad solo para la comunidad necesita comunidad."
+        "communityRequired": "Una actividad solo para la comunidad necesita comunidad.",
+        "externalUrlHttps": "El enlace tiene que empezar por https://."
       },
-      "levelLabel": "Nivel"
+      "levelLabel": "Nivel",
+      "modeLabel": "Inscripción",
+      "modeSignup": "Para apuntarse",
+      "modeInfo": "Solo informativa",
+      "modeInfoHint": "Sin inscripción, aforo, lista de espera ni acompañantes: la actividad solo informa. Si ya hay gente apuntada, no se puede pasar a informativa.",
+      "externalUrlLabel": "Enlace externo (opcional)",
+      "externalUrlHint": "«Más información» o «Inscripción en otra web». Solo https://."
     },
     "asistencia": {
       "heading": "Asistencia",
@@ -733,7 +740,11 @@
       "colGuests": "Acompañantes",
       "colMark": "Marcar",
       "markAttended": "Marcar asistió",
-      "markNotAttended": "Marcar no asistió"
+      "markNotAttended": "Marcar no asistió",
+      "loadingEvent": "Cargando la actividad…",
+      "infoTitle": "Actividad informativa",
+      "infoBadge": "Informativa",
+      "infoDescription": "Esta actividad es solo informativa: no tiene inscripción, lista de asistentes ni check-in, así que aquí no hay nada que pasar."
     },
     "attendanceStatus": {
       "registered": "Inscrito",
@@ -1106,7 +1117,35 @@
       "scopeValuePlacesLabel": "Códigos INE, separados por coma",
       "scopeValueCodeLabel": "Código",
       "expandScope": "Ampliar ámbito",
-      "scopeSuccess": "{added, plural, one {Añadido # municipio} other {Añadidos # municipios}} (ámbito total: {total})."
+      "scopeSuccess": "{added, plural, one {Añadido # municipio} other {Añadidos # municipios}} (ámbito total: {total}).",
+      "directorio": {
+        "title": "Directorio del municipio",
+        "loadError": "No se pudieron cargar los ajustes del directorio.",
+        "switchLabel": "Aparecer en el directorio del municipio",
+        "statusOn": "Ahora mismo la entidad aparece en el directorio público de su municipio (si está verificada).",
+        "statusOff": "Ahora mismo la entidad no aparece en el directorio público.",
+        "shownHeading": "Se muestra públicamente:",
+        "shownName": "el nombre de la entidad",
+        "shownLogo": "el logo",
+        "shownDescription": "la descripción pública que escribas aquí",
+        "shownContact": "el contacto que rellenes aquí (web, correo y teléfono, todos opcionales)",
+        "shownPlace": "el municipio",
+        "shownActivities": "vuestras actividades abiertas a cualquiera",
+        "neverHeading": "Nunca se muestra:",
+        "neverText": "personas, comunidades ni cifras de ningún tipo.",
+        "administrationHint": "Las administraciones aparecen por defecto; puedes quitar la vuestra cuando quieras.",
+        "descriptionLabel": "Descripción pública",
+        "descriptionCount": "{count} de {max} caracteres",
+        "websiteLabel": "Web pública (https)",
+        "websiteHttps": "La web tiene que empezar por https://.",
+        "emailLabel": "Correo público",
+        "phoneLabel": "Teléfono público de la entidad",
+        "phoneHint": "El teléfono de la entidad, nunca el de una persona.",
+        "confirmTitle": "¿Aparecer en el directorio?",
+        "confirmDescription": "La entidad pasará a ser visible para cualquier persona, sin iniciar sesión: su nombre, logo, descripción, el contacto que hayas rellenado, su municipio y sus actividades abiertas. Nunca se muestran personas, comunidades ni cifras. Puedes quitarla cuando quieras.",
+        "confirmLabel": "Aparecer en el directorio",
+        "saveLabel": "Guardar directorio"
+      }
     },
     "seguimiento": {
       "heading": "Programa de seguimiento",
@@ -1812,7 +1851,7 @@
       "actividades": {
         "title": "Actividades",
         "summary": "Las actividades del periodo con sus inscritos, asistentes y responsable. Incluye las actividades que vienen cuando el periodo alcanza el futuro.",
-        "details": "La lista cubre el periodo que elijas, incluidas las actividades que aún no han empezado. La columna de responsable solo se rellena si tu rol puede ver la lista nominal; si no, muestra «—» en lugar de un nombre inventado. La entrada a la lista de asistencia solo se ofrece cuando la sección Asistencia está en tu menú: un referente ve las actividades pero sin enlace a asistencia. Los contadores de cada fila son inscritos, asistió y no asistió del periodo. Al crear o editar una actividad puedes indicar un nivel opcional (principiante, intermedio o avanzado); sin él, la actividad es para todos los niveles.",
+        "details": "La lista cubre el periodo que elijas, incluidas las actividades que aún no han empezado. La columna de responsable solo se rellena si tu rol puede ver la lista nominal; si no, muestra «—» en lugar de un nombre inventado. La entrada a la lista de asistencia solo se ofrece cuando la sección Asistencia está en tu menú: un referente ve las actividades pero sin enlace a asistencia. Los contadores de cada fila son inscritos, asistió y no asistió del periodo. Al crear o editar una actividad puedes indicar un nivel opcional (principiante, intermedio o avanzado); sin él, la actividad es para todos los niveles. Cada actividad puede ser «Para apuntarse» o «Solo informativa» (sin inscripción, aforo ni asistencia), y llevar un enlace externo https opcional. Una actividad con gente apuntada no puede pasar a informativa; en ese caso se muestra el aviso del servidor.",
         "actions": [
           "Cambiar el periodo (incluye las actividades que vienen)",
           "Filtrar por estado",
@@ -1848,7 +1887,7 @@
       "asistenciaEvento": {
         "title": "Lista de asistencia",
         "summary": "Quién se apuntó a esta actividad y quién ha venido. El check-in por QR solo funciona desde dos horas antes hasta doce después del inicio.",
-        "details": "Marcar la asistencia a mano solo es posible una vez empezada la actividad. El check-in por QR acepta el token pegado desde la app o el enlace completo «popyplan://checkin/…», y puede escanear con la cámara donde el navegador lo permite. Funciona desde dos horas antes hasta doce horas después del inicio; fuera de esa ventana se muestra el mensaje del propio backend. Un check-in repetido se muestra como aviso, no como error: no pasa nada.",
+        "details": "Marcar la asistencia a mano solo es posible una vez empezada la actividad. El check-in por QR acepta el token pegado desde la app o el enlace completo «popyplan://checkin/…», y puede escanear con la cámara donde el navegador lo permite. Funciona desde dos horas antes hasta doce horas después del inicio; fuera de esa ventana se muestra el mensaje del propio backend. Un check-in repetido se muestra como aviso, no como error: no pasa nada. Una actividad informativa no tiene lista de asistencia ni check-in: la pantalla solo lo indica.",
         "actions": [
           "Marcar «asistió» o «no asistió» a cada persona",
           "Escanear el QR que la persona muestra en su app o pegar su código"
@@ -2063,11 +2102,12 @@
       "configuracion": {
         "title": "Configuración",
         "summary": "Datos de la entidad, equipo con sus roles y referencias entre referentes y personas.",
-        "details": "Datos de la organización, ajustes de guardia, equipo y referencias de las personas, y el ámbito territorial de la entidad. La pestaña de equipo es solo para el titular: un moderador ve las referencias y los datos, pero no la lista de miembros. La mayoría de los cambios de aquí están auditados y limitados al titular, así que cualquier modificación queda trazada.",
+        "details": "Datos de la organización, ajustes de guardia, equipo y referencias de las personas, y el ámbito territorial de la entidad. La pestaña de equipo es solo para el titular: un moderador ve las referencias y los datos, pero no la lista de miembros. La mayoría de los cambios de aquí están auditados y limitados al titular, así que cualquier modificación queda trazada. El titular también decide aquí si la entidad aparece en el directorio público de su municipio: solo se muestran nombre, logo, descripción, el contacto que rellene, municipio y actividades abiertas; nunca personas, comunidades ni cifras. Encenderlo pide confirmación.",
         "actions": [
           "Dar de alta o baja a alguien del equipo (solo titular)",
           "Asignar referencias",
-          "Ajustar los datos y colores de la entidad"
+          "Ajustar los datos y colores de la entidad",
+          "Decidir si la entidad aparece en el directorio del municipio (solo titular)"
         ],
         "tips": [
           "Cambiar la persona de guardia surte efecto inmediatamente para los avisos nuevos."

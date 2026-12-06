@@ -99,6 +99,10 @@ function toCreateEventBody(orgId: number | string, fields: EventWriteFields): Re
   if (fields.capacity !== null) body.capacity = fields.capacity;
   if (fields.audience === "community" && fields.community) body.community = fields.community;
   if (fields.level) body.level = fields.level;
+  if (fields.registration_mode && fields.registration_mode !== "signup") {
+    body.registration_mode = fields.registration_mode;
+  }
+  if (fields.external_url) body.external_url = fields.external_url;
   if (fields.latitude !== null && fields.longitude !== null) {
     body.latitude = formatCoordinateForApi(fields.latitude);
     body.longitude = formatCoordinateForApi(fields.longitude);
@@ -115,6 +119,8 @@ function toUpdateEventBody(fields: EventUpdateFields): Record<string, unknown> {
   if (fields.ends_at !== undefined) body.ends_at = fields.ends_at;
   if (fields.capacity !== undefined) body.capacity = fields.capacity;
   if (fields.level !== undefined) body.level = fields.level;
+  if (fields.registration_mode !== undefined) body.registration_mode = fields.registration_mode;
+  if (fields.external_url !== undefined) body.external_url = fields.external_url;
   if (fields.latitude !== undefined && fields.longitude !== undefined) {
     body.latitude = fields.latitude !== null ? formatCoordinateForApi(fields.latitude) : null;
     body.longitude = fields.longitude !== null ? formatCoordinateForApi(fields.longitude) : null;

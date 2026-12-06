@@ -165,6 +165,20 @@ export type Organization = Omit<components["schemas"]["Organization"], "place" |
   /** Código INE de la sede (`Place.ine_code`), `null` si no la tiene. */
   place?: string | null;
   territory_kind: TerritoryKind;
+  /**
+   * Directorio público del municipio (`docs/DIRECTORIO_Y_FAVORITOS.md` §2
+   * del backend). Manual porque `types.generated.ts` aún no se ha
+   * regenerado con el esquema que los trae (`OrganizationSerializer`
+   * ya los devuelve y acepta en `PATCH`). Opcionales a propósito: un
+   * backend anterior no los manda.
+   */
+  listed_in_directory?: boolean;
+  public_description?: string;
+  /** `https://…` o vacío. */
+  public_website?: string;
+  public_email?: string;
+  /** Teléfono de la entidad, nunca de una persona (máx. 20). */
+  public_phone?: string;
 };
 
 export type OrgMembershipRole = components["schemas"]["OrgMembershipRoleEnum"];
@@ -284,7 +298,19 @@ export type EntityEventOrganizerRef = components["schemas"]["EntityEventOrganize
  * devuelve `EventDetail` (alias directo del esquema generado, sin
  * discrepancias); `POST /api/events/` también.
  */
-export type EventDetail = components["schemas"]["EventDetail"];
+export type EventDetail = components["schemas"]["EventDetail"] & {
+  /**
+   * `signup` (por defecto) o `info` (solo informativa: sin inscripción,
+   * aforo ni asistencia). Manual: el esquema generado aún no lo trae
+   * aunque `EventDetailSerializer` ya lo devuelve; opcional por si el
+   * backend es anterior (ausente = `signup`).
+   */
+  registration_mode?: RegistrationMode;
+  /** Enlace externo `https://…` o vacío; vale para los dos modos. */
+  external_url?: string;
+};
+/** `Event.registration_mode`: «Para apuntarse» o «Solo informativa». */
+export type RegistrationMode = "signup" | "info";
 export type EventAudience = components["schemas"]["Audience749Enum"];
 /**
  * Nivel de una actividad (`events.Event.level`, `docs/PANEL.md` §17.6 del
@@ -330,6 +356,14 @@ export interface EventWriteFields {
    * viaja si está presente, también `""` (para quitar el nivel).
    */
   level?: EventLevel;
+  /**
+   * `registration_mode`/`external_url` (`docs/DIRECTORIO_Y_FAVORITOS.md`
+   * §1). Al crear viajan si no son los valores por defecto; al editar,
+   * solo si cambiaron (`ActividadForm`). Con `info`, `capacity` debe ir
+   * vacío (400 si no) y el formulario no manda aforo ni acompañantes.
+   */
+  registration_mode?: RegistrationMode;
+  external_url?: string;
 }
 
 /**

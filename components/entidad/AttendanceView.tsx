@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { useAttendees } from "@/hooks/useAttendees";
 import { useCheckin } from "@/hooks/useCheckin";
+import { useEvent } from "@/hooks/useEvent";
 import { useMarkAttendance } from "@/hooks/useMarkAttendance";
 import type { Attendee } from "@/lib/api/types";
 import { errorKindText } from "@/lib/i18n/errorKindText";
@@ -301,6 +302,32 @@ function AttendeeRow({
  * check-in por QR (`POST .../checkin/`, ventana `-2h..+12h`, idempotente).
  */
 export function AttendanceView({ eventId, orgId }: AttendanceViewProps) {
+  const event = useEvent(eventId);
+  const t = useTranslations("entidad.asistencia");
+
+  // Una actividad informativa no tiene lista ni check-in: el backend
+  // responde 400 a `attendance/`, `checkin/` y `attendees/`
+  // (`docs/DIRECTORIO_Y_FAVORITOS.md` §1), así que no se piden. Hasta
+  // saber el modo no se monta nada que lo pida; si el detalle no se puede
+  // leer (403/404), se sigue con la vista de siempre (solo informa de una
+  // actividad cuando de verdad lo es).
+  if (event.isPending) {
+    return <p className="text-sm text-text-secondary">{t("loadingEvent")}</p>;
+  }
+  if (event.data?.registration_mode === "info") {
+    return (
+      <Card title={t("infoTitle")}>
+        <p className="mb-2">
+          <Badge>{t("infoBadge")}</Badge>
+        </p>
+        <p className="text-sm text-text-base">{t("infoDescription")}</p>
+      </Card>
+    );
+  }
+  return <AttendanceBody eventId={eventId} orgId={orgId} />;
+}
+
+function AttendanceBody({ eventId, orgId }: AttendanceViewProps) {
   const attendees = useAttendees(eventId);
   const t = useTranslations("entidad.asistencia");
   const tAll = useTranslations();

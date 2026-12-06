@@ -36,7 +36,7 @@ import {
   type EventMutationErrorKind,
 } from "@/hooks/useEventMutations";
 import { useSearchPlaces } from "@/hooks/usePlaces";
-import type { EventAudience, EventDetail, EventLevel } from "@/lib/api/types";
+import type { EventAudience, EventDetail, EventLevel, RegistrationMode } from "@/lib/api/types";
 import { isoToLocalInput, localInputToIso } from "@/lib/events/datetimeLocal";
 import { EVENT_LEVELS, levelLabelKey, toEventLevel } from "@/lib/events/level";
 import {
@@ -47,6 +47,7 @@ import {
   validateEventStartsAt,
 } from "@/lib/events/validation";
 import { errorKindText } from "@/lib/i18n/errorKindText";
+import { HTTPS_URL_MAX_LENGTH, isHttpsUrl } from "@/lib/net/httpsUrl";
 
 export interface ActividadFormProps {
   orgId: number | string;
@@ -178,6 +179,10 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
   );
   const originalLevel = isEditing ? toEventLevel(editing.level) : "";
   const [level, setLevel] = useState<EventLevel>(originalLevel);
+  const originalMode: RegistrationMode = isEditing ? (editing.registration_mode ?? "signup") : "signup";
+  const [mode, setMode] = useState<RegistrationMode>(originalMode);
+  const originalExternalUrl = isEditing ? (editing.external_url ?? "") : "";
+  const [externalUrl, setExternalUrl] = useState(originalExternalUrl);
   const [placeSearch, setPlaceSearch] = useState("");
   const [selectedPlace, setSelectedPlace] = useState<SelectedPlace | null>(
     initialSelectedPlace(editing),
@@ -199,7 +204,11 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
 
   const startsAtError = validateEventStartsAt(startsAtIso, originalStartsAtIso);
   const endsAtError = validateEventEndsAt(startsAtIso, endsAtIso);
-  const capacityError = validateEventCapacity(capacity);
+  const isInfo = mode === "info";
+  // Informativa: sin aforo ni acompañantes (el backend los rechaza), así
+  // que el aforo ni se valida ni se manda.
+  const capacityError = isInfo ? null : validateEventCapacity(capacity);
+  const externalUrlInvalid = !isHttpsUrl(externalUrl);
   const communityError = isEditing ? null : validateEventCommunity(audience, community);
 
   const canSubmit =
@@ -208,6 +217,7 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
     !startsAtError &&
     !endsAtError &&
     !capacityError &&
+    !externalUrlInvalid &&
     !communityError;
 
   function placeOptions(): SelectedPlace[] {
@@ -255,10 +265,12 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
           ends_at: endsAtIso || null,
           audience,
           community: audience === "community" ? community || null : null,
-          capacity: capacity.trim() ? Number(capacity) : null,
+          capacity: !isInfo && capacity.trim() ? Number(capacity) : null,
           latitude: selectedPlace?.latitude ?? null,
           longitude: selectedPlace?.longitude ?? null,
           level,
+          registration_mode: mode,
+          external_url: externalUrl.trim(),
         },
         { onSuccess: () => onDone(startsAtIso) },
       );
@@ -269,7 +281,9 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
       title,
       description,
       ends_at: endsAtIso || null,
-      capacity: capacity.trim() ? Number(capacity) : null,
+      // En informativa el aforo va vacío (también en el mismo `PATCH` que
+      // cambia el modo: el backend exige `"capacity": null`).
+      capacity: !isInfo && capacity.trim() ? Number(capacity) : null,
       latitude: selectedPlace?.latitude ?? null,
       longitude: selectedPlace?.longitude ?? null,
     };
@@ -284,6 +298,9 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
     }
     // El nivel solo viaja si cambió (`""` para volver a «todos los niveles»).
     if (level !== originalLevel) fields.level = level;
+    // Modo y enlace solo viajan si cambiaron (como el nivel).
+    if (mode !== originalMode) fields.registration_mode = mode;
+    if (externalUrl.trim() !== originalExternalUrl) fields.external_url = externalUrl.trim();
     updateEvent.mutate(
       { eventId: editing.id, ...fields },
       { onSuccess: () => onDone(startsAtIso) },
@@ -343,19 +360,78 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
             className="rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
           />
         </div>
-        <div>
-          <label htmlFor="actividad-capacity" className="mb-1 block text-sm font-medium text-text-form">
-            {t("entidad.actividadForm.capacityLabel")}
+        {isInfo ? null : (
+          <div>
+            <label htmlFor="actividad-capacity" className="mb-1 block text-sm font-medium text-text-form">
+              {t("entidad.actividadForm.capacityLabel")}
+            </label>
+            <input
+              id="actividad-capacity"
+              type="number"
+              min="1"
+              value={capacity}
+              onChange={(event) => setCapacity(event.target.value)}
+              className="w-28 rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
+            />
+          </div>
+        )}
+      </div>
+
+      <fieldset>
+        <legend className="mb-1 text-sm font-medium text-text-form">
+          {t("entidad.actividadForm.modeLabel")}
+        </legend>
+        <div className="flex flex-wrap gap-3 text-sm text-text-base">
+          <label className="flex items-center gap-1.5">
+            <input
+              type="radio"
+              name="actividad-mode"
+              value="signup"
+              checked={mode === "signup"}
+              onChange={() => setMode("signup")}
+            />
+            {t("entidad.actividadForm.modeSignup")}
           </label>
-          <input
-            id="actividad-capacity"
-            type="number"
-            min="1"
-            value={capacity}
-            onChange={(event) => setCapacity(event.target.value)}
-            className="w-28 rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
-          />
+          <label className="flex items-center gap-1.5">
+            <input
+              type="radio"
+              name="actividad-mode"
+              value="info"
+              checked={mode === "info"}
+              onChange={() => setMode("info")}
+            />
+            {t("entidad.actividadForm.modeInfo")}
+          </label>
         </div>
+        {isInfo ? (
+          <p className="mt-1 text-xs text-text-secondary">{t("entidad.actividadForm.modeInfoHint")}</p>
+        ) : null}
+      </fieldset>
+
+      <div>
+        <label htmlFor="actividad-external-url" className="mb-1 block text-sm font-medium text-text-form">
+          {t("entidad.actividadForm.externalUrlLabel")}
+        </label>
+        <input
+          id="actividad-external-url"
+          type="url"
+          inputMode="url"
+          maxLength={HTTPS_URL_MAX_LENGTH}
+          value={externalUrl}
+          onChange={(event) => setExternalUrl(event.target.value)}
+          aria-invalid={externalUrlInvalid || undefined}
+          aria-describedby="actividad-external-url-hint"
+          className="w-full rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
+        />
+        <p
+          id="actividad-external-url-hint"
+          role={externalUrlInvalid ? "alert" : undefined}
+          className={`mt-1 text-xs ${externalUrlInvalid ? "text-error" : "text-text-secondary"}`}
+        >
+          {externalUrlInvalid
+            ? t("entidad.actividadForm.errors.externalUrlHttps")
+            : t("entidad.actividadForm.externalUrlHint")}
+        </p>
       </div>
 
       <div>

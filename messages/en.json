@@ -419,7 +419,7 @@
   "landing": {
     "meta": {
       "title": "Popyplan · Healthy plans, active people",
-      "description": "Sport, nature and good company. Plans and communities with no alcohol and no drugs, near you."
+      "description": "Healthy, safe plans: sport, nature, culture and good company, near you."
     },
     "header": {
       "brand": "Popyplan",
@@ -433,7 +433,7 @@
     },
     "hero": {
       "title": "Healthy plans, active people.",
-      "subtitle": "Sport, nature and good company. No alcohol, no drugs.",
+      "subtitle": "Healthy, safe plans: sport, nature, culture and good company.",
       "mockupAlt": "The Popyplan app showing a sports community"
     },
     "stores": {
@@ -464,8 +464,8 @@
     },
     "values": {
       "title": "What makes us different",
-      "cleanTitle": "100 % free of alcohol and drugs",
-      "cleanBody": "Every plan and community on Popyplan is alcohol-free, smoke-free and substance-free. You come here to feel good.",
+      "cleanTitle": "Healthy, safe plans",
+      "cleanBody": "Sport, nature and culture in well-kept settings, with moderation and options to block and report. You come here to feel good.",
       "realTitle": "Real people, real plans",
       "realBody": "Meet-ups that really happen, with QR attendance: no ghost profiles.",
       "privacyTitle": "Your privacy first",
@@ -706,9 +706,16 @@
         "startsAtPast": "The activity must start in the future.",
         "endsAtBeforeStartsAt": "The activity cannot end before it starts.",
         "capacityTooLow": "The minimum capacity is one spot.",
-        "communityRequired": "An activity only for the community needs a community."
+        "communityRequired": "An activity only for the community needs a community.",
+        "externalUrlHttps": "The link must start with https://."
       },
-      "levelLabel": "Level"
+      "levelLabel": "Level",
+      "modeLabel": "Registration",
+      "modeSignup": "Sign-up",
+      "modeInfo": "Information only",
+      "modeInfoHint": "No sign-up, capacity, waiting list or guests: the activity only informs. It cannot become information-only once people have signed up.",
+      "externalUrlLabel": "External link (optional)",
+      "externalUrlHint": "“More information” or “Sign up on another site”. https:// only."
     },
     "asistencia": {
       "heading": "Attendance",
@@ -733,7 +740,11 @@
       "colGuests": "Guests",
       "colMark": "Mark",
       "markAttended": "Mark attended",
-      "markNotAttended": "Mark not attended"
+      "markNotAttended": "Mark not attended",
+      "loadingEvent": "Loading the activity…",
+      "infoTitle": "Information-only activity",
+      "infoBadge": "Information only",
+      "infoDescription": "This activity is information-only: it has no sign-up, attendee list or check-in, so there is nothing to record here."
     },
     "attendanceStatus": {
       "registered": "Registered",
@@ -1106,7 +1117,35 @@
       "scopeValuePlacesLabel": "INE codes, comma-separated",
       "scopeValueCodeLabel": "Code",
       "expandScope": "Expand scope",
-      "scopeSuccess": "Added {added, plural, one {# municipality} other {# municipalities}} (total scope: {total})."
+      "scopeSuccess": "Added {added, plural, one {# municipality} other {# municipalities}} (total scope: {total}).",
+      "directorio": {
+        "title": "Municipality directory",
+        "loadError": "Could not load the directory settings.",
+        "switchLabel": "Appear in the municipality directory",
+        "statusOn": "The organization currently appears in the public directory of its municipality (if verified).",
+        "statusOff": "The organization does not currently appear in the public directory.",
+        "shownHeading": "Shown publicly:",
+        "shownName": "the organization's name",
+        "shownLogo": "the logo",
+        "shownDescription": "the public description you write here",
+        "shownContact": "the contact you fill in here (website, email and phone, all optional)",
+        "shownPlace": "the municipality",
+        "shownActivities": "your activities open to anyone",
+        "neverHeading": "Never shown:",
+        "neverText": "people, communities or figures of any kind.",
+        "administrationHint": "Public administrations appear by default; you can remove yours at any time.",
+        "descriptionLabel": "Public description",
+        "descriptionCount": "{count} of {max} characters",
+        "websiteLabel": "Public website (https)",
+        "websiteHttps": "The website must start with https://.",
+        "emailLabel": "Public email",
+        "phoneLabel": "Organization's public phone",
+        "phoneHint": "The organization's phone, never a person's.",
+        "confirmTitle": "Appear in the directory?",
+        "confirmDescription": "The organization will become visible to anyone, without signing in: its name, logo, description, the contact you filled in, its municipality and its open activities. People, communities and figures are never shown. You can remove it at any time.",
+        "confirmLabel": "Appear in the directory",
+        "saveLabel": "Save directory"
+      }
     },
     "seguimiento": {
       "heading": "Tracking programme",
@@ -1812,7 +1851,7 @@
       "actividades": {
         "title": "Activities",
         "summary": "The period's activities with their sign-ups, attendees and organiser. Includes upcoming activities when the period reaches the future.",
-        "details": "The list covers the period you choose, including upcoming activities. The organiser column is only filled if your role can see the nominal list; otherwise it shows '—' rather than a guessed name. Opening the attendance sheet is only offered when the Attendance section is in your menu — a referent sees the activities but no attendance link. Counters per row are sign-ups, attended and not attended for the period. When creating or editing an activity you can set an optional level (beginner, intermediate or advanced); without it, the activity is for all levels.",
+        "details": "The list covers the period you choose, including upcoming activities. The organiser column is only filled if your role can see the nominal list; otherwise it shows '—' rather than a guessed name. Opening the attendance sheet is only offered when the Attendance section is in your menu — a referent sees the activities but no attendance link. Counters per row are sign-ups, attended and not attended for the period. When creating or editing an activity you can set an optional level (beginner, intermediate or advanced); without it, the activity is for all levels. Each activity can be “Sign-up” or “Information only” (no sign-up, capacity or attendance) and can carry an optional https external link. An activity with people signed up cannot become information-only; the server's message is shown in that case.",
         "actions": [
           "Change the period (includes upcoming activities)",
           "Filter by status",
@@ -1848,7 +1887,7 @@
       "asistenciaEvento": {
         "title": "Attendance list",
         "summary": "Who signed up for this activity and who has shown up. QR check-in only works from two hours before to twelve hours after the start.",
-        "details": "Marking attendance by hand is only possible once the activity has started. QR check-in accepts the token pasted from the app or the full 'popyplan://checkin/…' link, and can scan with the camera where the browser supports it. It works from two hours before to twelve hours after the start; outside that window the backend's own message is shown. A repeat check-in shows as a notice, not an error — nothing breaks.",
+        "details": "Marking attendance by hand is only possible once the activity has started. QR check-in accepts the token pasted from the app or the full 'popyplan://checkin/…' link, and can scan with the camera where the browser supports it. It works from two hours before to twelve hours after the start; outside that window the backend's own message is shown. A repeat check-in shows as a notice, not an error — nothing breaks. An information-only activity has no attendance list or check-in: this screen only says so.",
         "actions": [
           "Mark each person as “attended” or “did not attend”",
           "Scan the QR code shown in the person's app or paste their code"
@@ -2063,11 +2102,12 @@
       "configuracion": {
         "title": "Settings",
         "summary": "The entity's details, team with their roles, and references between referents and people.",
-        "details": "Organization details, on-call settings, team and member references, and the entity's territorial scope. The team tab is owner-only: a moderator sees references and details but not the member list. Most writes here are audited and limited to the owner, so changes are traceable to whoever made them.",
+        "details": "Organization details, on-call settings, team and member references, and the entity's territorial scope. The team tab is owner-only: a moderator sees references and details but not the member list. Most writes here are audited and limited to the owner, so changes are traceable to whoever made them. The owner also decides here whether the organization appears in the public directory of its municipality: only name, logo, description, the contact you fill in, municipality and open activities are shown; never people, communities or figures. Turning it on asks for confirmation.",
         "actions": [
           "Add or remove someone from the team (owner only)",
           "Assign references",
-          "Adjust the entity's details and colours"
+          "Adjust the entity's details and colours",
+          "Decide whether the organization appears in the municipality directory (owner only)"
         ],
         "tips": [
           "Changing who is on call takes effect immediately for new help requests."
