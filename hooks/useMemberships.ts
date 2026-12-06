@@ -2,15 +2,23 @@
 
 /**
  * Suscripciones de pago (`/api/memberships/`). Lectura de planes (público) y
- * estado propio, más las dos acciones que devuelven una URL de Stripe a la
- * que hay que redirigir al navegador (checkout y portal de cliente).
+ * estado propio, el checkout (devuelve el formulario firmado de Redsys) y las
+ * acciones de gestión (cancelar, reanudar, bajar de plan), que devuelven el
+ * mismo cuerpo que `/me/`.
  */
-import { useMutation, useQuery, type UseQueryResult } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 
 import { apiFetch } from "@/lib/api/client";
 import { MEMBERSHIPS } from "@/lib/api/endpoints";
-import type { MembershipMe, MembershipPlan, MembershipPlanCode } from "@/lib/api/types";
-import { checkoutReturnUrls, portalReturnUrl } from "@/lib/memberships/plans";
+import type {
+  MembershipCheckoutResponse,
+  MembershipMe,
+  MembershipPlan,
+  MembershipPlanCode,
+} from "@/lib/api/types";
+import { checkoutReturnUrls } from "@/lib/memberships/plans";
+
+const ME_KEY = ["memberships", "me"] as const;
 
 export function useMembershipPlans(): UseQueryResult<MembershipPlan[]> {
   return useQuery({
@@ -21,32 +29,44 @@ export function useMembershipPlans(): UseQueryResult<MembershipPlan[]> {
 
 export function useMembershipMe(options: { refetchInterval?: number | false } = {}): UseQueryResult<MembershipMe> {
   return useQuery({
-    queryKey: ["memberships", "me"],
+    queryKey: ME_KEY,
     queryFn: () => apiFetch<MembershipMe>(MEMBERSHIPS.ME),
     refetchInterval: options.refetchInterval ?? false,
   });
 }
 
-interface StripeUrl {
-  url: string;
-}
-
 export function useStartCheckout() {
   return useMutation({
     mutationFn: (plan: MembershipPlanCode) =>
-      apiFetch<StripeUrl>(MEMBERSHIPS.CHECKOUT, {
+      apiFetch<MembershipCheckoutResponse>(MEMBERSHIPS.CHECKOUT, {
         method: "POST",
         body: { plan, ...checkoutReturnUrls(window.location.origin) },
       }),
   });
 }
 
-export function useOpenPortal() {
+function useMeAction<V>(path: string, body: (variables: V) => object | undefined) {
+  const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: () =>
-      apiFetch<StripeUrl>(MEMBERSHIPS.PORTAL, {
-        method: "POST",
-        body: { return_url: portalReturnUrl(window.location.origin) },
-      }),
+    mutationFn: (variables: V) => {
+      const payload = body(variables);
+      return apiFetch<MembershipMe>(path, payload ? { method: "POST", body: payload } : { method: "POST" });
+    },
+    onSuccess: (me) => {
+      if (me && typeof me === "object") queryClient.setQueryData(ME_KEY, me);
+      else void queryClient.invalidateQueries({ queryKey: ME_KEY });
+    },
   });
+}
+
+export function useCancelSubscription() {
+  return useMeAction<void>(MEMBERSHIPS.CANCEL, () => undefined);
+}
+
+export function useResumeSubscription() {
+  return useMeAction<void>(MEMBERSHIPS.RESUME, () => undefined);
+}
+
+export function useChangePlan() {
+  return useMeAction<MembershipPlanCode>(MEMBERSHIPS.CHANGE_PLAN, (plan) => ({ plan }));
 }

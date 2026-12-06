@@ -5700,13 +5700,13 @@
         "renewsOn": "Activa hasta el {date}, cuando se renueva automáticamente.",
         "endsOn": "Activa hasta el {date}.",
         "cancelNotice": "Has cancelado: no se renovará después de esa fecha.",
-        "pastDue": "No hemos podido cobrar tu último pago. Actualiza tu método de pago para no perder el acceso."
+        "chargeFailed": "No hemos podido cobrar la renovación. Paga ahora con otra tarjeta para no perder el acceso."
       },
       "plans": {
         "heading": "Elige tu plan",
         "perMonth": "/ mes",
         "taxIncluded": "IVA incluido",
-        "cancelAnytime": "Cancela cuando quieras desde la gestión de tu suscripción.",
+        "cancelAnytime": "Cancela cuando quieras desde esta página.",
         "subscribe": "Suscribirme",
         "redirecting": "Redirigiendo…",
         "subscribeAria": "Suscribirme al plan {plan}",
@@ -5720,19 +5720,49 @@
           "description": "Sé propietario de comunidades. Incluye todo lo de Organizador."
         },
         "consent": "Acepto las condiciones de suscripción y solicito el acceso inmediato; entiendo que al empezar pierdo el derecho de desistimiento de 14 días.",
-        "consentLink": "Leer las condiciones (apartado 7)"
+        "consentLink": "Leer las condiciones (apartado 7)",
+        "cardPayment": "El pago se hace con tarjeta en el TPV seguro de Redsys; no guardamos los datos de tu tarjeta."
       },
       "manage": {
         "title": "Gestionar suscripción",
-        "description": "Cambia de plan, cancela o actualiza tu método de pago.",
-        "button": "Gestionar suscripción",
-        "opening": "Abriendo…"
+        "working": "Un momento…",
+        "payNow": {
+          "description": "No hemos podido cobrar la renovación. Puedes pagar ahora con otra tarjeta; el periodo empieza hoy.",
+          "button": "Pagar ahora con otra tarjeta"
+        },
+        "upgrade": {
+          "title": "Subir a Comunidad",
+          "description": "Se cobra ahora y el periodo se reinicia hoy. El mes de Organizador ya pagado no se devuelve.",
+          "button": "Subir a Comunidad"
+        },
+        "downgrade": {
+          "title": "Bajar a Organizador",
+          "description": "El cambio se aplica en la próxima renovación; hasta entonces mantienes Comunidad.",
+          "button": "Bajar a Organizador"
+        },
+        "pending": "Se aplicará el {date}: pasarás a {plan}.",
+        "cancel": {
+          "button": "Cancelar suscripción",
+          "confirmTitle": "¿Cancelar la suscripción?",
+          "confirmBody": "Tu acceso seguirá activo hasta el {date}. Después no se renovará ni se te cobrará más.",
+          "confirmYes": "Sí, cancelar",
+          "confirmNo": "No, mantenerla"
+        },
+        "resume": {
+          "description": "Has cancelado la suscripción: tu acceso termina el {date}. Puedes reanudarla hasta entonces.",
+          "button": "Reanudar suscripción"
+        }
       },
       "notices": {
         "alreadySubscribed": "Ya tienes una suscripción activa. Puedes cambiarla o cancelarla desde aquí.",
         "checkoutError": "No hemos podido iniciar el pago. Inténtalo de nuevo en un momento.",
-        "portalError": "No hemos podido abrir la gestión de la suscripción. Inténtalo de nuevo en un momento.",
-        "noCustomer": "Todavía no has pagado ninguna suscripción, así que no hay nada que gestionar."
+        "notConfigured": "El pago con tarjeta no está disponible ahora mismo. Inténtalo más tarde.",
+        "actionError": "No hemos podido completar el cambio. Inténtalo de nuevo en un momento.",
+        "noSubscription": "No tienes ninguna suscripción activa que gestionar.",
+        "alreadyCanceled": "Tu suscripción ya estaba cancelada.",
+        "notCanceled": "Tu suscripción no estaba cancelada.",
+        "samePlan": "Ya tienes ese plan.",
+        "upgradeRequiresPayment": "Para subir de plan hay que pagar el plan nuevo: usa el botón «Subir a Comunidad»."
       },
       "gracias": {
         "title": "Gracias",

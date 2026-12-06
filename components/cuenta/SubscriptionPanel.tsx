@@ -2,15 +2,23 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { ApiError } from "@/lib/api/client";
 import type { MembershipMe, MembershipPlan, MembershipPlanCode } from "@/lib/api/types";
-import { useMembershipMe, useMembershipPlans, useOpenPortal, useStartCheckout } from "@/hooks/useMemberships";
-import { hardNavigate } from "@/lib/navigation/hardNavigate";
+import {
+  useCancelSubscription,
+  useChangePlan,
+  useMembershipMe,
+  useMembershipPlans,
+  useResumeSubscription,
+  useStartCheckout,
+} from "@/hooks/useMemberships";
 import { FALLBACK_PLANS, formatPlanPrice, hasActiveSubscription } from "@/lib/memberships/plans";
+import { submitRedsysForm } from "@/lib/memberships/redsys";
 
 function bodyCode(error: unknown): string | undefined {
   if (error instanceof ApiError && error.body && typeof error.body === "object") {
@@ -20,65 +28,126 @@ function bodyCode(error: unknown): string | undefined {
   return undefined;
 }
 
-/** Solo se sigue una URL https (la de Stripe); cualquier otra cosa es un fallo. */
-function isHttpsUrl(value: unknown): value is string {
-  return typeof value === "string" && value.startsWith("https://");
-}
-
 const TERMS_URL = "https://popyplan.com/terms";
 
-type Notice = "alreadySubscribed" | "checkoutError" | "portalError" | "noCustomer" | "exempt" | null;
+type Notice =
+  | "alreadySubscribed"
+  | "checkoutError"
+  | "notConfigured"
+  | "actionError"
+  | "noSubscription"
+  | "alreadyCanceled"
+  | "notCanceled"
+  | "samePlan"
+  | "upgradeRequiresPayment"
+  | "exempt"
+  | null;
+
+const CONFLICT_NOTICES: Record<string, Notice> = {
+  already_subscribed: "alreadySubscribed",
+  exempt: "exempt",
+  no_subscription: "noSubscription",
+  already_canceled: "alreadyCanceled",
+  not_canceled: "notCanceled",
+  same_plan: "samePlan",
+  upgrade_requires_payment: "upgradeRequiresPayment",
+};
+
+function formatDate(value: string | null | undefined, locale: string): string | null {
+  return value ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(value)) : null;
+}
+
+function ConsentCheckbox({ accepted, onChange }: { accepted: boolean; onChange: (value: boolean) => void }) {
+  const t = useTranslations("cuenta.suscripcion");
+  return (
+    <label className="flex items-start gap-2 text-[15px] text-text-base">
+      <input
+        type="checkbox"
+        required
+        checked={accepted}
+        onChange={(event) => onChange(event.target.checked)}
+        className="mt-1 h-4 w-4 shrink-0"
+      />
+      <span>
+        {t("plans.consent")}{" "}
+        <a
+          href={TERMS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-primary-700 underline underline-offset-2"
+        >
+          {t("plans.consentLink")}
+        </a>
+      </span>
+    </label>
+  );
+}
 
 export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlanCode | null }) {
   const t = useTranslations("cuenta.suscripcion");
   const locale = useLocale();
+  const queryClient = useQueryClient();
   const meQuery = useMembershipMe();
   const plansQuery = useMembershipPlans();
   const checkout = useStartCheckout();
-  const portal = useOpenPortal();
+  const cancel = useCancelSubscription();
+  const resume = useResumeSubscription();
+  const changePlan = useChangePlan();
   const [notice, setNotice] = useState<Notice>(null);
   const [redirecting, setRedirecting] = useState(false);
   const [accepted, setAccepted] = useState(false);
+  const [confirmingCancel, setConfirmingCancel] = useState(false);
 
   const plans: MembershipPlan[] = plansQuery.data && plansQuery.data.length > 0 ? plansQuery.data : FALLBACK_PLANS;
   const me = meQuery.data;
   const subscribed = hasActiveSubscription(me);
-  const busy = checkout.isPending || portal.isPending || redirecting;
+  const busy =
+    checkout.isPending || cancel.isPending || resume.isPending || changePlan.isPending || redirecting;
 
-  function follow(url: unknown, failure: Notice) {
-    if (isHttpsUrl(url)) {
-      setRedirecting(true);
-      hardNavigate(url);
+  function handleError(error: unknown, fallback: Notice) {
+    const code = bodyCode(error);
+    if (error instanceof ApiError && error.status === 409 && code && CONFLICT_NOTICES[code]) {
+      setNotice(CONFLICT_NOTICES[code]);
+      // El estado que vemos ya no es el real: se vuelve a pedir.
+      void queryClient.invalidateQueries({ queryKey: ["memberships", "me"] });
+    } else if (error instanceof ApiError && error.status === 503 && code === "not_configured") {
+      setNotice("notConfigured");
     } else {
-      setNotice(failure);
+      setNotice(fallback);
     }
   }
 
-  function subscribe(plan: MembershipPlanCode) {
+  function pay(plan: MembershipPlanCode) {
     if (!accepted) return;
     setNotice(null);
     checkout.mutate(plan, {
-      onSuccess: (data) => follow(data?.url, "checkoutError"),
+      onSuccess: (data) => {
+        if (submitRedsysForm(data?.redsys)) setRedirecting(true);
+        else setNotice("checkoutError");
+      },
+      onError: (error) => handleError(error, "checkoutError"),
+    });
+  }
+
+  function doCancel() {
+    setNotice(null);
+    cancel.mutate(undefined, {
+      onSuccess: () => setConfirmingCancel(false),
       onError: (error) => {
-        const code = bodyCode(error);
-        if (error instanceof ApiError && error.status === 409 && code === "already_subscribed") {
-          setNotice("alreadySubscribed");
-        } else if (error instanceof ApiError && error.status === 409 && code === "exempt") {
-          setNotice("exempt");
-        } else {
-          setNotice("checkoutError");
-        }
+        setConfirmingCancel(false);
+        handleError(error, "actionError");
       },
     });
   }
 
-  function manage() {
+  function doResume() {
     setNotice(null);
-    portal.mutate(undefined, {
-      onSuccess: (data) => follow(data?.url, "portalError"),
-      onError: (error) =>
-        setNotice(error instanceof ApiError && error.status === 404 && bodyCode(error) === "no_customer" ? "noCustomer" : "portalError"),
-    });
+    resume.mutate(undefined, { onError: (error) => handleError(error, "actionError") });
+  }
+
+  function doDowngrade() {
+    setNotice(null);
+    changePlan.mutate("organizer", { onError: (error) => handleError(error, "actionError") });
   }
 
   if (meQuery.isPending) {
@@ -98,7 +167,8 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
   }
 
   const exempt = me?.exempt === true || notice === "exempt";
-  const showManage = !exempt && (subscribed || notice === "alreadySubscribed");
+  const showManage = !exempt && subscribed && !!me;
+  const noticeIsError = notice !== null && notice !== "alreadySubscribed";
 
   return (
     <div className="flex flex-col gap-4">
@@ -110,29 +180,32 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
 
       {me && !exempt ? <StatusCard me={me} subscribed={subscribed} locale={locale} /> : null}
 
-      {notice === "alreadySubscribed" ? (
-        <p role="status" className="text-[15px] text-text-base">
-          {t("notices.alreadySubscribed")}
-        </p>
-      ) : null}
-      {notice === "checkoutError" || notice === "portalError" ? (
-        <p role="alert" className="text-[15px] text-error">
+      {notice && notice !== "exempt" ? (
+        <p role={noticeIsError ? "alert" : "status"} className={`text-[15px] ${noticeIsError ? "text-error" : "text-text-base"}`}>
           {t(`notices.${notice}`)}
         </p>
       ) : null}
-      {notice === "noCustomer" ? (
-        <p role="alert" className="text-[15px] text-error">
-          {t("notices.noCustomer")}
-        </p>
-      ) : null}
 
-      {showManage ? (
-        <Card title={t("manage.title")}>
-          <p className="mb-3 text-[15px] text-text-base">{t("manage.description")}</p>
-          <Button onClick={manage} disabled={busy}>
-            {portal.isPending || redirecting ? t("manage.opening") : t("manage.button")}
-          </Button>
-        </Card>
+      {showManage && me ? (
+        <ManageCard
+          me={me}
+          locale={locale}
+          busy={busy}
+          accepted={accepted}
+          onAcceptedChange={setAccepted}
+          confirmingCancel={confirmingCancel}
+          onAskCancel={() => setConfirmingCancel(true)}
+          onKeep={() => setConfirmingCancel(false)}
+          onCancel={doCancel}
+          onResume={doResume}
+          onDowngrade={doDowngrade}
+          onPay={pay}
+          cancelling={cancel.isPending}
+          resuming={resume.isPending}
+          changing={changePlan.isPending}
+          paying={checkout.isPending || redirecting}
+          payingPlan={checkout.variables}
+        />
       ) : null}
 
       {!exempt && !subscribed ? (
@@ -140,26 +213,7 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
           <h2 id="plans-heading" className="text-base font-semibold text-text-base">
             {t("plans.heading")}
           </h2>
-          <label className="flex items-start gap-2 text-[15px] text-text-base">
-            <input
-              type="checkbox"
-              required
-              checked={accepted}
-              onChange={(event) => setAccepted(event.target.checked)}
-              className="mt-1 h-4 w-4 shrink-0"
-            />
-            <span>
-              {t("plans.consent")}{" "}
-              <a
-                href={TERMS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-primary-700 underline underline-offset-2"
-              >
-                {t("plans.consentLink")}
-              </a>
-            </span>
-          </label>
+          <ConsentCheckbox accepted={accepted} onChange={setAccepted} />
           <div className="grid gap-3 sm:grid-cols-2">
             {plans.map((plan) => {
               const selected = initialPlan === plan.code;
@@ -183,7 +237,7 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
                   <Button
                     className="mt-3 w-full"
                     variant={selected ? "primary" : "secondary"}
-                    onClick={() => subscribe(plan.code)}
+                    onClick={() => pay(plan.code)}
                     disabled={busy || !accepted}
                     aria-label={t("plans.subscribeAria", { plan: t(`plans.${plan.code}.name`) })}
                   >
@@ -193,10 +247,118 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
               );
             })}
           </div>
+          <p className="text-xs text-text-secondary">{t("plans.cardPayment")}</p>
           <p className="text-xs text-text-secondary">{t("plans.cancelAnytime")}</p>
         </section>
       ) : null}
     </div>
+  );
+}
+
+interface ManageCardProps {
+  me: MembershipMe;
+  locale: string;
+  busy: boolean;
+  accepted: boolean;
+  onAcceptedChange: (value: boolean) => void;
+  confirmingCancel: boolean;
+  onAskCancel: () => void;
+  onKeep: () => void;
+  onCancel: () => void;
+  onResume: () => void;
+  onDowngrade: () => void;
+  onPay: (plan: MembershipPlanCode) => void;
+  cancelling: boolean;
+  resuming: boolean;
+  changing: boolean;
+  paying: boolean;
+  payingPlan: MembershipPlanCode | undefined;
+}
+
+function ManageCard(props: ManageCardProps) {
+  const { me, locale, busy, accepted, confirmingCancel } = props;
+  const t = useTranslations("cuenta.suscripcion");
+  const date = formatDate(me.current_period_end, locale) ?? "";
+  const plan = me.plan === "none" ? null : me.plan;
+  const failed = me.last_charge_failed === true;
+  const canUpgrade = plan === "organizer";
+  const canDowngrade = plan === "community_owner" && !me.pending_plan;
+  const needsConsent = failed || canUpgrade;
+  const upgradeWorking = props.paying && props.payingPlan === "community_owner";
+  const payNowWorking = props.paying && props.payingPlan === plan;
+
+  return (
+    <Card title={t("manage.title")}>
+      <div className="flex flex-col gap-4">
+        {needsConsent ? <ConsentCheckbox accepted={accepted} onChange={props.onAcceptedChange} /> : null}
+
+        {failed && plan ? (
+          <div className="flex flex-col gap-2">
+            <p className="text-[15px] text-text-base">{t("manage.payNow.description")}</p>
+            <Button className="w-full sm:w-auto sm:self-start" onClick={() => props.onPay(plan)} disabled={busy || !accepted}>
+              {payNowWorking ? t("plans.redirecting") : t("manage.payNow.button")}
+            </Button>
+          </div>
+        ) : null}
+
+        {canUpgrade ? (
+          <div className="flex flex-col gap-2">
+            <p className="text-[15px] font-medium text-text-base">{t("manage.upgrade.title")}</p>
+            <p className="text-[15px] text-text-base">{t("manage.upgrade.description")}</p>
+            <Button
+              variant="secondary"
+              className="w-full sm:w-auto sm:self-start"
+              onClick={() => props.onPay("community_owner")}
+              disabled={busy || !accepted}
+            >
+              {upgradeWorking ? t("plans.redirecting") : t("manage.upgrade.button")}
+            </Button>
+          </div>
+        ) : null}
+
+        {canDowngrade ? (
+          <div className="flex flex-col gap-2">
+            <p className="text-[15px] font-medium text-text-base">{t("manage.downgrade.title")}</p>
+            <p className="text-[15px] text-text-base">{t("manage.downgrade.description")}</p>
+            <Button variant="secondary" className="w-full sm:w-auto sm:self-start" onClick={props.onDowngrade} disabled={busy}>
+              {props.changing ? t("manage.working") : t("manage.downgrade.button")}
+            </Button>
+          </div>
+        ) : null}
+
+        {plan === "community_owner" && me.pending_plan ? (
+          <p role="status" className="text-[15px] text-text-base">
+            {t("manage.pending", { date, plan: t(`plans.${me.pending_plan}.name`) })}
+          </p>
+        ) : null}
+
+        {me.cancel_at_period_end ? (
+          <div className="flex flex-col gap-2">
+            <p className="text-[15px] text-text-base">{t("manage.resume.description", { date })}</p>
+            <Button className="w-full sm:w-auto sm:self-start" onClick={props.onResume} disabled={busy}>
+              {props.resuming ? t("manage.working") : t("manage.resume.button")}
+            </Button>
+          </div>
+        ) : confirmingCancel ? (
+          <div role="group" aria-label={t("manage.cancel.confirmTitle")} className="flex flex-col gap-2 rounded-lg border border-border p-3">
+            <p className="text-[15px] font-medium text-text-base">{t("manage.cancel.confirmTitle")}</p>
+            <p className="text-[15px] text-text-base">{t("manage.cancel.confirmBody", { date })}</p>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button variant="danger" onClick={props.onCancel} disabled={busy}>
+                {props.cancelling ? t("manage.working") : t("manage.cancel.confirmYes")}
+              </Button>
+              <Button variant="secondary" onClick={props.onKeep} disabled={busy}>
+                {t("manage.cancel.confirmNo")}
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <Button variant="secondary" className="w-full sm:w-auto sm:self-start" onClick={props.onAskCancel} disabled={busy}>
+            {t("manage.cancel.button")}
+          </Button>
+        )}
+      </div>
+    </Card>
   );
 }
 
@@ -211,16 +373,14 @@ function StatusCard({ me, subscribed, locale }: { me: MembershipMe; subscribed: 
       </Card>
     );
   }
-  const date = me.current_period_end
-    ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(me.current_period_end))
-    : null;
+  const date = formatDate(me.current_period_end, locale);
   const plan = me.plan === "none" ? null : t(`plans.${me.plan}.name`);
   return (
     <Card title={t("status.title")}>
       <p className="text-[15px] font-semibold text-text-base">{t("status.currentPlan", { plan: plan ?? "" })}</p>
-      {me.status === "past_due" ? (
+      {me.last_charge_failed ? (
         <p role="alert" className="mt-1 text-[15px] text-error">
-          {t("status.pastDue")}
+          {t("status.chargeFailed")}
         </p>
       ) : null}
       {date ? (

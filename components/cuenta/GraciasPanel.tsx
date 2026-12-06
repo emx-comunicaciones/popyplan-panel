@@ -11,7 +11,7 @@ export const POLL_INTERVAL_MS = 2000;
 export const POLL_TIMEOUT_MS = 30000;
 
 /**
- * Vuelta de Stripe Checkout. El acceso solo lo activa el webhook del
+ * Vuelta del TPV de Redsys (puede venir con `?order=`). El acceso solo lo da la notificación del
  * backend (no el redirect), así que se consulta `/me/` cada 2 s, hasta 30 s,
  * hasta ver la suscripción activa.
  */

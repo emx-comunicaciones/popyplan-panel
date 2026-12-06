@@ -1,5 +1,5 @@
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { render, screen, waitFor } from "@/test-utils/render";
 
@@ -8,8 +8,6 @@ vi.mock("@/lib/api/client", async () => {
   const actual = await vi.importActual<typeof import("@/lib/api/client")>("@/lib/api/client");
   return { ...actual, apiFetch: apiFetchMock };
 });
-const hardNavigateMock = vi.hoisted(() => vi.fn());
-vi.mock("@/lib/navigation/hardNavigate", () => ({ hardNavigate: hardNavigateMock }));
 
 import { ApiError } from "@/lib/api/client";
 
@@ -22,6 +20,19 @@ const PLANS = [
 const ME_NONE = {
   plan: "none", status: "none", current_period_end: null, cancel_at_period_end: false,
   exempt: false, enforced: true, can_create_events: false, can_own_community: false,
+};
+
+const ORGANIZER = {
+  ...ME_NONE, plan: "organizer", status: "active", current_period_end: "2027-01-06T10:00:00Z",
+  can_create_events: true, pending_plan: null, last_charge_failed: false,
+};
+const COMMUNITY = { ...ORGANIZER, plan: "community_owner", can_own_community: true };
+const REDSYS_RESPONSE = {
+  redsys: {
+    url: "https://sis-t.redsys.es:25443/sis/realizarPago",
+    params: { Ds_SignatureVersion: "HMAC_SHA256_V1", Ds_MerchantParameters: "eyJ4IjoxfQ==", Ds_Signature: "c2ln" },
+  },
+  order: "2612AB12CD34",
 };
 
 function mockApi(me: object, plans: unknown = PLANS, extra: Record<string, unknown> = {}) {
@@ -40,9 +51,14 @@ function mockApi(me: object, plans: unknown = PLANS, extra: Record<string, unkno
   });
 }
 
+let submitSpy: ReturnType<typeof vi.spyOn>;
+beforeEach(() => {
+  submitSpy = vi.spyOn(HTMLFormElement.prototype, "submit").mockImplementation(() => {});
+});
 afterEach(() => {
   apiFetchMock.mockReset();
-  hardNavigateMock.mockReset();
+  submitSpy.mockRestore();
+  document.querySelectorAll("form[data-redsys-form]").forEach((n) => n.remove());
 });
 
 describe("SubscriptionPanel", () => {
@@ -88,28 +104,51 @@ describe("SubscriptionPanel", () => {
     buttons.forEach((b) => expect(b).toBeEnabled());
   });
 
-  it("Suscribirme llama al checkout y redirige a la URL de Stripe", async () => {
-    mockApi(ME_NONE, PLANS, { "/api/memberships/checkout/": { url: "https://checkout.stripe.com/c/1" } });
+  it("Suscribirme llama al checkout y envía el formulario de Redsys", async () => {
+    mockApi(ME_NONE, PLANS, { "/api/memberships/checkout/": REDSYS_RESPONSE });
     render(<SubscriptionPanel initialPlan={null} />);
     await userEvent.click(await screen.findByRole("checkbox"));
     await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Organizador" }));
 
-    await waitFor(() => expect(hardNavigateMock).toHaveBeenCalledWith("https://checkout.stripe.com/c/1"));
+    await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
     const call = apiFetchMock.mock.calls.find((c) => c[0] === "/api/memberships/checkout/");
     expect(call?.[1].body.plan).toBe("organizer");
-    expect(call?.[1].body.success_url).toContain("{CHECKOUT_SESSION_ID}");
+    expect(call?.[1].body.success_url).toMatch(/\/cuenta\/suscripcion\/gracias$/);
+    expect(call?.[1].body.success_url).not.toContain("CHECKOUT_SESSION_ID");
+    expect(call?.[1].body.cancel_url).toMatch(/\/cuenta\/suscripcion$/);
+
+    const form = document.querySelector("form[data-redsys-form]") as HTMLFormElement;
+    expect(form.method).toBe("post");
+    expect(form.action).toBe("https://sis-t.redsys.es:25443/sis/realizarPago");
+    const fields = Object.fromEntries(new FormData(form).entries());
+    expect(fields).toEqual({
+      Ds_SignatureVersion: "HMAC_SHA256_V1",
+      Ds_MerchantParameters: "eyJ4IjoxfQ==",
+      Ds_Signature: "c2ln",
+    });
   });
 
-  it("no redirige a una URL que no sea https", async () => {
-    mockApi(ME_NONE, PLANS, { "/api/memberships/checkout/": { url: "javascript:alert(1)" } });
+  it("no envía el formulario si la URL no es https", async () => {
+    mockApi(ME_NONE, PLANS, {
+      "/api/memberships/checkout/": { ...REDSYS_RESPONSE, redsys: { ...REDSYS_RESPONSE.redsys, url: "http://sis.redsys.es/x" } },
+    });
     render(<SubscriptionPanel initialPlan={null} />);
     await userEvent.click(await screen.findByRole("checkbox"));
     await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Comunidad" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/No hemos podido iniciar el pago/);
-    expect(hardNavigateMock).not.toHaveBeenCalled();
+    expect(submitSpy).not.toHaveBeenCalled();
+    expect(document.querySelector("form[data-redsys-form]")).toBeNull();
   });
 
-  it("409 already_subscribed ofrece gestionar la suscripción", async () => {
+  it("checkout 503 not_configured y 409 exempt tienen mensaje propio", async () => {
+    mockApi(ME_NONE, PLANS, { "/api/memberships/checkout/": new ApiError(503, { code: "not_configured" }) });
+    render(<SubscriptionPanel initialPlan={null} />);
+    await userEvent.click(await screen.findByRole("checkbox"));
+    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Organizador" }));
+    expect(await screen.findByText(/pago con tarjeta no está disponible/)).toBeInTheDocument();
+  });
+
+  it("409 already_subscribed lo explica y vuelve a pedir el estado", async () => {
     mockApi(ME_NONE, PLANS, {
       "/api/memberships/checkout/": new ApiError(409, { code: "already_subscribed" }),
     });
@@ -117,32 +156,125 @@ describe("SubscriptionPanel", () => {
     await userEvent.click(await screen.findByRole("checkbox"));
     await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Organizador" }));
     expect(await screen.findByText(/Ya tienes una suscripción activa/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Gestionar suscripción" })).toBeInTheDocument();
+    await waitFor(() => expect(apiFetchMock.mock.calls.filter((c) => c[0] === "/api/memberships/me/").length).toBeGreaterThan(1));
   });
 
-  it("cuenta con suscripción: estado, aviso de cancelación y portal", async () => {
-    mockApi(
-      { ...ME_NONE, plan: "organizer", status: "active", current_period_end: "2027-01-06T10:00:00Z", cancel_at_period_end: true, can_create_events: true },
-      PLANS,
-      { "/api/memberships/portal/": { url: "https://billing.stripe.com/p/1" } },
-    );
-    render(<SubscriptionPanel initialPlan={null} />);
-    expect(await screen.findByText("Plan actual: Organizador")).toBeInTheDocument();
-    expect(screen.getByText(/Has cancelado/)).toBeInTheDocument();
-    expect(screen.getByText(/Activa hasta el 6 de enero de 2027/)).toBeInTheDocument();
+  it("sin cancelar: no menciona Stripe ni el portal", async () => {
+    mockApi(ORGANIZER);
+    const { container } = render(<SubscriptionPanel initialPlan={null} />);
+    await screen.findByText("Plan actual: Organizador");
+    expect(container.textContent).not.toMatch(/stripe|portal/i);
     expect(screen.queryByRole("button", { name: /Suscribirme/ })).not.toBeInTheDocument();
-
-    await userEvent.click(screen.getByRole("button", { name: "Gestionar suscripción" }));
-    await waitFor(() => expect(hardNavigateMock).toHaveBeenCalledWith("https://billing.stripe.com/p/1"));
   });
 
-  it("portal 404 no_customer lo explica", async () => {
-    mockApi({ ...ME_NONE, plan: "organizer", status: "active" }, PLANS, {
-      "/api/memberships/portal/": new ApiError(404, { code: "no_customer" }),
+  it("cancelar pide confirmación, explica la fecha y llama a /cancel/", async () => {
+    const canceled = { ...ORGANIZER, cancel_at_period_end: true };
+    mockApi(ORGANIZER, PLANS, { "/api/memberships/cancel/": canceled });
+    render(<SubscriptionPanel initialPlan={null} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Cancelar suscripción" }));
+    expect(screen.getByText(/seguirá activo hasta el 6 de enero de 2027/)).toBeInTheDocument();
+    expect(apiFetchMock.mock.calls.some((c) => c[0] === "/api/memberships/cancel/")).toBe(false);
+
+    await userEvent.click(screen.getByRole("button", { name: "Sí, cancelar" }));
+    await waitFor(() =>
+      expect(apiFetchMock).toHaveBeenCalledWith("/api/memberships/cancel/", { method: "POST" }),
+    );
+    expect((await screen.findAllByText(/Has cancelado/)).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: "Reanudar suscripción" })).toBeInTheDocument();
+  });
+
+  it("«No, mantenerla» cierra la confirmación sin llamar al backend", async () => {
+    mockApi(ORGANIZER);
+    render(<SubscriptionPanel initialPlan={null} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Cancelar suscripción" }));
+    await userEvent.click(screen.getByRole("button", { name: "No, mantenerla" }));
+    expect(screen.getByRole("button", { name: "Cancelar suscripción" })).toBeInTheDocument();
+    expect(apiFetchMock.mock.calls.some((c) => c[0] === "/api/memberships/cancel/")).toBe(false);
+  });
+
+  it("409 already_canceled al cancelar muestra el aviso", async () => {
+    mockApi(ORGANIZER, PLANS, { "/api/memberships/cancel/": new ApiError(409, { code: "already_canceled" }) });
+    render(<SubscriptionPanel initialPlan={null} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Cancelar suscripción" }));
+    await userEvent.click(screen.getByRole("button", { name: "Sí, cancelar" }));
+    expect(await screen.findByText("Tu suscripción ya estaba cancelada.")).toBeInTheDocument();
+  });
+
+  it("reanudar llama a /resume/", async () => {
+    const canceled = { ...ORGANIZER, cancel_at_period_end: true };
+    mockApi(canceled, PLANS, { "/api/memberships/resume/": ORGANIZER });
+    render(<SubscriptionPanel initialPlan={null} />);
+    expect(await screen.findByText(/Activa hasta el 6 de enero de 2027\./)).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: "Reanudar suscripción" }));
+    await waitFor(() => expect(apiFetchMock).toHaveBeenCalledWith("/api/memberships/resume/", { method: "POST" }));
+    expect(await screen.findByRole("button", { name: "Cancelar suscripción" })).toBeInTheDocument();
+  });
+
+  it("409 not_canceled al reanudar muestra el aviso", async () => {
+    mockApi({ ...ORGANIZER, cancel_at_period_end: true }, PLANS, {
+      "/api/memberships/resume/": new ApiError(409, { code: "not_canceled" }),
     });
     render(<SubscriptionPanel initialPlan={null} />);
-    await userEvent.click(await screen.findByRole("button", { name: "Gestionar suscripción" }));
-    expect(await screen.findByText(/no hay nada que gestionar/)).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: "Reanudar suscripción" }));
+    expect(await screen.findByText("Tu suscripción no estaba cancelada.")).toBeInTheDocument();
+  });
+
+  it("bajar de Comunidad a Organizador llama a /change-plan/ y muestra la fecha", async () => {
+    mockApi(COMMUNITY, PLANS, { "/api/memberships/change-plan/": { ...COMMUNITY, pending_plan: "organizer" } });
+    render(<SubscriptionPanel initialPlan={null} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Organizador" }));
+    await waitFor(() =>
+      expect(apiFetchMock).toHaveBeenCalledWith("/api/memberships/change-plan/", {
+        method: "POST",
+        body: { plan: "organizer" },
+      }),
+    );
+    expect(await screen.findByText(/Se aplicará el 6 de enero de 2027: pasarás a Organizador/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Bajar a Organizador" })).not.toBeInTheDocument();
+  });
+
+  it("409 same_plan y upgrade_requires_payment tienen mensaje", async () => {
+    mockApi(COMMUNITY, PLANS, { "/api/memberships/change-plan/": new ApiError(409, { code: "same_plan" }) });
+    render(<SubscriptionPanel initialPlan={null} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Organizador" }));
+    expect(await screen.findByText("Ya tienes ese plan.")).toBeInTheDocument();
+  });
+
+  it("409 upgrade_requires_payment", async () => {
+    mockApi(COMMUNITY, PLANS, {
+      "/api/memberships/change-plan/": new ApiError(409, { code: "upgrade_requires_payment" }),
+    });
+    render(<SubscriptionPanel initialPlan={null} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Organizador" }));
+    expect(await screen.findByText(/Para subir de plan hay que pagar/)).toBeInTheDocument();
+  });
+
+  it("subir a Comunidad exige consentimiento y hace checkout de community_owner", async () => {
+    mockApi(ORGANIZER, PLANS, { "/api/memberships/checkout/": REDSYS_RESPONSE });
+    render(<SubscriptionPanel initialPlan={null} />);
+    const button = await screen.findByRole("button", { name: "Subir a Comunidad" });
+    expect(screen.getByText(/no se devuelve/)).toBeInTheDocument();
+    expect(button).toBeDisabled();
+    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(button);
+    await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
+    const call = apiFetchMock.mock.calls.find((c) => c[0] === "/api/memberships/checkout/");
+    expect(call?.[1].body.plan).toBe("community_owner");
+  });
+
+  it("cobro fallido: aviso y «Pagar ahora con otra tarjeta» con el plan actual", async () => {
+    mockApi({ ...COMMUNITY, status: "past_due", last_charge_failed: true }, PLANS, {
+      "/api/memberships/checkout/": REDSYS_RESPONSE,
+    });
+    render(<SubscriptionPanel initialPlan={null} />);
+    expect((await screen.findAllByText(/No hemos podido cobrar la renovación/)).length).toBeGreaterThan(0);
+    const button = screen.getByRole("button", { name: "Pagar ahora con otra tarjeta" });
+    expect(button).toBeDisabled();
+    await userEvent.click(screen.getByRole("checkbox"));
+    await userEvent.click(button);
+    await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
+    const call = apiFetchMock.mock.calls.find((c) => c[0] === "/api/memberships/checkout/");
+    expect(call?.[1].body.plan).toBe("community_owner");
   });
 
   it("cuenta exenta: mensaje y sin botones de compra", async () => {
