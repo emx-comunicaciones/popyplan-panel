@@ -50,7 +50,8 @@
   },
   "account": {
     "title": "Compte",
-    "open": "Compte de {email}"
+    "open": "Compte de {email}",
+    "subscription": "La meva subscripció"
   },
   "language": {
     "title": "Idioma",
@@ -152,6 +153,10 @@
     },
     "footer": {
       "accessibility": "Accessibilitat"
+    },
+    "cuenta": {
+      "brand": "Popyplan · El meu compte",
+      "backToPanel": "Tornar al tauler"
     }
   },
   "pages": {
@@ -491,7 +496,8 @@
       "title": "El teu compte és de l'aplicació Popyplan",
       "description": "El teu lloc és a l'aplicació: allà hi tens els teus plans, les teves comunitats i la teva gent. Descarrega-la i entra-hi amb aquest mateix compte.",
       "storesLabel": "Descarrega l'aplicació",
-      "openApp": "Obre l'aplicació"
+      "openApp": "Obre l'aplicació",
+      "subscription": "La meva subscripció"
     }
   },
   "entidad": {
@@ -5672,6 +5678,71 @@
         "previous": "Anterior",
         "next": "Següent",
         "page": "Pàgina {page} de {pages}"
+      }
+    }
+  },
+  "cuenta": {
+    "suscripcion": {
+      "title": "La meva subscripció",
+      "intro": "Crea activitats i sigues propietari de comunitats amb una subscripció de Popyplan. La subscripció es gestiona aquí, no a l'app.",
+      "loading": "Carregant la teva subscripció…",
+      "loadError": "No hem pogut carregar la teva subscripció.",
+      "retry": "Torna-ho a provar",
+      "exempt": {
+        "title": "No necessites subscripció",
+        "description": "El teu compte no necessita una subscripció: ja ho tens tot inclòs."
+      },
+      "status": {
+        "title": "El teu estat",
+        "none": "Encara no tens cap subscripció activa.",
+        "inactive": "La teva última subscripció ja no és activa. Pots tornar a subscriure't a sota.",
+        "currentPlan": "Pla actual: {plan}",
+        "renewsOn": "Activa fins al {date}, quan es renova automàticament.",
+        "endsOn": "Activa fins al {date}.",
+        "cancelNotice": "Has cancel·lat: no es renovarà després d'aquesta data.",
+        "pastDue": "No hem pogut cobrar el teu últim pagament. Actualitza el mètode de pagament per no perdre l'accés."
+      },
+      "plans": {
+        "heading": "Tria el teu pla",
+        "perMonth": "/ mes",
+        "taxIncluded": "IVA inclòs",
+        "cancelAnytime": "Cancel·la quan vulguis des de la gestió de la teva subscripció.",
+        "subscribe": "Subscriure'm",
+        "redirecting": "Redirigint…",
+        "subscribeAria": "Subscriure'm al pla {plan}",
+        "selected": "Pla seleccionat",
+        "organizer": {
+          "name": "Organitzador",
+          "description": "Crea activitats des de l'app."
+        },
+        "community_owner": {
+          "name": "Comunitat",
+          "description": "Sigues propietari de comunitats. Inclou tot el d'Organitzador."
+        },
+        "consent": "Accepto les condicions de subscripció i sol·licito l'accés immediat; entenc que en començar perdo el dret de desistiment de 14 dies.",
+        "consentLink": "Llegir les condicions (apartat 7)"
+      },
+      "manage": {
+        "title": "Gestionar subscripció",
+        "description": "Canvia de pla, cancel·la o actualitza el teu mètode de pagament.",
+        "button": "Gestionar subscripció",
+        "opening": "Obrint…"
+      },
+      "notices": {
+        "alreadySubscribed": "Ja tens una subscripció activa. Pots canviar-la o cancel·lar-la des d'aquí.",
+        "checkoutError": "No hem pogut iniciar el pagament. Torna-ho a provar d'aquí un moment.",
+        "portalError": "No hem pogut obrir la gestió de la subscripció. Torna-ho a provar d'aquí un moment.",
+        "noCustomer": "Encara no has pagat cap subscripció, així que no hi ha res per gestionar."
+      },
+      "gracias": {
+        "title": "Gràcies",
+        "confirming": "Confirmant el teu pagament…",
+        "successTitle": "La teva subscripció és activa",
+        "successOrganizer": "Ja pots crear activitats des de l'app.",
+        "successCommunity": "Ja pots crear activitats i ser propietari de comunitats des de l'app.",
+        "pendingTitle": "Estem confirmant el teu pagament",
+        "pendingDescription": "Pot trigar uns minuts. Veuràs la subscripció activa aviat; no cal que tornis a pagar.",
+        "backToSubscription": "Anar a la meva subscripció"
       }
     }
   }

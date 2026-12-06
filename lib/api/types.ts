@@ -1572,3 +1572,34 @@ export type SharedTracking = components["schemas"]["SharedData"];
 export type SharedCheckin = components["schemas"]["SharedCheckin"];
 export type ProposeGoalInput = components["schemas"]["ProposeGoalRequest"];
 export type ProposedGoal = components["schemas"]["ProposedGoal"];
+
+/** Suscripciones de pago (`/api/memberships/`): contrato escrito a mano, no está en el esquema aún. */
+export type MembershipPlanCode = "organizer" | "community_owner";
+export type MembershipStatus =
+  | "none"
+  | "active"
+  | "trialing"
+  | "past_due"
+  | "canceled"
+  | "incomplete"
+  | "unpaid";
+
+export interface MembershipPlan {
+  code: MembershipPlanCode;
+  price_cents: number;
+  currency: string;
+  interval: string;
+  tax_included: boolean;
+  includes: string[];
+}
+
+export interface MembershipMe {
+  plan: "none" | MembershipPlanCode;
+  status: MembershipStatus;
+  current_period_end: string | null;
+  cancel_at_period_end: boolean;
+  exempt: boolean;
+  enforced: boolean;
+  can_create_events: boolean;
+  can_own_community: boolean;
+}

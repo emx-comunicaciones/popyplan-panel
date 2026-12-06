@@ -50,7 +50,8 @@
   },
   "account": {
     "title": "Account",
-    "open": "Account for {email}"
+    "open": "Account for {email}",
+    "subscription": "My subscription"
   },
   "language": {
     "title": "Language",
@@ -152,6 +153,10 @@
     },
     "footer": {
       "accessibility": "Accessibility"
+    },
+    "cuenta": {
+      "brand": "Popyplan · My account",
+      "backToPanel": "Back to the panel"
     }
   },
   "pages": {
@@ -491,7 +496,8 @@
       "title": "Your account belongs to the Popyplan app",
       "description": "Your place is in the app: that is where your plans, your communities and your people are. Download it and sign in with this same account.",
       "storesLabel": "Get the app",
-      "openApp": "Open the app"
+      "openApp": "Open the app",
+      "subscription": "My subscription"
     }
   },
   "entidad": {
@@ -5672,6 +5678,71 @@
         "previous": "Previous",
         "next": "Next",
         "page": "Page {page} of {pages}"
+      }
+    }
+  },
+  "cuenta": {
+    "suscripcion": {
+      "title": "My subscription",
+      "intro": "Create activities and own communities with a Popyplan subscription. Subscriptions are managed here, not in the app.",
+      "loading": "Loading your subscription…",
+      "loadError": "We couldn't load your subscription.",
+      "retry": "Retry",
+      "exempt": {
+        "title": "No subscription needed",
+        "description": "Your account doesn't need a subscription: you already have everything included."
+      },
+      "status": {
+        "title": "Your status",
+        "none": "You don't have an active subscription yet.",
+        "inactive": "Your last subscription is no longer active. You can subscribe again below.",
+        "currentPlan": "Current plan: {plan}",
+        "renewsOn": "Active until {date}, when it renews automatically.",
+        "endsOn": "Active until {date}.",
+        "cancelNotice": "You have cancelled: it will not renew after that date.",
+        "pastDue": "We couldn't charge your last payment. Update your payment method to keep your access."
+      },
+      "plans": {
+        "heading": "Choose your plan",
+        "perMonth": "/ month",
+        "taxIncluded": "VAT included",
+        "cancelAnytime": "Cancel whenever you want from your subscription settings.",
+        "subscribe": "Subscribe",
+        "redirecting": "Redirecting…",
+        "subscribeAria": "Subscribe to the {plan} plan",
+        "selected": "Selected plan",
+        "organizer": {
+          "name": "Organiser",
+          "description": "Create activities from the app."
+        },
+        "community_owner": {
+          "name": "Community",
+          "description": "Own communities. Includes everything in Organiser."
+        },
+        "consent": "I accept the subscription terms and request immediate access; I understand that once I start I lose the 14-day right of withdrawal.",
+        "consentLink": "Read the terms (section 7)"
+      },
+      "manage": {
+        "title": "Manage subscription",
+        "description": "Change plan, cancel or update your payment method.",
+        "button": "Manage subscription",
+        "opening": "Opening…"
+      },
+      "notices": {
+        "alreadySubscribed": "You already have an active subscription. You can change or cancel it from here.",
+        "checkoutError": "We couldn't start the payment. Please try again in a moment.",
+        "portalError": "We couldn't open the subscription settings. Please try again in a moment.",
+        "noCustomer": "You haven't paid for any subscription yet, so there is nothing to manage."
+      },
+      "gracias": {
+        "title": "Thank you",
+        "confirming": "Confirming your payment…",
+        "successTitle": "Your subscription is active",
+        "successOrganizer": "You can now create activities from the app.",
+        "successCommunity": "You can now create activities and own communities from the app.",
+        "pendingTitle": "We are confirming your payment",
+        "pendingDescription": "This can take a few minutes. You will see your subscription active shortly; you don't need to pay again.",
+        "backToSubscription": "Go to my subscription"
       }
     }
   }

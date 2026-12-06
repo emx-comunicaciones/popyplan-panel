@@ -50,7 +50,8 @@
   },
   "account": {
     "title": "Cuenta",
-    "open": "Cuenta de {email}"
+    "open": "Cuenta de {email}",
+    "subscription": "Mi suscripción"
   },
   "language": {
     "title": "Idioma",
@@ -152,6 +153,10 @@
     },
     "footer": {
       "accessibility": "Accesibilidad"
+    },
+    "cuenta": {
+      "brand": "Popyplan · Mi cuenta",
+      "backToPanel": "Volver al panel"
     }
   },
   "pages": {
@@ -491,7 +496,8 @@
       "title": "Tu cuenta es de la app Popyplan",
       "description": "Tu sitio está en la app: ahí tienes tus planes, tus comunidades y tu gente. Descárgala y entra con esta misma cuenta.",
       "storesLabel": "Descarga la app",
-      "openApp": "Abrir la app"
+      "openApp": "Abrir la app",
+      "subscription": "Mi suscripción"
     }
   },
   "entidad": {
@@ -5672,6 +5678,71 @@
         "previous": "Anterior",
         "next": "Siguiente",
         "page": "Página {page} de {pages}"
+      }
+    }
+  },
+  "cuenta": {
+    "suscripcion": {
+      "title": "Mi suscripción",
+      "intro": "Crea actividades y sé propietario de comunidades con una suscripción de Popyplan. La suscripción se gestiona aquí, no en la app.",
+      "loading": "Cargando tu suscripción…",
+      "loadError": "No hemos podido cargar tu suscripción.",
+      "retry": "Reintentar",
+      "exempt": {
+        "title": "No necesitas suscripción",
+        "description": "Tu cuenta no necesita una suscripción: ya tienes todo incluido."
+      },
+      "status": {
+        "title": "Tu estado",
+        "none": "Todavía no tienes una suscripción activa.",
+        "inactive": "Tu última suscripción ya no está activa. Puedes suscribirte de nuevo abajo.",
+        "currentPlan": "Plan actual: {plan}",
+        "renewsOn": "Activa hasta el {date}, cuando se renueva automáticamente.",
+        "endsOn": "Activa hasta el {date}.",
+        "cancelNotice": "Has cancelado: no se renovará después de esa fecha.",
+        "pastDue": "No hemos podido cobrar tu último pago. Actualiza tu método de pago para no perder el acceso."
+      },
+      "plans": {
+        "heading": "Elige tu plan",
+        "perMonth": "/ mes",
+        "taxIncluded": "IVA incluido",
+        "cancelAnytime": "Cancela cuando quieras desde la gestión de tu suscripción.",
+        "subscribe": "Suscribirme",
+        "redirecting": "Redirigiendo…",
+        "subscribeAria": "Suscribirme al plan {plan}",
+        "selected": "Plan seleccionado",
+        "organizer": {
+          "name": "Organizador",
+          "description": "Crea actividades desde la app."
+        },
+        "community_owner": {
+          "name": "Comunidad",
+          "description": "Sé propietario de comunidades. Incluye todo lo de Organizador."
+        },
+        "consent": "Acepto las condiciones de suscripción y solicito el acceso inmediato; entiendo que al empezar pierdo el derecho de desistimiento de 14 días.",
+        "consentLink": "Leer las condiciones (apartado 7)"
+      },
+      "manage": {
+        "title": "Gestionar suscripción",
+        "description": "Cambia de plan, cancela o actualiza tu método de pago.",
+        "button": "Gestionar suscripción",
+        "opening": "Abriendo…"
+      },
+      "notices": {
+        "alreadySubscribed": "Ya tienes una suscripción activa. Puedes cambiarla o cancelarla desde aquí.",
+        "checkoutError": "No hemos podido iniciar el pago. Inténtalo de nuevo en un momento.",
+        "portalError": "No hemos podido abrir la gestión de la suscripción. Inténtalo de nuevo en un momento.",
+        "noCustomer": "Todavía no has pagado ninguna suscripción, así que no hay nada que gestionar."
+      },
+      "gracias": {
+        "title": "Gracias",
+        "confirming": "Confirmando tu pago…",
+        "successTitle": "Tu suscripción está activa",
+        "successOrganizer": "Ya puedes crear actividades desde la app.",
+        "successCommunity": "Ya puedes crear actividades y ser propietario de comunidades desde la app.",
+        "pendingTitle": "Estamos confirmando tu pago",
+        "pendingDescription": "Puede tardar unos minutos. Verás tu suscripción activa enseguida; no hace falta que pagues otra vez.",
+        "backToSubscription": "Ir a mi suscripción"
       }
     }
   }

@@ -10,6 +10,11 @@ describe("safeReturnTo", () => {
     expect(safeReturnTo("/elegir-entidad")).toBe("/elegir-entidad");
   });
 
+  it("acepta el área personal y conserva ?plan= (enlace desde la web de marketing)", () => {
+    expect(safeReturnTo("/cuenta/suscripcion?plan=organizer")).toBe("/cuenta/suscripcion?plan=organizer");
+    expect(safeReturnTo("//cuenta/suscripcion")).toBeNull();
+  });
+
   it("conserva la cadena de consulta", () => {
     expect(safeReturnTo("/entidad/alfaville/personas?page=3")).toBe(
       "/entidad/alfaville/personas?page=3",

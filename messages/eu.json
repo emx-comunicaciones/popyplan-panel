@@ -50,7 +50,8 @@
   },
   "account": {
     "title": "Kontua",
-    "open": "{email} kontua"
+    "open": "{email} kontua",
+    "subscription": "Nire harpidetza"
   },
   "language": {
     "title": "Hizkuntza",
@@ -152,6 +153,10 @@
     },
     "footer": {
       "accessibility": "Irisgarritasuna"
+    },
+    "cuenta": {
+      "brand": "Popyplan · Nire kontua",
+      "backToPanel": "Itzuli panelera"
     }
   },
   "pages": {
@@ -491,7 +496,8 @@
       "title": "Zure kontua Popyplan aplikaziokoa da",
       "description": "Zure lekua aplikazioan dago: han dituzu zure planak, zure komunitateak eta zure jendea. Deskargatu eta sartu kontu berarekin.",
       "storesLabel": "Deskargatu aplikazioa",
-      "openApp": "Ireki aplikazioa"
+      "openApp": "Ireki aplikazioa",
+      "subscription": "Nire harpidetza"
     }
   },
   "entidad": {
@@ -5672,6 +5678,71 @@
         "previous": "Aurrekoa",
         "next": "Hurrengoa",
         "page": "{page}. orria, {pages} orritatik"
+      }
+    }
+  },
+  "cuenta": {
+    "suscripcion": {
+      "title": "Nire harpidetza",
+      "intro": "Sortu jarduerak eta izan komunitateen jabe Popyplan-en harpidetza batekin. Harpidetza hemen kudeatzen da, ez aplikazioan.",
+      "loading": "Zure harpidetza kargatzen…",
+      "loadError": "Ezin izan dugu zure harpidetza kargatu.",
+      "retry": "Saiatu berriro",
+      "exempt": {
+        "title": "Ez duzu harpidetzarik behar",
+        "description": "Zure kontuak ez du harpidetzarik behar: dena barne duzu dagoeneko."
+      },
+      "status": {
+        "title": "Zure egoera",
+        "none": "Oraindik ez duzu harpidetza aktiborik.",
+        "inactive": "Zure azken harpidetza ez dago aktibo jada. Berriro harpidetu zaitezke behean.",
+        "currentPlan": "Uneko plana: {plan}",
+        "renewsOn": "{date} arte aktibo, orduan automatikoki berritzen da.",
+        "endsOn": "{date} arte aktibo.",
+        "cancelNotice": "Ezeztatu duzu: data horren ondoren ez da berrituko.",
+        "pastDue": "Ezin izan dugu zure azken ordainketa kobratu. Eguneratu ordainketa-modua sarbidea ez galtzeko."
+      },
+      "plans": {
+        "heading": "Aukeratu zure plana",
+        "perMonth": "/ hilabete",
+        "taxIncluded": "BEZa barne",
+        "cancelAnytime": "Ezeztatu nahi duzunean, zure harpidetzaren kudeaketatik.",
+        "subscribe": "Harpidetu",
+        "redirecting": "Birbideratzen…",
+        "subscribeAria": "Harpidetu {plan} planean",
+        "selected": "Hautatutako plana",
+        "organizer": {
+          "name": "Antolatzailea",
+          "description": "Sortu jarduerak aplikaziotik."
+        },
+        "community_owner": {
+          "name": "Komunitatea",
+          "description": "Izan komunitateen jabe. Antolatzailearen guztia barne."
+        },
+        "consent": "Harpidetza-baldintzak onartzen ditut eta berehalako sarbidea eskatzen dut; ulertzen dut hasten naizenean 14 eguneko atzera egiteko eskubidea galtzen dudala.",
+        "consentLink": "Irakurri baldintzak (7. atala)"
+      },
+      "manage": {
+        "title": "Kudeatu harpidetza",
+        "description": "Aldatu plana, ezeztatu edo eguneratu ordainketa-modua.",
+        "button": "Kudeatu harpidetza",
+        "opening": "Irekitzen…"
+      },
+      "notices": {
+        "alreadySubscribed": "Harpidetza aktiboa duzu dagoeneko. Hemendik alda edo ezeztatu dezakezu.",
+        "checkoutError": "Ezin izan dugu ordainketa hasi. Saiatu berriro une batean.",
+        "portalError": "Ezin izan dugu harpidetzaren kudeaketa ireki. Saiatu berriro une batean.",
+        "noCustomer": "Oraindik ez duzu harpidetzarik ordaindu, beraz ez dago kudeatzeko ezer."
+      },
+      "gracias": {
+        "title": "Eskerrik asko",
+        "confirming": "Zure ordainketa baieztatzen…",
+        "successTitle": "Zure harpidetza aktibo dago",
+        "successOrganizer": "Dagoeneko sor ditzakezu jarduerak aplikaziotik.",
+        "successCommunity": "Dagoeneko sor ditzakezu jarduerak eta izan zaitezke komunitateen jabe aplikaziotik.",
+        "pendingTitle": "Zure ordainketa baieztatzen ari gara",
+        "pendingDescription": "Minutu batzuk behar izan ditzake. Laster ikusiko duzu harpidetza aktibo; ez duzu berriro ordaindu beharrik.",
+        "backToSubscription": "Joan nire harpidetzara"
       }
     }
   }
