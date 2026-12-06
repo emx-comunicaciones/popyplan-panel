@@ -267,6 +267,141 @@ describe("ActividadesTable — gestión de actividades", () => {
     expect(updateMutate.mock.calls[1][0].level).toBe("");
   });
 
+  it("crear: por defecto «Para apuntarse», con aforo y enlace externo opcional", async () => {
+    setDefaults();
+    const createMutate = vi.fn();
+    useCreateEventMock.mockReturnValue(mutationDefaults({ mutate: createMutate }));
+    const user = userEvent.setup();
+
+    render(<ActividadesTable orgId={7} slug="alfaville" canOpenAttendance canManage />);
+    await user.click(screen.getByRole("button", { name: "Nueva actividad" }));
+    const dialog = screen.getByRole("dialog", { name: "Nueva actividad" });
+    expect(within(dialog).getByRole("radio", { name: "Para apuntarse" })).toBeChecked();
+    expect(within(dialog).getByLabelText("Aforo")).toBeInTheDocument();
+
+    await user.type(within(dialog).getByLabelText("Título"), "Ruta");
+    await user.type(within(dialog).getByLabelText("Empieza"), "2027-01-01T10:00");
+    await user.type(within(dialog).getByLabelText("Aforo"), "12");
+    await user.type(within(dialog).getByLabelText("Enlace externo (opcional)"), "https://club.test/ruta");
+    await user.click(within(dialog).getByRole("button", { name: "Guardar" }));
+
+    const [fields] = createMutate.mock.calls[0];
+    expect(fields).toMatchObject({
+      capacity: 12,
+      registration_mode: "signup",
+      external_url: "https://club.test/ruta",
+    });
+  });
+
+  it("crear informativa: oculta el aforo y no lo manda aunque se hubiera escrito", async () => {
+    setDefaults();
+    const createMutate = vi.fn();
+    useCreateEventMock.mockReturnValue(mutationDefaults({ mutate: createMutate }));
+    const user = userEvent.setup();
+
+    render(<ActividadesTable orgId={7} slug="alfaville" canOpenAttendance canManage />);
+    await user.click(screen.getByRole("button", { name: "Nueva actividad" }));
+    const dialog = screen.getByRole("dialog", { name: "Nueva actividad" });
+    await user.type(within(dialog).getByLabelText("Título"), "Charla");
+    await user.type(within(dialog).getByLabelText("Empieza"), "2027-01-01T10:00");
+    await user.type(within(dialog).getByLabelText("Aforo"), "12");
+    await user.click(within(dialog).getByRole("radio", { name: "Solo informativa" }));
+
+    expect(within(dialog).queryByLabelText("Aforo")).not.toBeInTheDocument();
+    expect(within(dialog).getByText(/Sin inscripción, aforo, lista de espera ni acompañantes/)).toBeInTheDocument();
+    await user.click(within(dialog).getByRole("button", { name: "Guardar" }));
+
+    const [fields] = createMutate.mock.calls[0];
+    expect(fields.registration_mode).toBe("info");
+    expect(fields.capacity).toBeNull();
+  });
+
+  it("el enlace externo solo admite https: avisa y bloquea «Guardar»", async () => {
+    setDefaults();
+    const user = userEvent.setup();
+
+    render(<ActividadesTable orgId={7} slug="alfaville" canOpenAttendance canManage />);
+    await user.click(screen.getByRole("button", { name: "Nueva actividad" }));
+    const dialog = screen.getByRole("dialog", { name: "Nueva actividad" });
+    await user.type(within(dialog).getByLabelText("Título"), "Charla");
+    await user.type(within(dialog).getByLabelText("Empieza"), "2027-01-01T10:00");
+    await user.type(within(dialog).getByLabelText("Enlace externo (opcional)"), "http://club.test");
+
+    expect(within(dialog).getByText("El enlace tiene que empezar por https://.")).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Guardar" })).toBeDisabled();
+  });
+
+  it("editar: modo y enlace solo viajan si cambian; a informativa va con aforo vacío", async () => {
+    setDefaults();
+    useEventMock.mockReturnValue({
+      data: { ...EVENT_DETAIL, capacity: 20, registration_mode: "signup", external_url: "" },
+      isError: false,
+      error: null,
+    });
+    const updateMutate = vi.fn();
+    useUpdateEventMock.mockReturnValue(mutationDefaults({ mutate: updateMutate }));
+    const user = userEvent.setup();
+
+    render(<ActividadesTable orgId={7} slug="alfaville" canOpenAttendance canManage />);
+    await user.click(screen.getByRole("button", { name: "Editar" }));
+    const dialog = screen.getByRole("dialog", { name: "Editar actividad" });
+    expect(within(dialog).getByRole("radio", { name: "Para apuntarse" })).toBeChecked();
+
+    await user.click(within(dialog).getByRole("button", { name: "Guardar" }));
+    expect(updateMutate.mock.calls[0][0]).not.toHaveProperty("registration_mode");
+    expect(updateMutate.mock.calls[0][0]).not.toHaveProperty("external_url");
+
+    await user.click(within(dialog).getByRole("radio", { name: "Solo informativa" }));
+    await user.type(within(dialog).getByLabelText("Enlace externo (opcional)"), "https://club.test/info");
+    await user.click(within(dialog).getByRole("button", { name: "Guardar" }));
+    expect(updateMutate.mock.calls[1][0]).toMatchObject({
+      registration_mode: "info",
+      external_url: "https://club.test/info",
+      capacity: null,
+    });
+  });
+
+  it("editar una informativa: arranca en «Solo informativa», sin aforo", async () => {
+    setDefaults();
+    useEventMock.mockReturnValue({
+      data: { ...EVENT_DETAIL, registration_mode: "info", external_url: "https://club.test/info" },
+      isError: false,
+      error: null,
+    });
+    const user = userEvent.setup();
+
+    render(<ActividadesTable orgId={7} slug="alfaville" canOpenAttendance canManage />);
+    await user.click(screen.getByRole("button", { name: "Editar" }));
+    const dialog = screen.getByRole("dialog", { name: "Editar actividad" });
+
+    expect(within(dialog).getByRole("radio", { name: "Solo informativa" })).toBeChecked();
+    expect(within(dialog).queryByLabelText("Aforo")).not.toBeInTheDocument();
+    expect(within(dialog).getByLabelText("Enlace externo (opcional)")).toHaveValue("https://club.test/info");
+  });
+
+  it("si el backend rechaza el paso a informativa (ya hay gente), su detail sale literal", async () => {
+    setDefaults();
+    useUpdateEventMock.mockReturnValue(
+      mutationDefaults({
+        isError: true,
+        error: {
+          kind: "invalido",
+          message: "Revisa los datos",
+          detail: "Ya hay gente apuntada: no puede pasar a ser solo informativa.",
+        },
+      }),
+    );
+    const user = userEvent.setup();
+
+    render(<ActividadesTable orgId={7} slug="alfaville" canOpenAttendance canManage />);
+    await user.click(screen.getByRole("button", { name: "Editar" }));
+    const dialog = screen.getByRole("dialog", { name: "Editar actividad" });
+
+    expect(within(dialog).getByRole("alert")).toHaveTextContent(
+      "Ya hay gente apuntada: no puede pasar a ser solo informativa.",
+    );
+  });
+
   it("«Cancelar actividad» pide confirmación antes de llamar a la mutación", async () => {
     setDefaults();
     const cancelMutate = vi.fn();

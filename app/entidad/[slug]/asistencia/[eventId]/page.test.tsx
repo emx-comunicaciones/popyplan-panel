@@ -1,5 +1,5 @@
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { render, screen, waitFor } from "@/test-utils/render";
 import { axe } from "@/test-utils/axe";
@@ -10,10 +10,12 @@ const getServerSessionMock = vi.hoisted(() => vi.fn());
 const useAttendeesMock = vi.hoisted(() => vi.fn());
 const useMarkAttendanceMock = vi.hoisted(() => vi.fn());
 const useCheckinMock = vi.hoisted(() => vi.fn());
+const useEventMock = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/session", () => ({ getServerSession: getServerSessionMock }));
 vi.mock("@/hooks/useAttendees", () => ({ useAttendees: useAttendeesMock }));
 vi.mock("@/hooks/useMarkAttendance", () => ({ useMarkAttendance: useMarkAttendanceMock }));
 vi.mock("@/hooks/useCheckin", () => ({ useCheckin: useCheckinMock }));
+vi.mock("@/hooks/useEvent", () => ({ useEvent: useEventMock }));
 
 import EntidadAsistenciaPage, { generateMetadata } from "./page";
 
@@ -26,7 +28,13 @@ const ATTENDEE = {
   marked_at: null,
 };
 
+beforeEach(() => {
+  // Por defecto, una actividad «para apuntarse» (la vista de siempre).
+  useEventMock.mockReturnValue({ isPending: false, isError: false, data: { registration_mode: "signup" } });
+});
+
 afterEach(() => {
+  useEventMock.mockReset();
   getServerSessionMock.mockReset();
   useAttendeesMock.mockReset();
   useMarkAttendanceMock.mockReset();
@@ -313,5 +321,39 @@ describe("EntidadAsistenciaPage", () => {
     await renderPage("alfaville", "event-uuid-1", "referente");
 
     expect(screen.getByText("Sin acceso")).toBeInTheDocument();
+  });
+
+  it("una actividad informativa lo dice y no pide asistentes ni ofrece check-in", async () => {
+    useEventMock.mockReturnValue({ isPending: false, isError: false, data: { registration_mode: "info" } });
+    useAttendeesMock.mockReturnValue({ data: [], isError: false, error: null });
+
+    const { container } = await renderPage();
+
+    expect(await axe(container)).toHaveNoViolations();
+    expect(screen.getByText("Informativa")).toBeInTheDocument();
+    expect(screen.getByText(/no tiene inscripción, lista de asistentes ni check-in/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Dar entrada" })).not.toBeInTheDocument();
+    expect(useAttendeesMock).not.toHaveBeenCalled();
+    expect(useCheckinMock).not.toHaveBeenCalled();
+  });
+
+  it("mientras no se sabe el modo no monta la lista (evitaría un 400 en las informativas)", async () => {
+    useEventMock.mockReturnValue({ isPending: true, isError: false, data: undefined });
+
+    await renderPage();
+
+    expect(screen.getByText("Cargando la actividad…")).toBeInTheDocument();
+    expect(useAttendeesMock).not.toHaveBeenCalled();
+  });
+
+  it("si el detalle no se puede leer (403/404) sigue con la vista de asistencia de siempre", async () => {
+    useEventMock.mockReturnValue({ isPending: false, isError: true, data: undefined });
+    useAttendeesMock.mockReturnValue({ data: [ATTENDEE], isError: false, error: null });
+    useMarkAttendanceMock.mockReturnValue({ mutate: vi.fn(), isPending: false, variables: undefined });
+    useCheckinMock.mockReturnValue({ mutate: vi.fn(), isPending: false });
+
+    await renderPage();
+
+    expect(screen.getByText("Ana")).toBeInTheDocument();
   });
 });

@@ -706,9 +706,16 @@
         "startsAtPast": "Jarduerak etorkizunean hasi behar du.",
         "endsAtBeforeStartsAt": "Jarduera ezin da hasi baino lehen amaitu.",
         "capacityTooLow": "Gutxieneko edukiera plaza bat da.",
-        "communityRequired": "Komunitaterako soilik den jarduerak komunitatea behar du."
+        "communityRequired": "Komunitaterako soilik den jarduerak komunitatea behar du.",
+        "externalUrlHttps": "Estekak https:// hasi behar du."
       },
-      "levelLabel": "Maila"
+      "levelLabel": "Maila",
+      "modeLabel": "Izen-ematea",
+      "modeSignup": "Izena emateko",
+      "modeInfo": "Informazioa soilik",
+      "modeInfoHint": "Izen-ematerik, edukierarik, itxaron-zerrendarik edo lagunik gabe: jarduerak informatzen du soilik. Jendea apuntatuta badago, ezin da informatibo bihurtu.",
+      "externalUrlLabel": "Kanpoko esteka (aukerakoa)",
+      "externalUrlHint": "«Informazio gehiago» edo «Izen-ematea beste webgune batean». https:// soilik."
     },
     "asistencia": {
       "heading": "Bertaratzea",
@@ -733,7 +740,11 @@
       "colGuests": "Laguntzaileak",
       "colMark": "Markatu",
       "markAttended": "Joan dela markatu",
-      "markNotAttended": "Joan ez dela markatu"
+      "markNotAttended": "Joan ez dela markatu",
+      "loadingEvent": "Jarduera kargatzen…",
+      "infoTitle": "Jarduera informatiboa",
+      "infoBadge": "Informatiboa",
+      "infoDescription": "Jarduera hau informatiboa soilik da: ez du izen-ematerik, bertaratze-zerrendarik ez check-inik, beraz hemen ez dago ezer markatzeko."
     },
     "attendanceStatus": {
       "registered": "Izena emanda",
@@ -1106,7 +1117,35 @@
       "scopeValuePlacesLabel": "INE kodeak, komaz bereizita",
       "scopeValueCodeLabel": "Kodea",
       "expandScope": "Eremua zabaldu",
-      "scopeSuccess": "{added, plural, one {# udalerri gehitu da} other {# udalerri gehitu dira}} (eremua guztira: {total})."
+      "scopeSuccess": "{added, plural, one {# udalerri gehitu da} other {# udalerri gehitu dira}} (eremua guztira: {total}).",
+      "directorio": {
+        "title": "Udalerriko direktorioa",
+        "loadError": "Ezin izan dira direktorioaren ezarpenak kargatu.",
+        "switchLabel": "Udalerriko direktorioan agertu",
+        "statusOn": "Une honetan erakundea bere udalerriko direktorio publikoan agertzen da (egiaztatuta badago).",
+        "statusOff": "Une honetan erakundea ez da direktorio publikoan agertzen.",
+        "shownHeading": "Publikoki erakusten da:",
+        "shownName": "erakundearen izena",
+        "shownLogo": "logotipoa",
+        "shownDescription": "hemen idazten duzun deskribapen publikoa",
+        "shownContact": "hemen betetzen duzun kontaktua (webgunea, posta eta telefonoa, guztiak aukerakoak)",
+        "shownPlace": "udalerria",
+        "shownActivities": "edonorentzat irekita dauden zuen jarduerak",
+        "neverHeading": "Ez da inoiz erakusten:",
+        "neverText": "pertsonak, komunitateak ez inolako zifrarik.",
+        "administrationHint": "Administrazioak lehenespenez agertzen dira; zurea nahi duzunean kendu dezakezu.",
+        "descriptionLabel": "Deskribapen publikoa",
+        "descriptionCount": "{max} karaktereko {count}",
+        "websiteLabel": "Webgune publikoa (https)",
+        "websiteHttps": "Webguneak https:// hasi behar du.",
+        "emailLabel": "Posta elektroniko publikoa",
+        "phoneLabel": "Erakundearen telefono publikoa",
+        "phoneHint": "Erakundearen telefonoa, inoiz ez pertsona batena.",
+        "confirmTitle": "Direktorioan agertu?",
+        "confirmDescription": "Erakundea edonorentzat ikusgai izango da, saioa hasi gabe: bere izena, logotipoa, deskribapena, bete duzun kontaktua, udalerria eta irekita dauden jarduerak. Pertsonak, komunitateak eta zifrak ez dira inoiz erakusten. Nahi duzunean kendu dezakezu.",
+        "confirmLabel": "Direktorioan agertu",
+        "saveLabel": "Direktorioa gorde"
+      }
     },
     "seguimiento": {
       "heading": "Jarraipen-programa",
@@ -1812,7 +1851,7 @@
       "actividades": {
         "title": "Jarduerak",
         "summary": "Aldiko jarduerak, izena emandakoekin, bertaratutakoekin eta arduradunarekin. Aldiak etorkizunera iristen denean datozen jarduerak ere barne hartzen ditu.",
-        "details": "Zerrendak aukeratzen duzun aldia hartzen du, datozen jarduerak barne. Arduradunaren zutabea soilik betetzen da zure rola zerrenda nominala ikusi dezakeenean; bestela '—' erakusten du, asmatutako izen baten ordez. Bertaratze-orria irekitzeko aukera soilik eskaintzen da Bertaratzea atala zure menuan dagoenean — erreferenteak jarduerak ikusten ditu, baina bertaratzerako estekarik ez. Lerro bakoitzeko kontagailuak aldiko izena-emateak, joan direnak eta ez joan direnak dira. Jarduera bat sortzean edo editatzean aukerako maila bat adieraz dezakezu (hasiberria, ertaina edo aurreratua); hori gabe, jarduera maila guztietarako da.",
+        "details": "Zerrendak aukeratzen duzun aldia hartzen du, datozen jarduerak barne. Arduradunaren zutabea soilik betetzen da zure rola zerrenda nominala ikusi dezakeenean; bestela '—' erakusten du, asmatutako izen baten ordez. Bertaratze-orria irekitzeko aukera soilik eskaintzen da Bertaratzea atala zure menuan dagoenean — erreferenteak jarduerak ikusten ditu, baina bertaratzerako estekarik ez. Lerro bakoitzeko kontagailuak aldiko izena-emateak, joan direnak eta ez joan direnak dira. Jarduera bat sortzean edo editatzean aukerako maila bat adieraz dezakezu (hasiberria, ertaina edo aurreratua); hori gabe, jarduera maila guztietarako da. Jarduera bakoitza «Izena emateko» edo «Informazioa soilik» izan daiteke (izen-ematerik, edukierarik edo bertaratzerik gabe), eta aukerako https kanpo-esteka eraman dezake. Jendea apuntatuta duen jarduera ezin da informatibo bihurtu; kasu horretan zerbitzariaren mezua erakusten da.",
         "actions": [
           "Aldatu aldia (datozen jarduerak barne)",
           "Egoeraren arabera iragazi",
@@ -1848,7 +1887,7 @@
       "asistenciaEvento": {
         "title": "Bertaratze-zerrenda",
         "summary": "Nork eman zuen izena jarduera honetan eta nor etorri den. QR bidezko check-inak bi ordu lehenagotik hasi eta hasieratik hamabi ordura arte bakarrik funtzionatzen du.",
-        "details": "Bertaratzea eskuz markatzea jarduera hasi ondoren bakarrik da posible. QR bidezko check-inak aplikaziotik itsatsitako tokena edo 'popyplan://checkin/…' lotura osoa onartzen du, eta kamerarekin eskaneatu dezake, nabigatzaileak onartzen duenean. Hasieraren bi ordu lehenagotik hamabi ordu ondorenera arte funtzionatzen du; leiho horretatik kanpo backendaren berezko mezua erakusten da. Check-in errepikatu bat ohartarazpen gisa agertzen da, errore gisa ez — ez da ezer hautsi.",
+        "details": "Bertaratzea eskuz markatzea jarduera hasi ondoren bakarrik da posible. QR bidezko check-inak aplikaziotik itsatsitako tokena edo 'popyplan://checkin/…' lotura osoa onartzen du, eta kamerarekin eskaneatu dezake, nabigatzaileak onartzen duenean. Hasieraren bi ordu lehenagotik hamabi ordu ondorenera arte funtzionatzen du; leiho horretatik kanpo backendaren berezko mezua erakusten da. Check-in errepikatu bat ohartarazpen gisa agertzen da, errore gisa ez — ez da ezer hautsi. Jarduera informatibo batek ez du bertaratze-zerrendarik ez check-inik: pantailak hori esaten du soilik.",
         "actions": [
           "Pertsona bakoitza «joan da» edo «ez da joan» gisa markatu",
           "Pertsonak bere aplikazioan erakusten duen QR kodea eskaneatu edo kodea itsatsi"
@@ -2063,11 +2102,12 @@
       "configuracion": {
         "title": "Konfigurazioa",
         "summary": "Erakundearen datuak, taldea bere roleekin eta erreferenteen eta pertsonen arteko erreferentziak.",
-        "details": "Erakundearen datuak, txandako ezarpenak, taldea eta kideen erreferentziak, eta erakundearen lurralde-eremua. Taldeko fitxa titularrarena bakarrik da: moderatzaileak erreferentziak eta datuak ikusten ditu, baina ez kideen zerrenda. Hemen egiten den idazketa gehiena auditatuta dago eta titularrara mugatuta, beraz aldaketak norbaitek egin zituen jarraitu daiteke.",
+        "details": "Erakundearen datuak, txandako ezarpenak, taldea eta kideen erreferentziak, eta erakundearen lurralde-eremua. Taldeko fitxa titularrarena bakarrik da: moderatzaileak erreferentziak eta datuak ikusten ditu, baina ez kideen zerrenda. Hemen egiten den idazketa gehiena auditatuta dago eta titularrara mugatuta, beraz aldaketak norbaitek egin zituen jarraitu daiteke. Titularrak hemen erabakitzen du, gainera, erakundea bere udalerriko direktorio publikoan agertzen den ala ez: izena, logotipoa, deskribapena, betetzen duen kontaktua, udalerria eta jarduera irekiak soilik erakusten dira; inoiz ez pertsonak, komunitateak edo zifrak. Aktibatzeak berrespena eskatzen du.",
         "actions": [
           "Taldean norbait alta edo baja eman (titularrak bakarrik)",
           "Erreferentziak esleitu",
-          "Erakundearen datuak eta koloreak doitu"
+          "Erakundearen datuak eta koloreak doitu",
+          "Erakundea udalerriko direktorioan agertzen den ala ez erabaki (titularrak bakarrik)"
         ],
         "tips": [
           "Txandako pertsona aldatzeak berehala hartzen du eraguna laguntza-eskaera berrietan."

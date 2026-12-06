@@ -706,9 +706,16 @@
         "startsAtPast": "L'activitat ha de començar en el futur.",
         "endsAtBeforeStartsAt": "L'activitat no pot acabar abans de començar.",
         "capacityTooLow": "L'aforament mínim és d'una plaça.",
-        "communityRequired": "Una activitat només per a la comunitat necessita una comunitat."
+        "communityRequired": "Una activitat només per a la comunitat necessita una comunitat.",
+        "externalUrlHttps": "L'enllaç ha de començar per https://."
       },
-      "levelLabel": "Nivell"
+      "levelLabel": "Nivell",
+      "modeLabel": "Inscripció",
+      "modeSignup": "Per apuntar-s'hi",
+      "modeInfo": "Només informativa",
+      "modeInfoHint": "Sense inscripció, aforament, llista d'espera ni acompanyants: l'activitat només informa. Si ja hi ha gent apuntada, no es pot passar a informativa.",
+      "externalUrlLabel": "Enllaç extern (opcional)",
+      "externalUrlHint": "«Més informació» o «Inscripció en un altre web». Només https://."
     },
     "asistencia": {
       "heading": "Assistència",
@@ -733,7 +740,11 @@
       "colGuests": "Acompanyants",
       "colMark": "Marcar",
       "markAttended": "Marcar assistència",
-      "markNotAttended": "Marcar no-assistència"
+      "markNotAttended": "Marcar no-assistència",
+      "loadingEvent": "Carregant l'activitat…",
+      "infoTitle": "Activitat informativa",
+      "infoBadge": "Informativa",
+      "infoDescription": "Aquesta activitat és només informativa: no té inscripció, llista d'assistents ni check-in, així que aquí no hi ha res a registrar."
     },
     "attendanceStatus": {
       "registered": "Inscrit",
@@ -1106,7 +1117,35 @@
       "scopeValuePlacesLabel": "Codis INE, separats per comes",
       "scopeValueCodeLabel": "Codi",
       "expandScope": "Ampliar àmbit",
-      "scopeSuccess": "{added, plural, one {Afegit # municipi} other {Afegits # municipis}} (àmbit total: {total})."
+      "scopeSuccess": "{added, plural, one {Afegit # municipi} other {Afegits # municipis}} (àmbit total: {total}).",
+      "directorio": {
+        "title": "Directori del municipi",
+        "loadError": "No s'han pogut carregar els ajustos del directori.",
+        "switchLabel": "Aparèixer al directori del municipi",
+        "statusOn": "Ara mateix l'entitat apareix al directori públic del seu municipi (si està verificada).",
+        "statusOff": "Ara mateix l'entitat no apareix al directori públic.",
+        "shownHeading": "Es mostra públicament:",
+        "shownName": "el nom de l'entitat",
+        "shownLogo": "el logotip",
+        "shownDescription": "la descripció pública que escriguis aquí",
+        "shownContact": "el contacte que omplis aquí (web, correu i telèfon, tots opcionals)",
+        "shownPlace": "el municipi",
+        "shownActivities": "les vostres activitats obertes a qualsevol persona",
+        "neverHeading": "Mai es mostra:",
+        "neverText": "persones, comunitats ni xifres de cap mena.",
+        "administrationHint": "Les administracions apareixen per defecte; podeu treure la vostra quan vulgueu.",
+        "descriptionLabel": "Descripció pública",
+        "descriptionCount": "{count} de {max} caràcters",
+        "websiteLabel": "Web pública (https)",
+        "websiteHttps": "El web ha de començar per https://.",
+        "emailLabel": "Correu públic",
+        "phoneLabel": "Telèfon públic de l'entitat",
+        "phoneHint": "El telèfon de l'entitat, mai el d'una persona.",
+        "confirmTitle": "Aparèixer al directori?",
+        "confirmDescription": "L'entitat serà visible per a qualsevol persona, sense iniciar sessió: el seu nom, logotip, descripció, el contacte que hagis omplert, el seu municipi i les seves activitats obertes. Mai es mostren persones, comunitats ni xifres. La podeu treure quan vulgueu.",
+        "confirmLabel": "Aparèixer al directori",
+        "saveLabel": "Desa el directori"
+      }
     },
     "seguimiento": {
       "heading": "Programa de seguiment",
@@ -1812,7 +1851,7 @@
       "actividades": {
         "title": "Activitats",
         "summary": "Les activitats del període amb els seus inscrits, assistents i responsable. Inclou les activitats que vénen quan el període arriba al futur.",
-        "details": "La llista cobreix el període que tries, incloses les activitats que vénen. La columna de responsable només s'omple si el teu rol pot veure la llista nominal; si no, mostra «—» en lloc d'un nom inventat. Obrir la llista d'assistència només s'ofereix quan la secció d'Assistència és al teu menú: un referent veu les activitats però cap enllaç d'assistència. Els comptadors de cada fila són inscrits, ha assistit i no ha assistit del període. En crear o editar una activitat pots indicar un nivell opcional (principiant, intermedi o avançat); sense ell, l'activitat és per a tots els nivells.",
+        "details": "La llista cobreix el període que tries, incloses les activitats que vénen. La columna de responsable només s'omple si el teu rol pot veure la llista nominal; si no, mostra «—» en lloc d'un nom inventat. Obrir la llista d'assistència només s'ofereix quan la secció d'Assistència és al teu menú: un referent veu les activitats però cap enllaç d'assistència. Els comptadors de cada fila són inscrits, ha assistit i no ha assistit del període. En crear o editar una activitat pots indicar un nivell opcional (principiant, intermedi o avançat); sense ell, l'activitat és per a tots els nivells. Cada activitat pot ser «Per apuntar-s'hi» o «Només informativa» (sense inscripció, aforament ni assistència) i pot portar un enllaç extern https opcional. Una activitat amb gent apuntada no pot passar a informativa; en aquest cas es mostra l'avís del servidor.",
         "actions": [
           "Canviar el període (inclou les activitats que vénen)",
           "Filtrar per estat",
@@ -1848,7 +1887,7 @@
       "asistenciaEvento": {
         "title": "Llista d'assistència",
         "summary": "Qui es va apuntar a aquesta activitat i qui hi ha vingut. El check-in per QR només funciona des de dues hores abans fins a dotze després de l'inici.",
-        "details": "Marcar l'assistència a mà només és possible un cop l'activitat ha començat. El check-in per QR accepta el codi enganxat des de l'app o l'enllaç complet «popyplan://checkin/…», i pot escanejar amb la càmera on el navegador ho suporta. Funciona des de dues hores abans fins a dotze hores després de l'inici; fora d'aquesta finestra es mostra el missatge del backend tal qual. Un check-in repetit es mostra com un avís, no com un error: no es trenca res.",
+        "details": "Marcar l'assistència a mà només és possible un cop l'activitat ha començat. El check-in per QR accepta el codi enganxat des de l'app o l'enllaç complet «popyplan://checkin/…», i pot escanejar amb la càmera on el navegador ho suporta. Funciona des de dues hores abans fins a dotze hores després de l'inici; fora d'aquesta finestra es mostra el missatge del backend tal qual. Un check-in repetit es mostra com un avís, no com un error: no es trenca res. Una activitat informativa no té llista d'assistència ni check-in: la pantalla només ho indica.",
         "actions": [
           "Marcar «ha assistit» o «no ha assistit» a cada persona",
           "Escanejar el QR que la persona mostra a la seva app o enganxar el seu codi"
@@ -2063,11 +2102,12 @@
       "configuracion": {
         "title": "Configuració",
         "summary": "Dades de l'entitat, equip amb els seus rols i referències entre referents i persones.",
-        "details": "Dades de l'organització, configuració de la guàrdia, equip i referències entre persones membres, i l'àmbit territorial de l'entitat. La pestanya d'equip és només per al titular: un moderador veu les referències i les dades però no la llista de membres. La majoria d'escriptures aquí queden auditades i limitades al titular, així els canvis es poden rastrejar fins a qui els va fer.",
+        "details": "Dades de l'organització, configuració de la guàrdia, equip i referències entre persones membres, i l'àmbit territorial de l'entitat. La pestanya d'equip és només per al titular: un moderador veu les referències i les dades però no la llista de membres. La majoria d'escriptures aquí queden auditades i limitades al titular, així els canvis es poden rastrejar fins a qui els va fer. El titular també decideix aquí si l'entitat apareix al directori públic del seu municipi: només es mostren nom, logotip, descripció, el contacte que ompli, municipi i activitats obertes; mai persones, comunitats ni xifres. Activar-ho demana confirmació.",
         "actions": [
           "Donar d'alta o baixa algú de l'equip (només titular)",
           "Assignar referències",
-          "Ajustar les dades i els colors de l'entitat"
+          "Ajustar les dades i els colors de l'entitat",
+          "Decidir si l'entitat apareix al directori del municipi (només titular)"
         ],
         "tips": [
           "Canviar qui està de guàrdia té efecte immediat per a les noves sol·licituds d'ajuda."

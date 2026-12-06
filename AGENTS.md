@@ -267,6 +267,26 @@ entidades normales, `/elegir-entidad`.
   la fecha nueva (`periodIncluding`). El municipio lo deriva el backend
   de las coordenadas: el panel nunca manda código INE. Mensajes de
   validación copiados literalmente del `.po` del backend.
+- **Actividades informativas** (`registration_mode`: `signup`|`info`, y
+  `external_url` https, `docs/DIRECTORIO_Y_FAVORITOS.md` del backend): en
+  `ActividadForm` «Solo informativa» oculta el aforo y no lo manda (al
+  editar, el mismo `PATCH` lleva `capacity: null`); modo y enlace solo
+  viajan al editar si cambiaron; el 400 de pasar a informativa con gente
+  apuntada sale literal (`detailOf`). **La fila de `panel/.../events/` no
+  trae `registration_mode`**, así que la tabla no puede etiquetar
+  «Informativa»; lo hace `AttendanceView` con `useEvent` (el backend da 400
+  a `attendance/`, `checkin/` y `attendees/` de una informativa): sin
+  conocer el modo no monta nada que pida asistentes, y con 403/404 del
+  detalle sigue con la vista normal. Los tipos van a mano en
+  `lib/api/types.ts` (el esquema generado aún no los trae).
+- **Directorio del municipio** (Configuración, solo titular:
+  `components/entidad/DirectorioEntidad.tsx`): `listed_in_directory` +
+  ficha pública (`public_description|website|email|phone`) por el mismo
+  `PATCH /api/organizations/{id}/`. Encender pide `ConfirmDialog` (error del
+  backend dentro, cierre en `onSuccess`); apagar va directo. Las
+  administraciones nacen listadas y pueden apagarlo. El teléfono es el de la
+  entidad, nunca el de una persona; web solo https (`lib/net/httpsUrl.ts`).
+  Nunca personas, comunidades ni cifras: el texto de la tarjeta lo dice.
 - **Comunidades**: el código de invitación existe para `private` y
   `private_listed` (backend 75a8b85; `InviteCode.tsx::hasInviteCode`);
   no montes el hook con otra visibilidad (400). También sale en Familias

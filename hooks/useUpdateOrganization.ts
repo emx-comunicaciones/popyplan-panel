@@ -4,7 +4,9 @@
  * `PATCH /api/organizations/{id}/` (`docs/SEGURIDAD_Y_MODERACION.md` §8):
  * lista blanca de campos editables por el `titular`
  * (`description, contact_email, contact_phone, help_phone, website,
- * primary_color, secondary_color, on_call_user`) — `parent` queda fuera
+ * primary_color, secondary_color, on_call_user` y el directorio:
+ * `listed_in_directory, public_description, public_website, public_email,
+ * public_phone`) — `parent` queda fuera
  * (solo `superadmin`, y nunca junto al resto en la misma petición).
  * `logo` también está en la lista blanca y el contrato real espera
  * `multipart/form-data` (un fichero, no una URL de texto): con `logo`
@@ -46,6 +48,12 @@ export interface UpdateOrganizationInput {
   primary_color?: string;
   secondary_color?: string;
   on_call_user?: number | null;
+  /** Directorio público del municipio (`docs/DIRECTORIO_Y_FAVORITOS.md` §2). */
+  listed_in_directory?: boolean;
+  public_description?: string;
+  public_website?: string;
+  public_email?: string;
+  public_phone?: string;
   /**
    * Código INE de la sede. El `titular` sí la edita desde Configuración
    * (spec §2.3: «`place` sí lo puede editar el titular de la entidad en

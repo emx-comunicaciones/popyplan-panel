@@ -146,3 +146,30 @@ describe("useUpdateOrganization (400 por campo)", () => {
     expect(result.current.error?.message).toBe("Introduce una dirección de correo válida.");
   });
 });
+
+describe("useUpdateOrganization (directorio)", () => {
+  it("manda los ajustes del directorio en el mismo PATCH de la ficha", async () => {
+    apiFetchMock.mockResolvedValueOnce(buildOrganization({ listed_in_directory: true }));
+
+    const { result } = renderHook(() => useUpdateOrganization(7), { wrapper });
+    result.current.mutate({
+      listed_in_directory: true,
+      public_description: "Somos",
+      public_website: "https://alfaville.test",
+      public_email: "info@alfaville.test",
+      public_phone: "943123456",
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(apiFetchMock).toHaveBeenCalledWith("/api/organizations/7/", {
+      method: "PATCH",
+      body: {
+        listed_in_directory: true,
+        public_description: "Somos",
+        public_website: "https://alfaville.test",
+        public_email: "info@alfaville.test",
+        public_phone: "943123456",
+      },
+    });
+  });
+});

@@ -36,6 +36,7 @@ import {
   type LogoFileErrorKind,
 } from "@/lib/organizations/validateLogo";
 
+import { DirectorioEntidad } from "@/components/entidad/DirectorioEntidad";
 import { PersonPicker } from "@/components/entidad/PersonPicker";
 import type { PickerOption } from "@/components/ui/SearchPicker";
 import { SedeSelector } from "@/components/plataforma/SedeSelector";
@@ -774,6 +775,9 @@ export function ConfiguracionPanel({ orgId, role, currentUserId }: Configuracion
   return (
     <div className="flex flex-col gap-4">
       <DatosEntidad orgId={orgId} />
+      {/* `equipo` es solo titular en el backend (también el `PATCH` de la
+          ficha pública): el resto de roles no ve la tarjeta. */}
+      {role === "titular" ? <DirectorioEntidad orgId={orgId} /> : null}
       {role === "titular" ? <Equipo orgId={orgId} currentUserId={currentUserId} /> : null}
       <Referencias orgId={orgId} canSeeTeam={role === "titular" || role === "moderador"} />
       <Ambito orgId={orgId} />
