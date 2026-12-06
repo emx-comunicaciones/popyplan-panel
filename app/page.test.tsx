@@ -53,7 +53,7 @@ describe("Home (app/page.tsx)", () => {
       screen.getByRole("heading", { level: 1, name: "Planes sanos, gente activa." }),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Deporte, naturaleza y buena compañía. Sin alcohol ni drogas."),
+      screen.getByText("Planes saludables y seguros: deporte, naturaleza, cultura y buena compañía."),
     ).toBeInTheDocument();
   });
 
@@ -95,7 +95,7 @@ describe("Home (app/page.tsx)", () => {
     }
   });
 
-  it("pinta los tres valores, con el compromiso de planes sin alcohol ni drogas", async () => {
+  it("pinta los tres valores, con el compromiso de planes saludables y seguros", async () => {
     getServerSessionMock.mockResolvedValue(null);
 
     render(await Home());
@@ -104,7 +104,7 @@ describe("Home (app/page.tsx)", () => {
       screen.getByRole("heading", { level: 2, name: "Lo que nos diferencia" }),
     ).toBeInTheDocument();
     for (const name of [
-      "100 % libre de alcohol y drogas",
+      "Planes saludables y seguros",
       "Gente real, planes reales",
       "Tu privacidad, primero",
     ]) {
@@ -268,7 +268,7 @@ describe("Home (app/page.tsx)", () => {
       absolute: "Popyplan · Planes sanos, gente activa",
     });
     expect(metadata.description).toBe(
-      "Deporte, naturaleza y buena compañía. Planes y comunidades sin alcohol ni drogas, cerca de ti.",
+      "Planes saludables y seguros: deporte, naturaleza, cultura y buena compañía, cerca de ti.",
     );
     expect(metadata.openGraph).toMatchObject({
       title: "Popyplan · Planes sanos, gente activa",

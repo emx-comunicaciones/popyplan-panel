@@ -2,8 +2,9 @@
 
 Detalle e historia: `docs/historial/landing.md`.
 
-- **Discurso**: deporte, naturaleza y bienestar para gente sana; planes y
-  comunidades sin alcohol ni drogas. **Nunca** mencionar asociaciones,
+- **Discurso** (propietario, 2026-12-06): app para planes saludables y
+  seguros — deporte, naturaleza, cultura y buena compañía. Tampoco se dice
+  «sin alcohol ni drogas» ni nada que insinúe recuperación. **Nunca** mencionar asociaciones,
   ONG, administraciones, profesionales, panel institucional, adicciones,
   intervención, guardia, red de apoyo ni emparejamiento («match»: no
   existe en esta versión). El panel solo aparece como «Entrar» y «Acceso

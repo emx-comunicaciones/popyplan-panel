@@ -419,7 +419,7 @@
   "landing": {
     "meta": {
       "title": "Popyplan · Healthy plans, active people",
-      "description": "Sport, nature and good company. Plans and communities with no alcohol and no drugs, near you."
+      "description": "Healthy, safe plans: sport, nature, culture and good company, near you."
     },
     "header": {
       "brand": "Popyplan",
@@ -433,7 +433,7 @@
     },
     "hero": {
       "title": "Healthy plans, active people.",
-      "subtitle": "Sport, nature and good company. No alcohol, no drugs.",
+      "subtitle": "Healthy, safe plans: sport, nature, culture and good company.",
       "mockupAlt": "The Popyplan app showing a sports community"
     },
     "stores": {
@@ -464,8 +464,8 @@
     },
     "values": {
       "title": "What makes us different",
-      "cleanTitle": "100 % free of alcohol and drugs",
-      "cleanBody": "Every plan and community on Popyplan is alcohol-free, smoke-free and substance-free. You come here to feel good.",
+      "cleanTitle": "Healthy, safe plans",
+      "cleanBody": "Sport, nature and culture in well-kept settings, with moderation and options to block and report. You come here to feel good.",
       "realTitle": "Real people, real plans",
       "realBody": "Meet-ups that really happen, with QR attendance: no ghost profiles.",
       "privacyTitle": "Your privacy first",

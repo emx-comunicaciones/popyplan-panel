@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl";
 
 /**
  * «Lo que nos diferencia» (rediseño 2026-09-20, bloque 5 del brief):
- * tres tarjetas con lo que hace distinta a Popyplan — planes sin
- * alcohol ni drogas, gente real con asistencia por QR y privacidad.
+ * tres tarjetas con lo que hace distinta a Popyplan — planes
+ * saludables y seguros, gente real con asistencia por QR y privacidad.
  *
  * Ninguna promesa que el producto no cumpla ya: el panel no muestra
  * teléfonos (invariante 9), no guarda datos de salud y la asistencia se

@@ -419,7 +419,7 @@
   "landing": {
     "meta": {
       "title": "Popyplan · Planes sanos, gente activa",
-      "description": "Deporte, naturaleza y buena compañía. Planes y comunidades sin alcohol ni drogas, cerca de ti."
+      "description": "Planes saludables y seguros: deporte, naturaleza, cultura y buena compañía, cerca de ti."
     },
     "header": {
       "brand": "Popyplan",
@@ -433,7 +433,7 @@
     },
     "hero": {
       "title": "Planes sanos, gente activa.",
-      "subtitle": "Deporte, naturaleza y buena compañía. Sin alcohol ni drogas.",
+      "subtitle": "Planes saludables y seguros: deporte, naturaleza, cultura y buena compañía.",
       "mockupAlt": "La app de Popyplan mostrando una comunidad de deporte"
     },
     "stores": {
@@ -464,8 +464,8 @@
     },
     "values": {
       "title": "Lo que nos diferencia",
-      "cleanTitle": "100 % libre de alcohol y drogas",
-      "cleanBody": "Todos los planes y comunidades de Popyplan son sin alcohol, sin humo y sin sustancias. Aquí se viene a estar bien.",
+      "cleanTitle": "Planes saludables y seguros",
+      "cleanBody": "Deporte, naturaleza y cultura en entornos cuidados, con moderación y opciones para bloquear y reportar. Aquí se viene a estar bien.",
       "realTitle": "Gente real, planes reales",
       "realBody": "Quedadas de verdad, con asistencia por QR: nada de perfiles fantasma.",
       "privacyTitle": "Tu privacidad, primero",

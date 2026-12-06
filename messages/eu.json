@@ -419,7 +419,7 @@
   "landing": {
     "meta": {
       "title": "Popyplan · Plan osasuntsuak, jende aktiboa",
-      "description": "Kirola, natura eta konpainia ona. Alkoholik eta drogarik gabeko planak eta komunitateak, zure ondoan."
+      "description": "Plan osasuntsu eta seguruak: kirola, natura, kultura eta konpainia ona, zure ondoan."
     },
     "header": {
       "brand": "Popyplan",
@@ -433,7 +433,7 @@
     },
     "hero": {
       "title": "Plan osasuntsuak, jende aktiboa.",
-      "subtitle": "Kirola, natura eta konpainia ona. Alkoholik eta drogarik gabe.",
+      "subtitle": "Plan osasuntsu eta seguruak: kirola, natura, kultura eta konpainia ona.",
       "mockupAlt": "Popyplan aplikazioa kirol komunitate bat erakusten"
     },
     "stores": {
@@ -464,8 +464,8 @@
     },
     "values": {
       "title": "Zerk bereizten gaituen",
-      "cleanTitle": "% 100 alkoholik eta drogarik gabe",
-      "cleanBody": "Popyplaneko plan eta komunitate guztiak alkoholik, kerik eta substantziarik gabekoak dira. Hona ondo egotera etortzen da.",
+      "cleanTitle": "Plan osasuntsu eta seguruak",
+      "cleanBody": "Kirola, natura eta kultura ingurune zainduetan, moderazioarekin eta blokeatu eta salatzeko aukerekin. Hona ondo egotera etortzen da.",
       "realTitle": "Jende erreala, plan errealak",
       "realBody": "Benetako hitzorduak, QR bidezko bertaratzearekin: mamu-profilik ez.",
       "privacyTitle": "Zure pribatutasuna, lehenengo",

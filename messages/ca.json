@@ -419,7 +419,7 @@
   "landing": {
     "meta": {
       "title": "Popyplan · Plans saludables, gent activa",
-      "description": "Esport, natura i bona companyia. Plans i comunitats sense alcohol ni drogues, a prop teu."
+      "description": "Plans saludables i segurs: esport, natura, cultura i bona companyia, a prop teu."
     },
     "header": {
       "brand": "Popyplan",
@@ -433,7 +433,7 @@
     },
     "hero": {
       "title": "Plans saludables, gent activa.",
-      "subtitle": "Esport, natura i bona companyia. Sense alcohol ni drogues.",
+      "subtitle": "Plans saludables i segurs: esport, natura, cultura i bona companyia.",
       "mockupAlt": "L'aplicació de Popyplan mostrant una comunitat d'esport"
     },
     "stores": {
@@ -464,8 +464,8 @@
     },
     "values": {
       "title": "Què ens diferencia",
-      "cleanTitle": "100 % lliure d'alcohol i drogues",
-      "cleanBody": "Tots els plans i comunitats de Popyplan són sense alcohol, sense fum i sense substàncies. Aquí s'hi ve a estar bé.",
+      "cleanTitle": "Plans saludables i segurs",
+      "cleanBody": "Esport, natura i cultura en entorns cuidats, amb moderació i opcions per bloquejar i denunciar. Aquí s'hi ve a estar bé.",
       "realTitle": "Gent real, plans reals",
       "realBody": "Quedades de veritat, amb assistència per QR: res de perfils fantasma.",
       "privacyTitle": "La teva privacitat, primer",
