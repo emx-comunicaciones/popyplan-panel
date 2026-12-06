@@ -832,21 +832,28 @@ export const CRM = {
 } as const;
 
 /**
- * Suscripciones de pago (`/api/memberships/`, contrato en
- * `popyplan/docs/superpowers/plans/2026-12-06-suscripciones-de-pago.md`).
+ * Suscripciones de pago con Redsys (`/api/memberships/`, contrato en
+ * `popyplan/docs/superpowers/plans/2026-12-06-suscripciones-redsys.md`).
  * El pago se hace solo en el panel web, nunca en las apps.
  */
 export const MEMBERSHIPS = {
   /** `GET` público: precios de los dos planes. */
   PLANS: "/api/memberships/plans/",
-  /** `GET` autenticado: plan, estado y permisos efectivos de la cuenta. */
+  /** `GET` autenticado: plan, estado, `pending_plan` y `last_charge_failed`. */
   ME: "/api/memberships/me/",
   /**
-   * `POST {plan, success_url, cancel_url}` → `{url}` (Stripe Checkout).
-   * 409 `already_subscribed` / `exempt`; 400 si la URL no es de un origen
-   * permitido (`MEMBERSHIP_RETURN_ORIGINS`).
+   * `POST {plan, success_url, cancel_url}` → `{redsys: {url, params}, order}`
+   * (formulario POST al TPV). 409 `already_subscribed` / `exempt`; 503
+   * `not_configured`; 400 si la URL no es de un origen permitido.
    */
   CHECKOUT: "/api/memberships/checkout/",
-  /** `POST {return_url}` → `{url}` (Customer Portal); 404 `no_customer`. */
-  PORTAL: "/api/memberships/portal/",
+  /** `POST` → mismo cuerpo que `ME`. 409 `no_subscription` / `already_canceled`. */
+  CANCEL: "/api/memberships/cancel/",
+  /** `POST` → mismo cuerpo que `ME`. 409 `no_subscription` / `not_canceled`. */
+  RESUME: "/api/memberships/resume/",
+  /**
+   * `POST {plan}` (bajada) → mismo cuerpo que `ME`. 409 `same_plan` /
+   * `upgrade_requires_payment` / `no_subscription`.
+   */
+  CHANGE_PLAN: "/api/memberships/change-plan/",
 } as const;

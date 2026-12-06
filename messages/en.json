@@ -5740,13 +5740,13 @@
         "renewsOn": "Active until {date}, when it renews automatically.",
         "endsOn": "Active until {date}.",
         "cancelNotice": "You have cancelled: it will not renew after that date.",
-        "pastDue": "We couldn't charge your last payment. Update your payment method to keep your access."
+        "chargeFailed": "We couldn't charge your renewal, so your subscription has been cancelled. You can subscribe again whenever you want."
       },
       "plans": {
         "heading": "Choose your plan",
         "perMonth": "/ month",
         "taxIncluded": "VAT included",
-        "cancelAnytime": "Cancel whenever you want from your subscription settings.",
+        "cancelAnytime": "Cancel any time from this page.",
         "subscribe": "Subscribe",
         "redirecting": "Redirecting…",
         "subscribeAria": "Subscribe to the {plan} plan",
@@ -5760,19 +5760,49 @@
           "description": "Own communities. Includes everything in Organiser."
         },
         "consent": "I accept the subscription terms and request immediate access; I understand that once I start I lose the 14-day right of withdrawal.",
-        "consentLink": "Read the terms (section 7)"
+        "consentLink": "Read the terms (section 7)",
+        "cardPayment": "Payment is made by card on Redsys's secure payment page; we never store your card details."
       },
       "manage": {
         "title": "Manage subscription",
-        "description": "Change plan, cancel or update your payment method.",
-        "button": "Manage subscription",
-        "opening": "Opening…"
+        "working": "One moment…",
+        "payNow": {
+          "description": "You can subscribe again with another card; your new period starts today.",
+          "button": "Subscribe again"
+        },
+        "upgrade": {
+          "title": "Upgrade to Community",
+          "description": "You are charged now and the period restarts today. The Organizer month you already paid is not refunded.",
+          "button": "Upgrade to Community"
+        },
+        "downgrade": {
+          "title": "Downgrade to Organizer",
+          "description": "The change applies at your next renewal; until then you keep Community.",
+          "button": "Downgrade to Organizer"
+        },
+        "pending": "It will apply on {date}: you will move to {plan}.",
+        "cancel": {
+          "button": "Cancel subscription",
+          "confirmTitle": "Cancel your subscription?",
+          "confirmBody": "Your access stays active until {date}. After that it won't renew and you won't be charged again.",
+          "confirmYes": "Yes, cancel",
+          "confirmNo": "No, keep it"
+        },
+        "resume": {
+          "description": "You have cancelled your subscription: your access ends on {date}. You can resume it until then.",
+          "button": "Resume subscription"
+        }
       },
       "notices": {
         "alreadySubscribed": "You already have an active subscription. You can change or cancel it from here.",
         "checkoutError": "We couldn't start the payment. Please try again in a moment.",
-        "portalError": "We couldn't open the subscription settings. Please try again in a moment.",
-        "noCustomer": "You haven't paid for any subscription yet, so there is nothing to manage."
+        "notConfigured": "Card payment isn't available right now. Please try again later.",
+        "actionError": "We couldn't complete the change. Please try again in a moment.",
+        "noSubscription": "You have no active subscription to manage.",
+        "alreadyCanceled": "Your subscription was already cancelled.",
+        "notCanceled": "Your subscription wasn't cancelled.",
+        "samePlan": "You already have that plan.",
+        "upgradeRequiresPayment": "To upgrade you have to pay for the new plan: use the “Upgrade to Community” button."
       },
       "gracias": {
         "title": "Thank you",

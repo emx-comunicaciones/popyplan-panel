@@ -5740,13 +5740,13 @@
         "renewsOn": "Activa fins al {date}, quan es renova automàticament.",
         "endsOn": "Activa fins al {date}.",
         "cancelNotice": "Has cancel·lat: no es renovarà després d'aquesta data.",
-        "pastDue": "No hem pogut cobrar el teu últim pagament. Actualitza el mètode de pagament per no perdre l'accés."
+        "chargeFailed": "No hem pogut cobrar la renovació i la teva subscripció s'ha donat de baixa. Pots tornar a subscriure't quan vulguis."
       },
       "plans": {
         "heading": "Tria el teu pla",
         "perMonth": "/ mes",
         "taxIncluded": "IVA inclòs",
-        "cancelAnytime": "Cancel·la quan vulguis des de la gestió de la teva subscripció.",
+        "cancelAnytime": "Cancel·la quan vulguis des d'aquesta pàgina.",
         "subscribe": "Subscriure'm",
         "redirecting": "Redirigint…",
         "subscribeAria": "Subscriure'm al pla {plan}",
@@ -5760,19 +5760,49 @@
           "description": "Sigues propietari de comunitats. Inclou tot el d'Organitzador."
         },
         "consent": "Accepto les condicions de subscripció i sol·licito l'accés immediat; entenc que en començar perdo el dret de desistiment de 14 dies.",
-        "consentLink": "Llegir les condicions (apartat 7)"
+        "consentLink": "Llegir les condicions (apartat 7)",
+        "cardPayment": "El pagament es fa amb targeta a la passarel·la segura de Redsys; no guardem les dades de la teva targeta."
       },
       "manage": {
-        "title": "Gestionar subscripció",
-        "description": "Canvia de pla, cancel·la o actualitza el teu mètode de pagament.",
-        "button": "Gestionar subscripció",
-        "opening": "Obrint…"
+        "title": "Gestionar la subscripció",
+        "working": "Un moment…",
+        "payNow": {
+          "description": "Pots tornar a subscriure't amb una altra targeta; el nou període comença avui.",
+          "button": "Tornar a subscriure'm"
+        },
+        "upgrade": {
+          "title": "Pujar a Comunitat",
+          "description": "Es cobra ara i el període es reinicia avui. El mes d'Organitzador ja pagat no es retorna.",
+          "button": "Pujar a Comunitat"
+        },
+        "downgrade": {
+          "title": "Baixar a Organitzador",
+          "description": "El canvi s'aplica a la propera renovació; fins llavors mantens Comunitat.",
+          "button": "Baixar a Organitzador"
+        },
+        "pending": "S'aplicarà el {date}: passaràs a {plan}.",
+        "cancel": {
+          "button": "Cancel·lar la subscripció",
+          "confirmTitle": "Vols cancel·lar la subscripció?",
+          "confirmBody": "El teu accés seguirà actiu fins al {date}. Després no es renovarà ni se't cobrarà més.",
+          "confirmYes": "Sí, cancel·lar",
+          "confirmNo": "No, mantenir-la"
+        },
+        "resume": {
+          "description": "Has cancel·lat la subscripció: el teu accés acaba el {date}. Pots reprendre-la fins llavors.",
+          "button": "Reprendre la subscripció"
+        }
       },
       "notices": {
         "alreadySubscribed": "Ja tens una subscripció activa. Pots canviar-la o cancel·lar-la des d'aquí.",
-        "checkoutError": "No hem pogut iniciar el pagament. Torna-ho a provar d'aquí un moment.",
-        "portalError": "No hem pogut obrir la gestió de la subscripció. Torna-ho a provar d'aquí un moment.",
-        "noCustomer": "Encara no has pagat cap subscripció, així que no hi ha res per gestionar."
+        "checkoutError": "No hem pogut iniciar el pagament. Torna-ho a provar d'aquí a un moment.",
+        "notConfigured": "El pagament amb targeta no està disponible ara mateix. Torna-ho a provar més tard.",
+        "actionError": "No hem pogut completar el canvi. Torna-ho a provar d'aquí a un moment.",
+        "noSubscription": "No tens cap subscripció activa per gestionar.",
+        "alreadyCanceled": "La teva subscripció ja estava cancel·lada.",
+        "notCanceled": "La teva subscripció no estava cancel·lada.",
+        "samePlan": "Ja tens aquest pla.",
+        "upgradeRequiresPayment": "Per pujar de pla cal pagar el pla nou: fes servir el botó «Pujar a Comunitat»."
       },
       "gracias": {
         "title": "Gràcies",

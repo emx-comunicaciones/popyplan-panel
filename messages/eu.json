@@ -5740,13 +5740,13 @@
         "renewsOn": "{date} arte aktibo, orduan automatikoki berritzen da.",
         "endsOn": "{date} arte aktibo.",
         "cancelNotice": "Ezeztatu duzu: data horren ondoren ez da berrituko.",
-        "pastDue": "Ezin izan dugu zure azken ordainketa kobratu. Eguneratu ordainketa-modua sarbidea ez galtzeko."
+        "chargeFailed": "Ezin izan dugu berritzea kobratu, eta zure harpidetzari baja eman zaio. Nahi duzunean harpidetu zaitezke berriro."
       },
       "plans": {
         "heading": "Aukeratu zure plana",
         "perMonth": "/ hilabete",
         "taxIncluded": "BEZa barne",
-        "cancelAnytime": "Ezeztatu nahi duzunean, zure harpidetzaren kudeaketatik.",
+        "cancelAnytime": "Utzi nahi duzunean, orri honetatik.",
         "subscribe": "Harpidetu",
         "redirecting": "Birbideratzen…",
         "subscribeAria": "Harpidetu {plan} planean",
@@ -5760,19 +5760,49 @@
           "description": "Izan komunitateen jabe. Antolatzailearen guztia barne."
         },
         "consent": "Harpidetza-baldintzak onartzen ditut eta berehalako sarbidea eskatzen dut; ulertzen dut hasten naizenean 14 eguneko atzera egiteko eskubidea galtzen dudala.",
-        "consentLink": "Irakurri baldintzak (7. atala)"
+        "consentLink": "Irakurri baldintzak (7. atala)",
+        "cardPayment": "Ordainketa txartelaz egiten da Redsysen ordainketa-pasabide seguruan; ez ditugu zure txartelaren datuak gordetzen."
       },
       "manage": {
-        "title": "Kudeatu harpidetza",
-        "description": "Aldatu plana, ezeztatu edo eguneratu ordainketa-modua.",
-        "button": "Kudeatu harpidetza",
-        "opening": "Irekitzen…"
+        "title": "Harpidetza kudeatu",
+        "working": "Une bat…",
+        "payNow": {
+          "description": "Berriro harpidetu zaitezke beste txartel batekin; aldi berria gaur hasten da.",
+          "button": "Berriro harpidetu"
+        },
+        "upgrade": {
+          "title": "Komunitate planera igo",
+          "description": "Orain kobratzen da eta epea gaur berrabiarazten da. Ordaindutako Antolatzaile hilabetea ez da itzultzen.",
+          "button": "Komunitate planera igo"
+        },
+        "downgrade": {
+          "title": "Antolatzaile planera jaitsi",
+          "description": "Aldaketa hurrengo berritzean aplikatuko da; ordura arte Komunitatea mantenduko duzu.",
+          "button": "Antolatzaile planera jaitsi"
+        },
+        "pending": "Aldaketa hau data honetan aplikatuko da: {date}. {plan} planera pasatuko zara.",
+        "cancel": {
+          "button": "Harpidetza ezeztatu",
+          "confirmTitle": "Harpidetza ezeztatu nahi duzu?",
+          "confirmBody": "Zure sarbidea aktibo egongo da data honetara arte: {date}. Ondoren ez da berrituko eta ez zaizu gehiago kobratuko.",
+          "confirmYes": "Bai, ezeztatu",
+          "confirmNo": "Ez, mantendu"
+        },
+        "resume": {
+          "description": "Harpidetza ezeztatu duzu: zure sarbidea data honetan amaituko da: {date}. Ordura arte berreskura dezakezu.",
+          "button": "Harpidetza berreskuratu"
+        }
       },
       "notices": {
-        "alreadySubscribed": "Harpidetza aktiboa duzu dagoeneko. Hemendik alda edo ezeztatu dezakezu.",
+        "alreadySubscribed": "Harpidetza aktibo bat duzu jada. Hemendik alda edo ezeztatu dezakezu.",
         "checkoutError": "Ezin izan dugu ordainketa hasi. Saiatu berriro une batean.",
-        "portalError": "Ezin izan dugu harpidetzaren kudeaketa ireki. Saiatu berriro une batean.",
-        "noCustomer": "Oraindik ez duzu harpidetzarik ordaindu, beraz ez dago kudeatzeko ezer."
+        "notConfigured": "Txartelaren bidezko ordainketa ez dago erabilgarri orain. Saiatu berriro geroago.",
+        "actionError": "Ezin izan dugu aldaketa burutu. Saiatu berriro une batean.",
+        "noSubscription": "Ez duzu kudeatzeko harpidetza aktiborik.",
+        "alreadyCanceled": "Zure harpidetza ezeztatuta zegoen jada.",
+        "notCanceled": "Zure harpidetza ez zegoen ezeztatuta.",
+        "samePlan": "Plan hori duzu jada.",
+        "upgradeRequiresPayment": "Plana igotzeko plan berria ordaindu behar da: erabili «Komunitate planera igo» botoia."
       },
       "gracias": {
         "title": "Eskerrik asko",

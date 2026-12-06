@@ -7,7 +7,6 @@ import {
   formatPlanPrice,
   hasActiveSubscription,
   parsePlanParam,
-  portalReturnUrl,
 } from "./plans";
 
 const me = (over: Partial<MembershipMe>): MembershipMe => ({
@@ -44,11 +43,10 @@ describe("plans", () => {
     expect(formatPlanPrice(1999, "eur", "es")).toMatch(/19,99/);
   });
 
-  it("checkoutReturnUrls deja el marcador de Stripe sin codificar", () => {
+  it("checkoutReturnUrls no lleva marcadores de pasarela", () => {
     expect(checkoutReturnUrls("https://panel.test")).toEqual({
-      success_url: "https://panel.test/cuenta/suscripcion/gracias?session_id={CHECKOUT_SESSION_ID}",
+      success_url: "https://panel.test/cuenta/suscripcion/gracias",
       cancel_url: "https://panel.test/cuenta/suscripcion",
     });
-    expect(portalReturnUrl("https://panel.test")).toBe("https://panel.test/cuenta/suscripcion");
   });
 });
