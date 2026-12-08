@@ -2,7 +2,6 @@
 
 import { ActividadesTable } from "@/components/entidad/ActividadesTable";
 import type { EventAudience } from "@/lib/api/types";
-import { planIncludesCommunities } from "@/lib/memberships/plans";
 
 export interface NegocioActividadesProps {
   orgId: number | string;
@@ -16,10 +15,11 @@ export interface NegocioActividadesProps {
  * Actividades de un negocio: la misma tabla y formulario que las de una
  * entidad, salvo que un negocio no tiene «solo la entidad» como espacio y
  * publicar en una comunidad suya exige el plan `business_plus`: con otro plan
- * conocido, el formulario no ofrece la comunidad.
+ * `business`, el formulario no ofrece la comunidad.
  */
 export function NegocioActividades({ orgId, slug, canManage, plan }: NegocioActividadesProps) {
-  const knownWithoutCommunities = plan != null && !planIncludesCommunities(plan);
+  // Solo el plan básico bloquea las comunidades (con `none` y cobro apagado el servidor las deja).
+  const knownWithoutCommunities = plan === "business";
   const audiences: readonly EventAudience[] = knownWithoutCommunities ? ["anyone"] : ["anyone", "community"];
   return (
     <ActividadesTable orgId={orgId} slug={slug} canOpenAttendance canManage={canManage} audiences={audiences} />

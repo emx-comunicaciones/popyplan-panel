@@ -6,7 +6,7 @@ import { ComunidadesPanel } from "@/components/entidad/ComunidadesPanel";
 import { Card } from "@/components/ui/Card";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { useMembershipPlans } from "@/hooks/useMemberships";
-import { FALLBACK_PLANS, formatPlanPrice, planIncludesCommunities } from "@/lib/memberships/plans";
+import { FALLBACK_PLANS, formatPlanPrice } from "@/lib/memberships/plans";
 
 export interface NegocioComunidadesProps {
   orgId: number | string;
@@ -28,7 +28,8 @@ export function NegocioComunidades({ orgId, slug, canManage, plan, isOwner = fal
   const t = useTranslations("negocio.comunidades");
   const locale = useLocale();
   const plans = useMembershipPlans();
-  if (plan != null && !planIncludesCommunities(plan)) {
+  // Solo el plan básico las bloquea: con `none` (cobro apagado) o inactivo manda el aviso de estado.
+  if (plan === "business") {
     const plusPlan = (plans.data && plans.data.length > 0 ? plans.data : FALLBACK_PLANS).find(
       (candidate) => candidate.code === "business_plus",
     );

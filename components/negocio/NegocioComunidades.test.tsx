@@ -21,10 +21,16 @@ describe("NegocioComunidades", () => {
   });
 
   it("plan básico para un moderador: tarjeta sin botón, avisa de que es cosa de la persona titular", () => {
-    render(<NegocioComunidades orgId={1} slug="gym" canManage plan="none" />);
+    render(<NegocioComunidades orgId={1} slug="gym" canManage plan="business" />);
     expect(screen.getByText("Comunidades con la marca de tu negocio")).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Subir de tarifa" })).not.toBeInTheDocument();
     expect(screen.getByText(/Solo la persona titular del negocio puede subir de tarifa/)).toBeInTheDocument();
+  });
+
+  it("plan none (cobro apagado, negocio activo): el panel, sin tarjeta de subir", () => {
+    render(<NegocioComunidades orgId={1} slug="gym" canManage plan="none" isOwner />);
+    expect(screen.getByText("panel de comunidades")).toBeInTheDocument();
+    expect(screen.queryByText("Comunidades con la marca de tu negocio")).not.toBeInTheDocument();
   });
 
   it("plan con comunidades: el panel", () => {
