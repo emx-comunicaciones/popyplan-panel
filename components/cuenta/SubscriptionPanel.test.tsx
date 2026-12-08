@@ -14,8 +14,8 @@ import { ApiError } from "@/lib/api/client";
 import { SubscriptionPanel } from "./SubscriptionPanel";
 
 const PLANS = [
-  { code: "organizer", price_cents: 2000, currency: "eur", interval: "month", tax_included: true, includes: ["create_events"] },
-  { code: "community_owner", price_cents: 5000, currency: "eur", interval: "month", tax_included: true, includes: ["create_events", "own_community"] },
+  { code: "business", price_cents: 2000, currency: "eur", interval: "month", tax_included: true, includes: ["create_events"] },
+  { code: "business_plus", price_cents: 5000, currency: "eur", interval: "month", tax_included: true, includes: ["create_events", "own_community"] },
 ];
 const ME_NONE = {
   plan: "none", status: "none", current_period_end: null, cancel_at_period_end: false,
@@ -23,10 +23,10 @@ const ME_NONE = {
 };
 
 const ORGANIZER = {
-  ...ME_NONE, plan: "organizer", status: "active", current_period_end: "2027-01-06T10:00:00Z",
+  ...ME_NONE, plan: "business", status: "active", current_period_end: "2027-01-06T10:00:00Z",
   can_create_events: true, pending_plan: null, last_charge_failed: false,
 };
-const COMMUNITY = { ...ORGANIZER, plan: "community_owner", can_own_community: true };
+const COMMUNITY = { ...ORGANIZER, plan: "business_plus", can_own_community: true };
 const REDSYS_RESPONSE = {
   redsys: {
     url: "https://sis-t.redsys.es:25443/sis/realizarPago",
@@ -66,13 +66,13 @@ describe("SubscriptionPanel", () => {
     mockApi(ME_NONE);
     render(<SubscriptionPanel initialPlan={null} />);
 
-    expect(await screen.findByText("Organizador")).toBeInTheDocument();
-    expect(screen.getByText("Comunidad")).toBeInTheDocument();
+    expect(await screen.findByText("Negocio")).toBeInTheDocument();
+    expect(screen.getByText("Negocio con comunidades")).toBeInTheDocument();
     expect(screen.getByText(/20\s€/)).toBeInTheDocument();
     expect(screen.getByText(/50\s€/)).toBeInTheDocument();
     expect(screen.getAllByText("IVA incluido")).toHaveLength(2);
     expect(screen.getByText(/Cancela cuando quieras/)).toBeInTheDocument();
-    expect(screen.getByText(/Incluye todo lo de Organizador/)).toBeInTheDocument();
+    expect(screen.getByText(/Todo lo de Negocio/)).toBeInTheDocument();
   });
 
   it("si /plans/ falla, usa los precios de respaldo", async () => {
@@ -83,10 +83,10 @@ describe("SubscriptionPanel", () => {
 
   it("?plan= resalta el plan indicado", async () => {
     mockApi(ME_NONE);
-    render(<SubscriptionPanel initialPlan="community_owner" />);
-    await screen.findByText("Organizador");
-    expect(screen.getByTestId("plan-community_owner")).toHaveAttribute("data-selected", "true");
-    expect(screen.getByTestId("plan-organizer")).toHaveAttribute("data-selected", "false");
+    render(<SubscriptionPanel initialPlan="business_plus" />);
+    await screen.findByText("Negocio");
+    expect(screen.getByTestId("plan-business_plus")).toHaveAttribute("data-selected", "true");
+    expect(screen.getByTestId("plan-business")).toHaveAttribute("data-selected", "false");
   });
 
   it("sin marcar el consentimiento los botones están deshabilitados y no se llama al checkout", async () => {
@@ -108,11 +108,11 @@ describe("SubscriptionPanel", () => {
     mockApi(ME_NONE, PLANS, { "/api/memberships/checkout/": REDSYS_RESPONSE });
     render(<SubscriptionPanel initialPlan={null} />);
     await userEvent.click(await screen.findByRole("checkbox"));
-    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Organizador" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Negocio" }));
 
     await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
     const call = apiFetchMock.mock.calls.find((c) => c[0] === "/api/memberships/checkout/");
-    expect(call?.[1].body.plan).toBe("organizer");
+    expect(call?.[1].body.plan).toBe("business");
     expect(call?.[1].body.success_url).toMatch(/\/cuenta\/suscripcion\/gracias$/);
     expect(call?.[1].body.success_url).not.toContain("CHECKOUT_SESSION_ID");
     expect(call?.[1].body.cancel_url).toMatch(/\/cuenta\/suscripcion$/);
@@ -134,7 +134,7 @@ describe("SubscriptionPanel", () => {
     });
     render(<SubscriptionPanel initialPlan={null} />);
     await userEvent.click(await screen.findByRole("checkbox"));
-    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Comunidad" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Negocio con comunidades" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(/No hemos podido iniciar el pago/);
     expect(submitSpy).not.toHaveBeenCalled();
     expect(document.querySelector("form[data-redsys-form]")).toBeNull();
@@ -144,7 +144,7 @@ describe("SubscriptionPanel", () => {
     mockApi(ME_NONE, PLANS, { "/api/memberships/checkout/": new ApiError(503, { code: "not_configured" }) });
     render(<SubscriptionPanel initialPlan={null} />);
     await userEvent.click(await screen.findByRole("checkbox"));
-    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Organizador" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Negocio" }));
     expect(await screen.findByText(/pago con tarjeta no está disponible/)).toBeInTheDocument();
   });
 
@@ -154,7 +154,7 @@ describe("SubscriptionPanel", () => {
     });
     render(<SubscriptionPanel initialPlan={null} />);
     await userEvent.click(await screen.findByRole("checkbox"));
-    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Organizador" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Suscribirme al plan Negocio" }));
     expect(await screen.findByText(/Ya tienes una suscripción activa/)).toBeInTheDocument();
     await waitFor(() => expect(apiFetchMock.mock.calls.filter((c) => c[0] === "/api/memberships/me/").length).toBeGreaterThan(1));
   });
@@ -162,7 +162,7 @@ describe("SubscriptionPanel", () => {
   it("sin cancelar: no menciona Stripe ni el portal", async () => {
     mockApi(ORGANIZER);
     const { container } = render(<SubscriptionPanel initialPlan={null} />);
-    await screen.findByText("Plan actual: Organizador");
+    await screen.findByText("Plan actual: Negocio");
     expect(container.textContent).not.toMatch(/stripe|portal/i);
     expect(screen.queryByRole("button", { name: /Suscribirme/ })).not.toBeInTheDocument();
   });
@@ -219,24 +219,24 @@ describe("SubscriptionPanel", () => {
     expect(await screen.findByText("Tu suscripción no estaba cancelada.")).toBeInTheDocument();
   });
 
-  it("bajar de Comunidad a Organizador llama a /change-plan/ y muestra la fecha", async () => {
-    mockApi(COMMUNITY, PLANS, { "/api/memberships/change-plan/": { ...COMMUNITY, pending_plan: "organizer" } });
+  it("bajar de Comunidad a Negocio llama a /change-plan/ y muestra la fecha", async () => {
+    mockApi(COMMUNITY, PLANS, { "/api/memberships/change-plan/": { ...COMMUNITY, pending_plan: "business" } });
     render(<SubscriptionPanel initialPlan={null} />);
-    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Organizador" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Negocio" }));
     await waitFor(() =>
       expect(apiFetchMock).toHaveBeenCalledWith("/api/memberships/change-plan/", {
         method: "POST",
-        body: { plan: "organizer" },
+        body: { plan: "business" },
       }),
     );
-    expect(await screen.findByText(/Se aplicará el 6 de enero de 2027: pasarás a Organizador/)).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Bajar a Organizador" })).not.toBeInTheDocument();
+    expect(await screen.findByText(/Se aplicará el 6 de enero de 2027: pasarás a Negocio/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Bajar a Negocio" })).not.toBeInTheDocument();
   });
 
   it("409 same_plan y upgrade_requires_payment tienen mensaje", async () => {
     mockApi(COMMUNITY, PLANS, { "/api/memberships/change-plan/": new ApiError(409, { code: "same_plan" }) });
     render(<SubscriptionPanel initialPlan={null} />);
-    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Organizador" }));
+    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Negocio" }));
     expect(await screen.findByText("Ya tienes ese plan.")).toBeInTheDocument();
   });
 
@@ -245,21 +245,21 @@ describe("SubscriptionPanel", () => {
       "/api/memberships/change-plan/": new ApiError(409, { code: "upgrade_requires_payment" }),
     });
     render(<SubscriptionPanel initialPlan={null} />);
-    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Organizador" }));
-    expect(await screen.findByText(/Para subir de plan hay que pagar/)).toBeInTheDocument();
+    await userEvent.click(await screen.findByRole("button", { name: "Bajar a Negocio" }));
+    expect(await screen.findByText(/Para subir de tarifa hay que pagar/)).toBeInTheDocument();
   });
 
-  it("subir a Comunidad exige consentimiento y hace checkout de community_owner", async () => {
+  it("subir a Comunidad exige consentimiento y hace checkout de business_plus", async () => {
     mockApi(ORGANIZER, PLANS, { "/api/memberships/checkout/": REDSYS_RESPONSE });
     render(<SubscriptionPanel initialPlan={null} />);
-    const button = await screen.findByRole("button", { name: "Subir a Comunidad" });
+    const button = await screen.findByRole("button", { name: "Subir a Negocio con comunidades" });
     expect(screen.getByText(/no se devuelve/)).toBeInTheDocument();
     expect(button).toBeDisabled();
     await userEvent.click(screen.getByRole("checkbox"));
     await userEvent.click(button);
     await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
     const call = apiFetchMock.mock.calls.find((c) => c[0] === "/api/memberships/checkout/");
-    expect(call?.[1].body.plan).toBe("community_owner");
+    expect(call?.[1].body.plan).toBe("business_plus");
   });
 
   it("cobro fallido: aviso y «Volver a suscribirme» con el plan actual", async () => {
@@ -274,7 +274,7 @@ describe("SubscriptionPanel", () => {
     await userEvent.click(button);
     await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
     const call = apiFetchMock.mock.calls.find((c) => c[0] === "/api/memberships/checkout/");
-    expect(call?.[1].body.plan).toBe("community_owner");
+    expect(call?.[1].body.plan).toBe("business_plus");
   });
 
   it("cobro fallido y baja: aviso y los planes para volver a suscribirse", async () => {
@@ -283,12 +283,12 @@ describe("SubscriptionPanel", () => {
     });
     render(<SubscriptionPanel initialPlan={null} />);
     expect((await screen.findAllByText(/se ha dado de baja/)).length).toBeGreaterThan(0);
-    const button = screen.getByRole("button", { name: /Suscribirme al plan Comunidad/ });
+    const button = screen.getByRole("button", { name: /Suscribirme al plan Negocio con comunidades/ });
     await userEvent.click(screen.getByRole("checkbox"));
     await userEvent.click(button);
     await waitFor(() => expect(submitSpy).toHaveBeenCalledTimes(1));
     const call = apiFetchMock.mock.calls.find((c) => c[0] === "/api/memberships/checkout/");
-    expect(call?.[1].body.plan).toBe("community_owner");
+    expect(call?.[1].body.plan).toBe("business_plus");
   });
 
   it("cuenta exenta: mensaje y sin botones de compra", async () => {
@@ -303,5 +303,23 @@ describe("SubscriptionPanel", () => {
     render(<SubscriptionPanel initialPlan={null} />);
     expect(await screen.findByText("No hemos podido cargar tu suscripción.")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
+  });
+
+  it("sin negocio: no hay tarifas, solo el enlace para dar de alta el negocio", async () => {
+    mockApi({ ...ME_NONE, business: null });
+    render(<SubscriptionPanel initialPlan={null} />);
+    expect(await screen.findByText("Primero, tu negocio")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Dar de alta mi negocio" })).toHaveAttribute("href", "/negocio/alta");
+    expect(screen.queryByTestId("plan-business")).not.toBeInTheDocument();
+  });
+
+  it("409 business_required en el checkout remite al alta del negocio", async () => {
+    mockApi({ ...ME_NONE, business: { id: 1, slug: "gym", name: "Gym", active: false, plan: "none" } }, PLANS, {
+      "/api/memberships/checkout/": new ApiError(409, { code: "business_required" }),
+    });
+    render(<SubscriptionPanel initialPlan={null} />);
+    await userEvent.click(await screen.findByRole("checkbox"));
+    await userEvent.click(screen.getByRole("button", { name: "Suscribirme al plan Negocio" }));
+    expect(await screen.findByRole("link", { name: "Dar de alta mi negocio" })).toBeInTheDocument();
   });
 });

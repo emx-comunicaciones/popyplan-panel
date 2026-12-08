@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { LinkButton } from "@/components/ui/LinkButton";
 import { useMembershipMe } from "@/hooks/useMemberships";
 import { hasActiveSubscription } from "@/lib/memberships/plans";
 
@@ -31,7 +32,8 @@ export function GraciasPanel() {
     return () => clearTimeout(id);
   }, []);
 
-  const community = meQuery.data?.plan === "community_owner";
+  const business = meQuery.data?.business ?? null;
+  const community = meQuery.data?.plan === "business_plus";
 
   return (
     <div className="flex flex-col gap-3">
@@ -39,7 +41,7 @@ export function GraciasPanel() {
         <div role="status" className="rounded-lg border border-border bg-white p-4">
           <p className="text-base font-semibold text-text-base">{t("successTitle")}</p>
           <p className="mt-1 text-[15px] text-text-base">
-            {community ? t("successCommunity") : t("successOrganizer")}
+            {community ? t("successCommunity") : t("successBusiness")}
           </p>
         </div>
       ) : timedOut ? (
@@ -52,6 +54,11 @@ export function GraciasPanel() {
           {t("confirming")}
         </p>
       )}
+      {active && business ? (
+        <LinkButton href={`/entidad/${business.slug}`} className="w-full sm:w-auto sm:self-start">
+          {t("goToBusiness")}
+        </LinkButton>
+      ) : null}
       <Link
         href="/cuenta/suscripcion"
         className="text-sm font-medium text-primary-700 underline underline-offset-2"

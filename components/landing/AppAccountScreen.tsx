@@ -81,11 +81,8 @@ export function AppAccountScreen() {
             <a href="popyplan://" className={DARK_BUTTON_CLASS}>
               {t("openApp")}
             </a>
-            <Link
-              href="/cuenta/suscripcion"
-              className={QUIET_LINK_CLASS}
-            >
-              {t("subscription")}
+            <Link href="/negocio/alta" className={QUIET_LINK_CLASS}>
+              {t("registerBusiness")}
             </Link>
             <LogoutButton />
           </div>

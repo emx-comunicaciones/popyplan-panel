@@ -23,17 +23,17 @@ const me = (over: Partial<MembershipMe>): MembershipMe => ({
 
 describe("plans", () => {
   it("parsePlanParam solo acepta los dos códigos", () => {
-    expect(parsePlanParam("organizer")).toBe("organizer");
-    expect(parsePlanParam(["community_owner", "x"])).toBe("community_owner");
+    expect(parsePlanParam("business")).toBe("business");
+    expect(parsePlanParam(["business_plus", "x"])).toBe("business_plus");
     expect(parsePlanParam("otro")).toBeNull();
     expect(parsePlanParam(undefined)).toBeNull();
   });
 
   it("hasActiveSubscription: active, trialing y past_due dan acceso", () => {
-    expect(hasActiveSubscription(me({ plan: "organizer", status: "active" }))).toBe(true);
-    expect(hasActiveSubscription(me({ plan: "organizer", status: "trialing" }))).toBe(true);
-    expect(hasActiveSubscription(me({ plan: "community_owner", status: "past_due" }))).toBe(true);
-    expect(hasActiveSubscription(me({ plan: "organizer", status: "canceled" }))).toBe(false);
+    expect(hasActiveSubscription(me({ plan: "business", status: "active" }))).toBe(true);
+    expect(hasActiveSubscription(me({ plan: "business", status: "trialing" }))).toBe(true);
+    expect(hasActiveSubscription(me({ plan: "business_plus", status: "past_due" }))).toBe(true);
+    expect(hasActiveSubscription(me({ plan: "business", status: "canceled" }))).toBe(false);
     expect(hasActiveSubscription(me({ plan: "none", status: "active" }))).toBe(false);
     expect(hasActiveSubscription(undefined)).toBe(false);
   });

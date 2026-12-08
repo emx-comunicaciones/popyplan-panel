@@ -40,12 +40,12 @@ describe("useMemberships", () => {
   it("checkout manda plan y las dos URLs de vuelta, sin marcador de sesión", async () => {
     apiFetchMock.mockResolvedValue({ redsys: { url: "https://sis.redsys.es/x", params: {} }, order: "2612AB12CD34" });
     const { result } = renderHook(() => useStartCheckout(), { wrapper });
-    result.current.mutate("community_owner");
+    result.current.mutate("business_plus");
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(apiFetchMock).toHaveBeenCalledWith(MEMBERSHIPS.CHECKOUT, {
       method: "POST",
       body: {
-        plan: "community_owner",
+        plan: "business_plus",
         success_url: `${window.location.origin}/cuenta/suscripcion/gracias`,
         cancel_url: `${window.location.origin}/cuenta/suscripcion`,
       },
@@ -53,7 +53,7 @@ describe("useMemberships", () => {
   });
 
   it("cancelar, reanudar y cambiar de plan hacen POST a sus rutas", async () => {
-    apiFetchMock.mockResolvedValue({ plan: "organizer" });
+    apiFetchMock.mockResolvedValue({ plan: "business" });
     const cancel = renderHook(() => useCancelSubscription(), { wrapper });
     cancel.result.current.mutate();
     await waitFor(() => expect(cancel.result.current.isSuccess).toBe(true));
@@ -65,8 +65,8 @@ describe("useMemberships", () => {
     expect(apiFetchMock).toHaveBeenCalledWith(MEMBERSHIPS.RESUME, { method: "POST" });
 
     const change = renderHook(() => useChangePlan(), { wrapper });
-    change.result.current.mutate("organizer");
+    change.result.current.mutate("business");
     await waitFor(() => expect(change.result.current.isSuccess).toBe(true));
-    expect(apiFetchMock).toHaveBeenCalledWith(MEMBERSHIPS.CHANGE_PLAN, { method: "POST", body: { plan: "organizer" } });
+    expect(apiFetchMock).toHaveBeenCalledWith(MEMBERSHIPS.CHANGE_PLAN, { method: "POST", body: { plan: "business" } });
   });
 });

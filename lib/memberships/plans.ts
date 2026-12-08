@@ -5,24 +5,24 @@
  */
 import type { MembershipMe, MembershipPlan, MembershipPlanCode } from "@/lib/api/types";
 
-export const PLAN_CODES: readonly MembershipPlanCode[] = ["organizer", "community_owner"];
+export const PLAN_CODES: readonly MembershipPlanCode[] = ["business", "business_plus"];
 
 export const FALLBACK_PLANS: MembershipPlan[] = [
   {
-    code: "organizer",
+    code: "business",
     price_cents: 2000,
     currency: "eur",
     interval: "month",
     tax_included: true,
-    includes: ["create_events"],
+    includes: ["publish_as_business", "business_stats"],
   },
   {
-    code: "community_owner",
+    code: "business_plus",
     price_cents: 5000,
     currency: "eur",
     interval: "month",
     tax_included: true,
-    includes: ["create_events", "own_community"],
+    includes: ["publish_as_business", "business_stats", "business_communities"],
   },
 ];
 
@@ -34,6 +34,11 @@ export function parsePlanParam(value: string | string[] | null | undefined): Mem
 
 /** Estados que dan acceso (contrato: `active`, `trialing`, `past_due`). */
 const ACCESS_STATUSES = new Set(["active", "trialing", "past_due"]);
+
+/** ¿Incluye el plan las comunidades con la marca del negocio? */
+export function planIncludesCommunities(plan: string | null | undefined): boolean {
+  return plan === "business_plus";
+}
 
 export function hasActiveSubscription(me: MembershipMe | undefined): boolean {
   return !!me && me.plan !== "none" && ACCESS_STATUSES.has(me.status);
