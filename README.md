@@ -124,7 +124,8 @@ e2e/                      Playwright contra el backend real (helpers.ts + un spe
 ## Variables de entorno
 
 - `NEXT_PUBLIC_API_URL` — URL del backend Django (`.env.example`:
-  `http://localhost:8001`). Nunca commitear `.env.local`.
+  `http://localhost:8001`; en producción, `https://api.popyplan.com`).
+  Nunca commitear `.env.local`.
 
 Documentación de decisiones y desviaciones: `CLAUDE.md` (contrato
 consumido, diseño de sesión, accesibilidad, e2e y CI) y

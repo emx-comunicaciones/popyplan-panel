@@ -63,6 +63,7 @@ import type {
 } from "@/lib/api/crmTypes";
 import { detailOf } from "@/lib/api/drfError";
 import { CRM } from "@/lib/api/endpoints";
+import { asDownloadBlob, inlinePreviewType } from "@/lib/download/downloadBlob";
 import { filenameFromContentDisposition } from "@/lib/download/filenameFrom";
 import { triggerDownload } from "@/lib/download/triggerDownload";
 
@@ -389,11 +390,21 @@ export async function openCrmDocument(documentId: number, versionId: number, inl
       `${CRM.DOCUMENT_DOWNLOAD(documentId, versionId)}${inline ? "?inline=1" : ""}`,
     );
     const blob = await response.blob();
-    if (tab) {
-      tab.location.href = URL.createObjectURL(blob);
+    // Seguridad (auditoría 2026-12, hallazgo 3): una URL `blob:` es del origen
+    // del panel y hereda el `Content-Type` que declaró quien subió el fichero.
+    // Solo se abre en línea una lista corta (PDF e imágenes de mapa de bits) y
+    // con el tipo ya normalizado; el resto (HTML, SVG, XML…) se descarga como
+    // `application/octet-stream`, sin navegarlo nunca.
+    const previewType = tab ? inlinePreviewType(blob) : null;
+    if (tab && previewType) {
+      tab.location.href = URL.createObjectURL(new Blob([blob], { type: previewType }));
       return;
     }
-    triggerDownload(blob, filenameFromContentDisposition(response.headers.get("Content-Disposition"), "documento"));
+    tab?.close();
+    triggerDownload(
+      asDownloadBlob(blob),
+      filenameFromContentDisposition(response.headers.get("Content-Disposition"), "documento"),
+    );
   } catch (error) {
     tab?.close();
     throw error;

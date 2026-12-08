@@ -287,11 +287,26 @@ entidades normales, `/elegir-entidad`.
 - **Directorio del municipio** (Configuración, solo titular:
   `components/entidad/DirectorioEntidad.tsx`): `listed_in_directory` +
   ficha pública (`public_description|website|email|phone`) por el mismo
-  `PATCH /api/organizations/{id}/`. Encender pide `ConfirmDialog` (error del
+  `PATCH /api/organizations/{id}/`. **Solo se pinta para
+  `org_type === 'administracion'`** (decisión 2026-12-07: asociaciones y ONG
+  no salen nunca en el directorio y el backend responde 400 a
+  `listed_in_directory=true`). Encender pide `ConfirmDialog` (error del
   backend dentro, cierre en `onSuccess`); apagar va directo. Las
   administraciones nacen listadas y pueden apagarlo. El teléfono es el de la
   entidad, nunca el de una persona; web solo https (`lib/net/httpsUrl.ts`).
   Nunca personas, comunidades ni cifras: el texto de la tarjeta lo dice.
+- **Ficheros subidos por usuarios (auditoría de seguridad 2026-12)**:
+  - Biblioteca: `EntityResource.file` es una URL de API
+    (`/api/organizations/{org}/resources/{id}/file/`) que exige sesión; nunca
+    un `<a href>`. `RecursosPanel` usa un botón que llama a
+    `lib/resources/downloadResourceFile.ts` (`fetchWithAuth` +
+    `triggerDownload`; solo acepta esa ruta en el host del API).
+  - Todo fichero de un usuario (CRM, Biblioteca) se guarda con
+    `lib/download/downloadBlob.ts::asDownloadBlob` (`application/octet-stream`).
+    La vista previa del CRM (`openCrmDocument`, `inline`) solo abre una
+    pestaña `blob:` para PDF y PNG/JPEG/WebP/GIF
+    (`inlinePreviewType`); HTML, SVG, XML y el resto se descargan: una URL
+    `blob:` es del origen del panel y ejecutaría su script con la sesión.
 - **Comunidades**: el código de invitación existe para `private` y
   `private_listed` (backend 75a8b85; `InviteCode.tsx::hasInviteCode`);
   no montes el hook con otra visibilidad (400). También sale en Familias
@@ -509,6 +524,8 @@ entidades normales, `/elegir-entidad`.
   `next start` en otro puerto (3300/3400…), no `next dev`: los ficheros
   que escribe el MCP de Playwright en la raíz disparan un bucle de Fast
   Refresh.
+- Dominios de producción: API `https://api.popyplan.com`, panel
+  `https://panel.popyplan.com` (`api.popylop.com` ya no se usa aquí).
 - Env: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_MEDIA_HOSTS`,
   `NEXT_PUBLIC_SITE_URL`… (`.env.example`; las `NEXT_PUBLIC_*` se fijan en
   build). Nunca commitear `.env.local`.

@@ -214,9 +214,9 @@ describe("errores del CRM", () => {
 });
 
 describe("descargas", () => {
-  function response(disposition: string | null) {
+  function response(disposition: string | null, type = "") {
     return {
-      blob: async () => new Blob(["x"]),
+      blob: async () => new Blob(["x"], { type }),
       headers: { get: () => disposition },
     };
   }
@@ -233,21 +233,50 @@ describe("descargas", () => {
     await expect(H.downloadCrmExport("contacts")).rejects.toMatchObject({ kind: "sin_acceso" });
   });
 
-  it("un documento se descarga o se abre en otra pestaña", async () => {
-    fetchWithAuthMock.mockResolvedValue(response(null));
+  it("un documento se descarga siempre como application/octet-stream", async () => {
+    fetchWithAuthMock.mockResolvedValue(response(null, "text/html"));
     await H.openCrmDocument(500, 501);
     expect(fetchWithAuthMock).toHaveBeenCalledWith(CRM.DOCUMENT_DOWNLOAD(500, 501));
     expect(triggerDownloadMock).toHaveBeenCalled();
-    const tab = { opener: {} as unknown, location: { href: "" }, close: vi.fn() };
-    const open = vi.spyOn(window, "open").mockReturnValue(tab as unknown as Window);
-    const create = vi.fn(() => "blob:x");
-    Object.defineProperty(URL, "createObjectURL", { value: create, configurable: true });
-    await H.openCrmDocument(500, 501, true);
-    expect(fetchWithAuthMock).toHaveBeenLastCalledWith(`${CRM.DOCUMENT_DOWNLOAD(500, 501)}?inline=1`);
-    expect(open).toHaveBeenCalledWith("", "_blank");
-    expect(tab.opener).toBeNull();
-    expect(tab.location.href).toBe("blob:x");
+    const blob = triggerDownloadMock.mock.calls.at(-1)![0] as Blob;
+    expect(blob.type).toBe("application/octet-stream");
   });
+
+  it.each(["application/pdf", "image/png", "image/jpeg", "image/webp", "image/gif", "IMAGE/PNG; charset=x"])(
+    "la vista previa abre en otra pestaña solo %s",
+    async (type) => {
+      fetchWithAuthMock.mockResolvedValue(response(null, type));
+      triggerDownloadMock.mockClear();
+      const tab = { opener: {} as unknown, location: { href: "" }, close: vi.fn() };
+      const open = vi.spyOn(window, "open").mockReturnValue(tab as unknown as Window);
+      const create = vi.fn((...args: [Blob]) => (args.length ? "blob:x" : ""));
+      Object.defineProperty(URL, "createObjectURL", { value: create, configurable: true });
+      await H.openCrmDocument(500, 501, true);
+      expect(fetchWithAuthMock).toHaveBeenLastCalledWith(`${CRM.DOCUMENT_DOWNLOAD(500, 501)}?inline=1`);
+      expect(open).toHaveBeenCalledWith("", "_blank");
+      expect(tab.opener).toBeNull();
+      expect(tab.location.href).toBe("blob:x");
+      expect(create.mock.calls[0][0].type).toBe(type.split(";")[0].toLowerCase());
+      expect(triggerDownloadMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["text/html", "image/svg+xml", "application/xhtml+xml", "text/xml", "application/octet-stream", ""])(
+    "la vista previa de %s no se abre: cierra la pestaña y descarga como octet-stream",
+    async (type) => {
+      fetchWithAuthMock.mockResolvedValue(response(null, type));
+      triggerDownloadMock.mockClear();
+      const tab = { opener: {} as unknown, location: { href: "" }, close: vi.fn() };
+      vi.spyOn(window, "open").mockReturnValue(tab as unknown as Window);
+      const create = vi.fn(() => "blob:x");
+      Object.defineProperty(URL, "createObjectURL", { value: create, configurable: true });
+      await H.openCrmDocument(500, 501, true);
+      expect(tab.location.href).toBe("");
+      expect(create).not.toHaveBeenCalled();
+      expect(tab.close).toHaveBeenCalled();
+      expect((triggerDownloadMock.mock.calls[0][0] as Blob).type).toBe("application/octet-stream");
+    },
+  );
 
   it("la vista previa corta el opener nada más abrir la pestaña, sin esperar al fichero", async () => {
     const tab = { opener: {} as unknown, location: { href: "" }, close: vi.fn() };

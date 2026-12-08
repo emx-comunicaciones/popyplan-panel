@@ -851,6 +851,7 @@
       "featured": "Destacat",
       "openLink": "Obrir enllaç",
       "downloadFile": "Descarregar fitxer",
+      "downloadFileError": "No s'ha pogut descarregar el fitxer. Torna-ho a provar.",
       "edit": "Editar",
       "delete": "Eliminar",
       "loadError": "No s'han pogut carregar els recursos",
@@ -1133,7 +1134,7 @@
         "shownActivities": "les vostres activitats obertes a qualsevol persona",
         "neverHeading": "Mai es mostra:",
         "neverText": "persones, comunitats ni xifres de cap mena.",
-        "administrationHint": "Les administracions apareixen per defecte; podeu treure la vostra quan vulgueu.",
+        "administrationHint": "El directori és només d'administracions públiques. La vostra apareix per defecte; podeu treure-la quan vulgueu.",
         "descriptionLabel": "Descripció pública",
         "descriptionCount": "{count} de {max} caràcters",
         "websiteLabel": "Web pública (https)",
@@ -2107,7 +2108,7 @@
           "Donar d'alta o baixa algú de l'equip (només titular)",
           "Assignar referències",
           "Ajustar les dades i els colors de l'entitat",
-          "Decidir si l'entitat apareix al directori del municipi (només titular)"
+          "Decidir si l'entitat apareix al directori del municipi (només titular, i només si és una administració)"
         ],
         "tips": [
           "Canviar qui està de guàrdia té efecte immediat per a les noves sol·licituds d'ajuda."

@@ -44,6 +44,9 @@ vi.mock("@/hooks/useDeleteResource", async () => {
   return { ...actual, useDeleteResource: useDeleteResourceMock };
 });
 
+const downloadResourceFileMock = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/resources/downloadResourceFile", () => ({ downloadResourceFile: downloadResourceFileMock }));
+
 import EntidadBibliotecaPage, { generateMetadata } from "./page";
 
 afterEach(() => {
@@ -53,6 +56,7 @@ afterEach(() => {
   useUpdateResourceMock.mockReset();
   useDeleteResourceMock.mockReset();
   useEntityCommunitiesMock.mockReset();
+  downloadResourceFileMock.mockReset();
 });
 
 function mockDefaults() {
@@ -131,6 +135,47 @@ describe("EntidadBibliotecaPage", () => {
     expect(
       Array.from(categorySelect.options).some((o) => o.value === "accompany" && o.text === "Cómo acompañar"),
     ).toBe(true);
+  });
+
+  it("el fichero de un recurso se descarga con la sesión, no con un enlace", async () => {
+    mockDefaults();
+    const file = "https://api.popyplan.com/api/organizations/7/resources/1/file/";
+    useResourcesMock.mockReturnValue({
+      data: [buildEntityResource({ id: 1, title: "Guía PDF", kind: "pdf", file })],
+      isError: false,
+      error: null,
+    });
+    downloadResourceFileMock.mockResolvedValue(undefined);
+
+    const user = userEvent.setup();
+    await renderPage("titular");
+
+    expect(screen.queryByRole("link", { name: "Descargar fichero" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Descargar fichero" }));
+    expect(downloadResourceFileMock).toHaveBeenCalledWith(file, "Guía PDF");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("si la descarga del fichero falla, lo avisa", async () => {
+    mockDefaults();
+    useResourcesMock.mockReturnValue({
+      data: [
+        buildEntityResource({
+          id: 1,
+          kind: "pdf",
+          file: "https://api.popyplan.com/api/organizations/7/resources/1/file/",
+        }),
+      ],
+      isError: false,
+      error: null,
+    });
+    downloadResourceFileMock.mockRejectedValue(new Error("403"));
+
+    const user = userEvent.setup();
+    await renderPage("titular");
+    await user.click(screen.getByRole("button", { name: "Descargar fichero" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("No se pudo descargar el fichero");
   });
 
   it("si las comunidades fallan, el formulario lo avisa bajo «Audiencia»", async () => {

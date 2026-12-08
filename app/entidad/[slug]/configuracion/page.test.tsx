@@ -695,12 +695,21 @@ describe("EntidadConfiguracionPage", () => {
   });
 
   describe("Directorio del municipio", () => {
+    function setAdminMocks() {
+      setDefaultMocks();
+      useOrganizationMock.mockReturnValue({
+        data: buildOrganization({ org_type: "administracion", listed_in_directory: false }),
+        isError: false,
+        error: null,
+      });
+    }
+
     function directorioCard(): HTMLElement {
       return screen.getByRole("heading", { name: "Directorio del municipio" }).closest("div") as HTMLElement;
     }
 
-    it("explica qué se muestra y qué nunca, y arranca apagado para una asociación", async () => {
-      setDefaultMocks();
+    it("explica qué se muestra y qué nunca, y arranca apagado para una administración sin listar", async () => {
+      setAdminMocks();
 
       await renderPage();
 
@@ -713,7 +722,7 @@ describe("EntidadConfiguracionPage", () => {
     });
 
     it("encenderlo pide confirmación y solo entonces manda listed_in_directory: true", async () => {
-      setDefaultMocks();
+      setAdminMocks();
       const mutate = vi.fn();
       useUpdateOrganizationMock.mockReturnValue({ ...idleMutation(), mutate });
       const user = userEvent.setup();
@@ -729,7 +738,7 @@ describe("EntidadConfiguracionPage", () => {
     });
 
     it("cancelar la confirmación no manda nada", async () => {
-      setDefaultMocks();
+      setAdminMocks();
       const mutate = vi.fn();
       useUpdateOrganizationMock.mockReturnValue({ ...idleMutation(), mutate });
       const user = userEvent.setup();
@@ -744,7 +753,7 @@ describe("EntidadConfiguracionPage", () => {
     });
 
     it("si encenderlo falla, el error se lee dentro del diálogo", async () => {
-      setDefaultMocks();
+      setAdminMocks();
       useUpdateOrganizationMock.mockReturnValue({
         ...idleMutation(),
         isError: true,
@@ -760,7 +769,7 @@ describe("EntidadConfiguracionPage", () => {
     });
 
     it("una administración ya listada puede apagarlo sin confirmación", async () => {
-      setDefaultMocks();
+      setAdminMocks();
       useOrganizationMock.mockReturnValue({
         data: buildOrganization({ org_type: "administracion", listed_in_directory: true }),
         isError: false,
@@ -780,9 +789,9 @@ describe("EntidadConfiguracionPage", () => {
     });
 
     it("guarda la ficha pública con los cuatro campos", async () => {
-      setDefaultMocks();
+      setAdminMocks();
       useOrganizationMock.mockReturnValue({
-        data: buildOrganization({ public_description: "Hola" }),
+        data: buildOrganization({ org_type: "administracion", public_description: "Hola" }),
         isError: false,
         error: null,
       });
@@ -807,7 +816,7 @@ describe("EntidadConfiguracionPage", () => {
     });
 
     it("una web que no es https y un teléfono inválido se avisan y no se guardan", async () => {
-      setDefaultMocks();
+      setAdminMocks();
       const mutate = vi.fn();
       useUpdateOrganizationMock.mockReturnValue({ ...idleMutation(), mutate });
       const user = userEvent.setup();
@@ -822,8 +831,22 @@ describe("EntidadConfiguracionPage", () => {
       expect(mutate).not.toHaveBeenCalled();
     });
 
-    it("moderador no ve la tarjeta (el PATCH de la ficha es solo del titular)", async () => {
+    it.each(["asociacion", "ong"] as const)("una entidad de tipo %s no ve la tarjeta del directorio", async (orgType) => {
       setDefaultMocks();
+      useOrganizationMock.mockReturnValue({
+        data: buildOrganization({ org_type: orgType }),
+        isError: false,
+        error: null,
+      });
+
+      await renderPage();
+
+      expect(screen.queryByRole("heading", { name: "Directorio del municipio" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("switch", { name: "Aparecer en el directorio del municipio" })).not.toBeInTheDocument();
+    });
+
+    it("moderador no ve la tarjeta (el PATCH de la ficha es solo del titular)", async () => {
+      setAdminMocks();
 
       await renderPage("moderador");
 
@@ -831,7 +854,7 @@ describe("EntidadConfiguracionPage", () => {
     });
 
     it("si la ficha no carga, lo dice", async () => {
-      setDefaultMocks();
+      setAdminMocks();
       useOrganizationMock.mockReturnValue({ data: undefined, isError: true, error: new Error("x") });
 
       await renderPage();
