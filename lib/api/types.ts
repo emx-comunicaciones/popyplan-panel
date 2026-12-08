@@ -92,7 +92,13 @@ export type OrgMembershipRef = components["schemas"]["OrgMembershipRef"];
  * documentado en su día para la tarea W1: el nombre que esa nota daba
  * por bueno y que el backend nunca ha usado.
  */
-export type OrgMembershipForArea = Omit<OrgMembershipRef, "is_administration"> & {
+export type OrgMembershipForArea = Omit<OrgMembershipRef, "is_administration" | "business_active" | "business_plan"> & {
+  /**
+   * Solo en un negocio (`null` en el resto): estado y plan de su suscripción,
+   * visibles para todo el equipo. Opcionales: un backend anterior no los manda.
+   */
+  business_active?: boolean | null;
+  business_plan?: string | null;
   org_type?: components["schemas"]["OrgTypeEnum"];
   is_administration?: boolean;
 };

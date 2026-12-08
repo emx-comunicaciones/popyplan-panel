@@ -6070,7 +6070,8 @@
     "inactive": {
       "title": "El teu negoci no té cap subscripció activa",
       "description": "Sense subscripció no pots publicar activitats amb la marca del teu negoci. El que ja has publicat continua allà.",
-      "cta": "Ves a la subscripció"
+      "cta": "Ves a la subscripció",
+      "descriptionTeam": "Avisa la persona titular del negoci: és qui gestiona la subscripció."
     },
     "alta": {
       "title": "Dona d'alta el meu negoci",
@@ -6162,7 +6163,8 @@
       "upgradeTitle": "Comunitats amb la marca del teu negoci",
       "upgradeDescription": "La teva tarifa actual no inclou comunitats. Amb Negoci amb comunitats pots crear comunitats amb la teva marca, a més de tot el que inclou Negoci.",
       "upgradePrice": "Negoci amb comunitats: {price} al mes, IVA inclòs.",
-      "upgradeCta": "Puja de tarifa"
+      "upgradeCta": "Puja de tarifa",
+      "upgradeOwnerOnly": "Només la persona titular del negoci pot pujar de tarifa."
     },
     "equipo": {
       "heading": "Equip",

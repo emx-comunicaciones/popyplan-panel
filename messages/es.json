@@ -6070,7 +6070,8 @@
     "inactive": {
       "title": "Tu negocio no tiene una suscripción activa",
       "description": "Sin suscripción no puedes publicar actividades con la marca de tu negocio. Lo que ya publicaste sigue ahí.",
-      "cta": "Ir a la suscripción"
+      "cta": "Ir a la suscripción",
+      "descriptionTeam": "Avisa a la persona titular del negocio: es quien gestiona la suscripción."
     },
     "alta": {
       "title": "Dar de alta mi negocio",
@@ -6162,7 +6163,8 @@
       "upgradeTitle": "Comunidades con la marca de tu negocio",
       "upgradeDescription": "Tu tarifa actual no incluye comunidades. Con Negocio con comunidades puedes crear comunidades con tu marca, además de todo lo de Negocio.",
       "upgradePrice": "Negocio con comunidades: {price} al mes, IVA incluido.",
-      "upgradeCta": "Subir de tarifa"
+      "upgradeCta": "Subir de tarifa",
+      "upgradeOwnerOnly": "Solo la persona titular del negocio puede subir de tarifa."
     },
     "equipo": {
       "heading": "Equipo",

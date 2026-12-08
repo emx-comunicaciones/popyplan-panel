@@ -46,7 +46,7 @@ export default async function EntidadComunidadesPage({
     <div className="flex flex-col gap-4">
       <h1 className="text-xl font-semibold text-text-base">{t("entidad.comunidades.heading")}</h1>
       {isNegocioMembership(membership) ? (
-        <NegocioComunidades orgId={membership.organization_id} slug={slug} canManage={canManage} />
+        <NegocioComunidades orgId={membership.organization_id} slug={slug} canManage={canManage} plan={membership.business_plan} isOwner={membership.role === "titular"} />
       ) : (
         <ComunidadesPanel orgId={membership.organization_id} canManage={canManage} />
       )}

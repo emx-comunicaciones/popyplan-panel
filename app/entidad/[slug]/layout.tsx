@@ -166,7 +166,9 @@ export default async function EntidadLayout({
         >
           {isNegocio ? (
             <>
-              <NegocioStatusBanner slug={slug} />
+              {membership.business_active === false ? (
+                <NegocioStatusBanner slug={slug} canManage={membership.role === "titular"} />
+              ) : null}
               <NegocioRouteGuard allowed={menu} slug={slug}>
                 {children}
               </NegocioRouteGuard>

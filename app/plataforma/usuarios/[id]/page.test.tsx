@@ -34,7 +34,7 @@ const ACCOUNT = buildPlatformAccount({
   last_name: "Uno",
   is_verified: true,
   org_memberships: [
-    { ...buildOrgMembership({ organization_id: 7, organization_name: "Asociación Bidasoa", role: "titular" }), is_administration: false },
+    { ...buildOrgMembership({ organization_id: 7, organization_name: "Asociación Bidasoa", role: "titular" }), is_administration: false, business_active: null, business_plan: null },
   ],
 });
 

@@ -15433,6 +15433,8 @@ export interface components {
             readonly logo: string | null;
             readonly role: string;
             readonly is_on_call: boolean;
+            readonly business_active: boolean | null;
+            readonly business_plan: string | null;
         };
         /**
          * @description `GET`/`POST`/`DELETE /api/organizations/{id}/members/`.

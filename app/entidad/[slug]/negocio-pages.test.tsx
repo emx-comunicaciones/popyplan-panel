@@ -25,7 +25,7 @@ function session(type: string, role = "titular") {
     token: "t",
     me: buildMe({
       org_memberships: [
-        buildOrgMembership({ role, organization_slug: "gym", organization_id: 3, organization_type: type } as never),
+        buildOrgMembership({ role, organization_slug: "gym", organization_id: 3, organization_type: type, business_active: type === "negocio" ? true : null, business_plan: type === "negocio" ? "business" : null } as never),
       ],
     }),
     platformRole: { role: null },

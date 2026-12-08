@@ -56,6 +56,7 @@ export default async function EntidadActividadesPage({
           orgId={membership.organization_id}
           slug={slug}
           canManage={ENTITY_EVENT_MANAGE_ROLES.has(membership.role)}
+          plan={membership.business_plan}
         />
       </div>
     );

@@ -6070,7 +6070,8 @@
     "inactive": {
       "title": "Zure negozioak ez du harpidetza aktiborik",
       "description": "Harpidetzarik gabe ezin dituzu jarduerak argitaratu zure negozioaren markarekin. Dagoeneko argitaratutakoa hor jarraitzen du.",
-      "cta": "Harpidetzara joan"
+      "cta": "Harpidetzara joan",
+      "descriptionTeam": "Jakinarazi negozioaren titularrari: harpidetza berak kudeatzen du."
     },
     "alta": {
       "title": "Nire negozioa erregistratu",
@@ -6162,7 +6163,8 @@
       "upgradeTitle": "Komunitateak zure negozioaren markarekin",
       "upgradeDescription": "Zure oraingo tarifak ez ditu komunitateak barne hartzen. Komunitateekin negozioa tarifarekin, zure markarekin komunitateak sor ditzakezu, Negozioaren tarifako guztiaz gain.",
       "upgradePrice": "Komunitateekin negozioa: {price} hilean, BEZa barne.",
-      "upgradeCta": "Tarifa igo"
+      "upgradeCta": "Tarifa igo",
+      "upgradeOwnerOnly": "Negozioaren titularrak bakarrik alda dezake tarifaz."
     },
     "equipo": {
       "heading": "Taldea",

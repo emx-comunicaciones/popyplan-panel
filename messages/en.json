@@ -6070,7 +6070,8 @@
     "inactive": {
       "title": "Your business has no active subscription",
       "description": "Without a subscription you cannot publish activities with your business brand. What you already published stays up.",
-      "cta": "Go to subscription"
+      "cta": "Go to subscription",
+      "descriptionTeam": "Let the business owner know: they manage the subscription."
     },
     "alta": {
       "title": "Register my business",
@@ -6162,7 +6163,8 @@
       "upgradeTitle": "Communities with your business brand",
       "upgradeDescription": "Your current plan does not include communities. With Business with communities you can create communities with your brand, on top of everything in Business.",
       "upgradePrice": "Business with communities: {price} a month, VAT included.",
-      "upgradeCta": "Upgrade plan"
+      "upgradeCta": "Upgrade plan",
+      "upgradeOwnerOnly": "Only the business owner can upgrade the plan."
     },
     "equipo": {
       "heading": "Team",
