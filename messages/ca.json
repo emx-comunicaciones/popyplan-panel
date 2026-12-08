@@ -6169,7 +6169,36 @@
     "equipo": {
       "heading": "Equip",
       "intro": "Qui pot gestionar el teu negoci i amb quin rol.",
-      "noAccessDescription": "Només la persona titular del negoci gestiona l'equip."
+      "noAccessDescription": "Només la persona titular del negoci gestiona l'equip.",
+      "inviteTitle": "Convidar a l'equip",
+      "inviteIntro": "Convida per email qui vulguis que t'ajudi amb el negoci. Rebrà un correu i haurà d'acceptar la invitació a l'app; el rol s'aplica en acceptar.",
+      "inviteEmail": "Email",
+      "inviteName": "Nom (opcional)",
+      "inviteRole": "Rol",
+      "inviteButton": "Envia la invitació",
+      "inviting": "Enviant…",
+      "inviteError": "No hem pogut enviar la invitació. Revisa les dades i torna-ho a provar.",
+      "inviteSent": "Invitació enviada a {email}.",
+      "pendingTitle": "Invitacions pendents",
+      "pendingLoading": "Carregant invitacions…",
+      "pendingEmpty": "No hi ha invitacions d'equip pendents.",
+      "pendingError": "No hem pogut carregar les invitacions.",
+      "resend": "Reenvia",
+      "resendAria": "Reenvia la invitació a {email}",
+      "resent": "Invitació reenviada.",
+      "resendError": "No hem pogut reenviar la invitació.",
+      "revoke": "Revoca",
+      "revokeAria": "Revoca la invitació a {email}",
+      "revokeTitle": "Revocar la invitació?",
+      "revokeDescription": "La invitació a {email} deixarà de valer i no podrà acceptar-la.",
+      "revokeError": "No hem pogut revocar la invitació.",
+      "roleHelp": {
+        "moderador": "Porta el dia a dia: veu les estadístiques, publica activitats, passa assistència i gestiona comunitats.",
+        "dinamizador": "Publica activitats i passa assistència. Veu les estadístiques.",
+        "analista": "Només veu les estadístiques del negoci.",
+        "referente": "Publica activitats i passa assistència.",
+        "voluntario": "Fa una mà amb les activitats des de l'app; no entra al tauler."
+      }
     },
     "marca": {
       "heading": "Marca i dades",

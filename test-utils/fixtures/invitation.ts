@@ -9,6 +9,8 @@ export function buildEntityInvitation(overrides: Partial<EntityInvitation> = {})
     display_name: "Ana",
     community: null,
     referent: null,
+    // El backend manda `""` en las invitaciones normales (el esquema solo lista los roles).
+    team_role: "" as unknown as EntityInvitation["team_role"],
     status: "pending",
     sent_at: "2026-09-05T10:00:00Z",
     accepted_at: null,

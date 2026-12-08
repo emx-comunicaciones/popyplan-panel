@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
 import { Equipo } from "@/components/entidad/ConfiguracionPanel";
+import { InvitarEquipo } from "@/components/negocio/InvitarEquipo";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { isEntidadPanelRole } from "@/lib/auth/area";
 import { isNegocioMembership, negocioMenuFor } from "@/lib/auth/negocioMenu";
@@ -34,6 +35,7 @@ export default async function NegocioEquipoPage({ params }: { params: Promise<{ 
     <div className="flex flex-col gap-4">
       <h1 className="text-xl font-semibold text-text-base">{t("negocio.equipo.heading")}</h1>
       <p className="text-[15px] text-text-secondary">{t("negocio.equipo.intro")}</p>
+      <InvitarEquipo orgId={membership.organization_id} />
       <Equipo orgId={membership.organization_id} currentUserId={session.me.id} />
     </div>
   );

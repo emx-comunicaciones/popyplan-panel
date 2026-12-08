@@ -6169,7 +6169,36 @@
     "equipo": {
       "heading": "Taldea",
       "intro": "Nork kudea dezakeen zure negozioa eta zer rolekin.",
-      "noAccessDescription": "Negozioaren titularrak soilik kudeatzen du taldea."
+      "noAccessDescription": "Negozioaren titularrak soilik kudeatzen du taldea.",
+      "inviteTitle": "Taldera gonbidatu",
+      "inviteIntro": "Gonbidatu posta elektronikoz negozioan laguntzea nahi duzun edonor. Mezu bat jasoko du eta gonbidapena aplikazioan onartu beharko du; rola onartzean aplikatzen da.",
+      "inviteEmail": "Helbide elektronikoa",
+      "inviteName": "Izena (aukerakoa)",
+      "inviteRole": "Rola",
+      "inviteButton": "Gonbidapena bidali",
+      "inviting": "Bidaltzen…",
+      "inviteError": "Ezin izan dugu gonbidapena bidali. Berrikusi datuak eta saiatu berriro.",
+      "inviteSent": "Gonbidapena bidali da: {email}.",
+      "pendingTitle": "Zain dauden gonbidapenak",
+      "pendingLoading": "Gonbidapenak kargatzen…",
+      "pendingEmpty": "Ez dago taldeko gonbidapenik zain.",
+      "pendingError": "Ezin izan ditugu gonbidapenak kargatu.",
+      "resend": "Berriz bidali",
+      "resendAria": "Berriz bidali gonbidapena: {email}",
+      "resent": "Gonbidapena berriz bidali da.",
+      "resendError": "Ezin izan dugu gonbidapena berriz bidali.",
+      "revoke": "Indargabetu",
+      "revokeAria": "Indargabetu gonbidapena: {email}",
+      "revokeTitle": "Gonbidapena indargabetu?",
+      "revokeDescription": "{email} helbideari egindako gonbidapenak ez du balioko eta ezingo du onartu.",
+      "revokeError": "Ezin izan dugu gonbidapena indargabetu.",
+      "roleHelp": {
+        "moderador": "Egunerokoa darama: estatistikak ikusten ditu, jarduerak argitaratzen ditu, asistentzia pasatzen du eta komunitateak kudeatzen ditu.",
+        "dinamizador": "Jarduerak argitaratzen ditu eta asistentzia pasatzen du. Estatistikak ikusten ditu.",
+        "analista": "Negozioaren estatistikak bakarrik ikusten ditu.",
+        "referente": "Jarduerak argitaratzen ditu eta asistentzia pasatzen du.",
+        "voluntario": "Jardueretan laguntzen du aplikaziotik; ez da panelean sartzen."
+      }
     },
     "marca": {
       "heading": "Marka eta datuak",

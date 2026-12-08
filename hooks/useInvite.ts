@@ -42,6 +42,8 @@ export interface InviteInput {
   phone?: string;
   community?: string | null;
   referentUser?: number | null;
+  /** Invitación al **equipo** de un negocio (solo negocios y solo el titular): el rol que tendrá al aceptar. */
+  teamRole?: "moderador" | "dinamizador" | "analista" | "referente" | "voluntario";
 }
 
 export function useInvite(
@@ -60,6 +62,7 @@ export function useInvite(
             phone: input.phone ?? "",
             community: input.community ?? null,
             referent_user: input.referentUser ?? null,
+            ...(input.teamRole ? { team_role: input.teamRole } : {}),
           },
         });
       } catch (error) {

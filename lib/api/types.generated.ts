@@ -12607,6 +12607,18 @@ export interface components {
              * @description Debe tener rol referente en esta misma entidad (se valida en el servicio).
              */
             readonly referent: number | null;
+            /**
+             * Rol de equipo
+             * @description Solo para negocios: el rol que obtiene la persona en el equipo al aceptar. Vacío en una invitación normal. Nunca el titular.
+             *
+             *     * `titular` - Titular
+             *     * `moderador` - Moderador
+             *     * `dinamizador` - Dinamizador
+             *     * `analista` - Analista
+             *     * `referente` - Referente
+             *     * `voluntario` - Voluntario
+             */
+            readonly team_role: components["schemas"]["OrgMembershipRoleEnum"];
             /** Estado */
             readonly status: components["schemas"]["EntityInvitationStatusEnum"];
             /**
@@ -12635,7 +12647,18 @@ export interface components {
             /** Format: uuid */
             community?: string | null;
             referent_user?: number | null;
+            /** @default  */
+            team_role: components["schemas"]["EntityInvitationCreateTeamRoleEnum"] | components["schemas"]["BlankEnum"];
         };
+        /**
+         * @description * `moderador` - Moderador
+         *     * `dinamizador` - Dinamizador
+         *     * `analista` - Analista
+         *     * `referente` - Referente
+         *     * `voluntario` - Voluntario
+         * @enum {string}
+         */
+        EntityInvitationCreateTeamRoleEnum: "moderador" | "dinamizador" | "analista" | "referente" | "voluntario";
         /**
          * @description * `pending` - Pendiente
          *     * `accepted` - Aceptada

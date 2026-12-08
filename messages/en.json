@@ -6169,7 +6169,36 @@
     "equipo": {
       "heading": "Team",
       "intro": "Who can manage your business, and with which role.",
-      "noAccessDescription": "Only the business owner manages the team."
+      "noAccessDescription": "Only the business owner manages the team.",
+      "inviteTitle": "Invite to the team",
+      "inviteIntro": "Invite by email anyone you want to help with the business. They will get an email and must accept the invitation in the app; the role applies once accepted.",
+      "inviteEmail": "Email",
+      "inviteName": "Name (optional)",
+      "inviteRole": "Role",
+      "inviteButton": "Send invitation",
+      "inviting": "Sending…",
+      "inviteError": "We could not send the invitation. Check the details and try again.",
+      "inviteSent": "Invitation sent to {email}.",
+      "pendingTitle": "Pending invitations",
+      "pendingLoading": "Loading invitations…",
+      "pendingEmpty": "No team invitations pending.",
+      "pendingError": "We could not load the invitations.",
+      "resend": "Resend",
+      "resendAria": "Resend the invitation to {email}",
+      "resent": "Invitation resent.",
+      "resendError": "We could not resend the invitation.",
+      "revoke": "Revoke",
+      "revokeAria": "Revoke the invitation to {email}",
+      "revokeTitle": "Revoke the invitation?",
+      "revokeDescription": "The invitation to {email} will stop being valid and they will not be able to accept it.",
+      "revokeError": "We could not revoke the invitation.",
+      "roleHelp": {
+        "moderador": "Runs the day to day: sees the statistics, publishes activities, takes attendance and manages communities.",
+        "dinamizador": "Publishes activities and takes attendance. Sees the statistics.",
+        "analista": "Only sees the business statistics.",
+        "referente": "Publishes activities and takes attendance.",
+        "voluntario": "Helps with activities from the app; does not enter the panel."
+      }
     },
     "marca": {
       "heading": "Brand and details",

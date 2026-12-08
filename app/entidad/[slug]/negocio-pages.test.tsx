@@ -11,6 +11,7 @@ vi.mock("@/components/negocio/NegocioStatsDashboard", () => ({
   NegocioStatsDashboard: ({ canExport }: { canExport: boolean }) => <p>stats export={String(canExport)}</p>,
 }));
 vi.mock("@/components/cuenta/SubscriptionPanel", () => ({ SubscriptionPanel: () => <p>panel suscripcion</p> }));
+vi.mock("@/components/negocio/InvitarEquipo", () => ({ InvitarEquipo: () => <p>invitar equipo</p> }));
 vi.mock("@/components/entidad/ConfiguracionPanel", () => ({ Equipo: () => <p>equipo</p> }));
 
 import EquipoPage from "./equipo/page";
@@ -39,6 +40,7 @@ describe("páginas del área de negocio", () => {
     session("negocio");
     render(await EquipoPage(params));
     expect(screen.getByText("equipo")).toBeInTheDocument();
+    expect(screen.getByText("invitar equipo")).toBeInTheDocument();
     render(await MarcaPage(params));
     expect(screen.getByText("form marca")).toBeInTheDocument();
     render(await SuscripcionPage({ ...params, searchParams: Promise.resolve({}) }));
@@ -49,6 +51,7 @@ describe("páginas del área de negocio", () => {
     session("negocio", "moderador");
     render(await EquipoPage(params));
     expect(screen.getByText("Sin acceso")).toBeInTheDocument();
+    expect(screen.queryByText("invitar equipo")).not.toBeInTheDocument();
   });
 
   it("en una asociación estas rutas no existen (404)", async () => {

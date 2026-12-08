@@ -6169,7 +6169,36 @@
     "equipo": {
       "heading": "Equipo",
       "intro": "Quién puede gestionar tu negocio y con qué rol.",
-      "noAccessDescription": "Solo la persona titular del negocio gestiona el equipo."
+      "noAccessDescription": "Solo la persona titular del negocio gestiona el equipo.",
+      "inviteTitle": "Invitar al equipo",
+      "inviteIntro": "Invita por email a quien quieras que te ayude con el negocio. Recibirá un correo y tendrá que aceptar la invitación en la app; el rol se aplica al aceptar.",
+      "inviteEmail": "Email",
+      "inviteName": "Nombre (opcional)",
+      "inviteRole": "Rol",
+      "inviteButton": "Enviar invitación",
+      "inviting": "Enviando…",
+      "inviteError": "No hemos podido enviar la invitación. Revisa los datos e inténtalo de nuevo.",
+      "inviteSent": "Invitación enviada a {email}.",
+      "pendingTitle": "Invitaciones pendientes",
+      "pendingLoading": "Cargando invitaciones…",
+      "pendingEmpty": "No hay invitaciones de equipo pendientes.",
+      "pendingError": "No hemos podido cargar las invitaciones.",
+      "resend": "Reenviar",
+      "resendAria": "Reenviar la invitación a {email}",
+      "resent": "Invitación reenviada.",
+      "resendError": "No hemos podido reenviar la invitación.",
+      "revoke": "Revocar",
+      "revokeAria": "Revocar la invitación a {email}",
+      "revokeTitle": "¿Revocar la invitación?",
+      "revokeDescription": "La invitación a {email} dejará de valer y no podrá aceptarla.",
+      "revokeError": "No hemos podido revocar la invitación.",
+      "roleHelp": {
+        "moderador": "Lleva el día a día: ve las estadísticas, publica actividades, pasa asistencia y gestiona comunidades.",
+        "dinamizador": "Publica actividades y pasa asistencia. Ve las estadísticas.",
+        "analista": "Solo ve las estadísticas del negocio.",
+        "referente": "Publica actividades y pasa asistencia.",
+        "voluntario": "Echa una mano con las actividades desde la app; no entra en el panel."
+      }
     },
     "marca": {
       "heading": "Marca y datos",
