@@ -851,6 +851,7 @@
       "featured": "Featured",
       "openLink": "Open link",
       "downloadFile": "Download file",
+      "downloadFileError": "The file could not be downloaded. Please try again.",
       "edit": "Edit",
       "delete": "Delete",
       "loadError": "Couldn't load the resources",
@@ -1133,7 +1134,7 @@
         "shownActivities": "your activities open to anyone",
         "neverHeading": "Never shown:",
         "neverText": "people, communities or figures of any kind.",
-        "administrationHint": "Public administrations appear by default; you can remove yours at any time.",
+        "administrationHint": "The directory is for public administrations only. Yours appears by default; you can remove it at any time.",
         "descriptionLabel": "Public description",
         "descriptionCount": "{count} of {max} characters",
         "websiteLabel": "Public website (https)",
@@ -2107,7 +2108,7 @@
           "Add or remove someone from the team (owner only)",
           "Assign references",
           "Adjust the entity's details and colours",
-          "Decide whether the organization appears in the municipality directory (owner only)"
+          "Decide whether the organization appears in the municipality directory (owner only, and only for public administrations)"
         ],
         "tips": [
           "Changing who is on call takes effect immediately for new help requests."

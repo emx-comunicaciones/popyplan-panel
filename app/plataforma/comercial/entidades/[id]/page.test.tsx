@@ -343,7 +343,10 @@ describe("PlataformaComercialEntidadFichaPage", () => {
 
   it("documentos: «Ver» abre la última versión en línea", async () => {
     route();
-    fetchWithAuthMock.mockResolvedValue({ blob: async () => new Blob(["x"]), headers: new Headers() });
+    fetchWithAuthMock.mockResolvedValue({
+      blob: async () => new Blob(["x"], { type: "application/pdf" }),
+      headers: new Headers(),
+    });
     const tab = { opener: {} as unknown, location: { href: "" }, close: vi.fn() };
     const open = vi.spyOn(window, "open").mockReturnValue(tab as unknown as Window);
     URL.createObjectURL = vi.fn(() => "blob:x");

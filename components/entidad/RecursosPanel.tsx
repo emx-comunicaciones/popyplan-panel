@@ -31,6 +31,7 @@ import { useEntityCommunities } from "@/hooks/useEntityCommunities";
 import { useResources } from "@/hooks/useResources";
 import { useUpdateResource, type UpdateResourceErrorKind } from "@/hooks/useUpdateResource";
 import type { EntityResource, ResourceAudience, ResourceCategory, ResourceKind } from "@/lib/api/types";
+import { downloadResourceFile } from "@/lib/resources/downloadResourceFile";
 import { errorKindText } from "@/lib/i18n/errorKindText";
 import {
   RESOURCE_ALLOWED_EXTENSIONS,
@@ -421,6 +422,22 @@ function ResourceCard({
   onDelete: () => void;
 }) {
   const t = useTranslations();
+  const [downloading, setDownloading] = useState(false);
+  const [downloadFailed, setDownloadFailed] = useState(false);
+
+  async function handleDownload() {
+    if (!resource.file) return;
+    setDownloading(true);
+    setDownloadFailed(false);
+    try {
+      await downloadResourceFile(resource.file, resource.title);
+    } catch {
+      setDownloadFailed(true);
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   return (
     <Card>
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -447,14 +464,23 @@ function ResourceCard({
             </a>
           ) : null}
           {resource.file ? (
-            <a
-              href={resource.file}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-2 inline-block text-sm text-primary-700 underline-offset-2 hover:underline"
-            >
-              {t("entidad.recursos.downloadFile")}
-            </a>
+            // Botón, no `<a href>`: `file` es una URL de API que exige sesión
+            // (backend 2026-12) y un enlace iría sin `Authorization`.
+            <div className="mt-2">
+              <button
+                type="button"
+                onClick={handleDownload}
+                disabled={downloading}
+                className="text-sm text-primary-700 underline-offset-2 hover:underline disabled:opacity-60"
+              >
+                {t("entidad.recursos.downloadFile")}
+              </button>
+              {downloadFailed ? (
+                <p role="alert" className="mt-1 text-xs text-error">
+                  {t("entidad.recursos.downloadFileError")}
+                </p>
+              ) : null}
+            </div>
           ) : null}
         </div>
         {canManage ? (

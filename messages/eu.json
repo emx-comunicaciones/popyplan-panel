@@ -851,6 +851,7 @@
       "featured": "Nabarmendua",
       "openLink": "Esteka ireki",
       "downloadFile": "Fitxategia deskargatu",
+      "downloadFileError": "Ezin izan da fitxategia deskargatu. Saiatu berriro.",
       "edit": "Editatu",
       "delete": "Ezabatu",
       "loadError": "Ezin izan dira baliabideak kargatu",
@@ -1133,7 +1134,7 @@
         "shownActivities": "edonorentzat irekita dauden zuen jarduerak",
         "neverHeading": "Ez da inoiz erakusten:",
         "neverText": "pertsonak, komunitateak ez inolako zifrarik.",
-        "administrationHint": "Administrazioak lehenespenez agertzen dira; zurea nahi duzunean kendu dezakezu.",
+        "administrationHint": "Direktorioa administrazio publikoentzat soilik da. Zurea lehenespenez agertzen da; nahi duzunean kendu dezakezu.",
         "descriptionLabel": "Deskribapen publikoa",
         "descriptionCount": "{max} karaktereko {count}",
         "websiteLabel": "Webgune publikoa (https)",
@@ -2107,7 +2108,7 @@
           "Taldean norbait alta edo baja eman (titularrak bakarrik)",
           "Erreferentziak esleitu",
           "Erakundearen datuak eta koloreak doitu",
-          "Erakundea udalerriko direktorioan agertzen den ala ez erabaki (titularrak bakarrik)"
+          "Erakundea udalerriko direktorioan agertzen den ala ez erabaki (titularrak bakarrik, eta administrazioentzat soilik)"
         ],
         "tips": [
           "Txandako pertsona aldatzeak berehala hartzen du eraguna laguntza-eskaera berrietan."

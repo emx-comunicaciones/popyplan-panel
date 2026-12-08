@@ -851,6 +851,7 @@
       "featured": "Destacado",
       "openLink": "Abrir enlace",
       "downloadFile": "Descargar fichero",
+      "downloadFileError": "No se pudo descargar el fichero. Inténtalo de nuevo.",
       "edit": "Editar",
       "delete": "Eliminar",
       "loadError": "No se pudieron cargar los recursos",
@@ -1133,7 +1134,7 @@
         "shownActivities": "vuestras actividades abiertas a cualquiera",
         "neverHeading": "Nunca se muestra:",
         "neverText": "personas, comunidades ni cifras de ningún tipo.",
-        "administrationHint": "Las administraciones aparecen por defecto; puedes quitar la vuestra cuando quieras.",
+        "administrationHint": "El directorio es solo de administraciones públicas. Aparece por defecto; puedes quitar la vuestra cuando quieras.",
         "descriptionLabel": "Descripción pública",
         "descriptionCount": "{count} de {max} caracteres",
         "websiteLabel": "Web pública (https)",
@@ -2102,12 +2103,12 @@
       "configuracion": {
         "title": "Configuración",
         "summary": "Datos de la entidad, equipo con sus roles y referencias entre referentes y personas.",
-        "details": "Datos de la organización, ajustes de guardia, equipo y referencias de las personas, y el ámbito territorial de la entidad. La pestaña de equipo es solo para el titular: un moderador ve las referencias y los datos, pero no la lista de miembros. La mayoría de los cambios de aquí están auditados y limitados al titular, así que cualquier modificación queda trazada. El titular también decide aquí si la entidad aparece en el directorio público de su municipio: solo se muestran nombre, logo, descripción, el contacto que rellene, municipio y actividades abiertas; nunca personas, comunidades ni cifras. Encenderlo pide confirmación.",
+        "details": "Datos de la organización, ajustes de guardia, equipo y referencias de las personas, y el ámbito territorial de la entidad. La pestaña de equipo es solo para el titular: un moderador ve las referencias y los datos, pero no la lista de miembros. La mayoría de los cambios de aquí están auditados y limitados al titular, así que cualquier modificación queda trazada. Si la entidad es una administración, el titular también decide aquí si aparece en el directorio público de su municipio (asociaciones y ONG no figuran nunca): solo se muestran nombre, logo, descripción, el contacto que rellene, municipio y actividades abiertas; nunca personas, comunidades ni cifras. Encenderlo pide confirmación.",
         "actions": [
           "Dar de alta o baja a alguien del equipo (solo titular)",
           "Asignar referencias",
           "Ajustar los datos y colores de la entidad",
-          "Decidir si la entidad aparece en el directorio del municipio (solo titular)"
+          "Decidir si la administración aparece en el directorio del municipio (solo titular)"
         ],
         "tips": [
           "Cambiar la persona de guardia surte efecto inmediatamente para los avisos nuevos."

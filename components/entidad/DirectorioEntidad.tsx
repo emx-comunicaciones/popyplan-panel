@@ -11,6 +11,8 @@
  *   entidad para cualquiera, así que pasa por `ConfirmDialog` (el error
  *   del backend se pinta dentro y se cierra solo en `onSuccess`);
  *   apagarlo es privado por defecto y se guarda directo.
+ * - Solo se pinta para `org_type === 'administracion'`: asociaciones y ONG
+ *   no salen nunca en el directorio (el backend rechaza el `true` con 400).
  * - Los cuatro campos públicos (`public_*`) se guardan juntos con su
  *   botón. El teléfono es el de la entidad, nunca el de una persona.
  */
@@ -67,6 +69,11 @@ export function DirectorioEntidad({ orgId }: { orgId: number | string }) {
   if (!organization.data) {
     return <p className="text-sm text-text-secondary">{t("entidad.configuracion.loading")}</p>;
   }
+
+  // El directorio es solo de administraciones (backend 2026-12-07): para el
+  // resto, `listed_in_directory=true` da 400 y la ficha pública es 404, así
+  // que la tarjeta no existe.
+  if (organization.data.org_type !== "administracion") return null;
 
   const listed = organization.data.listed_in_directory ?? false;
   const data: PublicForm = form ?? {
