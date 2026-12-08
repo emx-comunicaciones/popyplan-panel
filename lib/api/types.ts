@@ -1607,8 +1607,13 @@ export type SharedCheckin = components["schemas"]["SharedCheckin"];
 export type ProposeGoalInput = components["schemas"]["ProposeGoalRequest"];
 export type ProposedGoal = components["schemas"]["ProposedGoal"];
 
-/** Suscripciones de pago (`/api/memberships/`): contrato escrito a mano, no está en el esquema aún. */
-export type MembershipPlanCode = "organizer" | "community_owner";
+/**
+ * Suscripciones de pago (`/api/memberships/`, `popyplan/docs/SUSCRIPCIONES.md`).
+ * Desde 2026-12-08 lo personal es gratis y solo pagan los negocios: dos
+ * planes, `business` (20 €/mes) y `business_plus` (50 €/mes, con comunidades).
+ * Tipo escrito a mano porque `status` sale como `string` en el esquema.
+ */
+export type MembershipPlanCode = "business" | "business_plus";
 export type MembershipStatus =
   | "none"
   | "active"
@@ -1627,6 +1632,15 @@ export interface MembershipPlan {
   includes: string[];
 }
 
+/** El negocio del que la persona es titular (`MembershipMe.business`). */
+export interface MembershipBusiness {
+  id: number;
+  slug: string;
+  name: string;
+  active: boolean;
+  plan: "none" | MembershipPlanCode;
+}
+
 export interface MembershipMe {
   plan: "none" | MembershipPlanCode;
   status: MembershipStatus;
@@ -1640,6 +1654,8 @@ export interface MembershipMe {
   pending_plan?: MembershipPlanCode | null;
   /** `true` si el último cobro de renovación falló. */
   last_charge_failed?: boolean;
+  /** `null` si la persona no es titular de ningún negocio. */
+  business?: MembershipBusiness | null;
 }
 
 /** Cuerpo de `POST /checkout/`: formulario que hay que enviar por POST al TPV de Redsys. */
@@ -1654,3 +1670,38 @@ export interface MembershipCheckoutResponse {
   };
   order: string;
 }
+
+/**
+ * Negocios (`popyplan/docs/NEGOCIOS.md`). La ficha de titular sale del
+ * esquema; el cuerpo de escritura se escribe a mano porque el esquema marca
+ * como obligatorios los campos de un `PATCH` parcial (quirk de spectacular).
+ */
+export type Business = components["schemas"]["Business"];
+export type BusinessCategory = components["schemas"]["BusinessCategoryEnum"];
+
+export interface BusinessWriteFields {
+  name?: string;
+  /** Solo en el alta: el CIF no se cambia después. */
+  cif?: string;
+  /** Código INE del municipio. */
+  place?: string;
+  business_category?: BusinessCategory;
+  description?: string;
+  address?: string;
+  website?: string;
+  phone_public?: string;
+  contact_email?: string;
+  logo?: File | null;
+  primary_color?: string;
+  secondary_color?: string;
+}
+
+/** `GET /api/panel/negocio/{org_id}/stats/` (`panel/services/negocio.py`). */
+export type NegocioStats = components["schemas"]["NegocioStats"];
+export type NegocioStatsGroupBy = "day" | "week" | "month";
+
+/** Agenda municipal: fila de la importación (`panel/services/agenda.py`). */
+export type AgendaImportPreview = components["schemas"]["ImportPreview"];
+export type AgendaImportRow = components["schemas"]["ImportRow"];
+export type AgendaImportCommit = components["schemas"]["ImportCommit"];
+export type AgendaEventRow = components["schemas"]["EventList"];

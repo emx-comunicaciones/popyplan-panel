@@ -843,7 +843,8 @@ export const MEMBERSHIPS = {
   ME: "/api/memberships/me/",
   /**
    * `POST {plan, success_url, cancel_url}` → `{redsys: {url, params}, order}`
-   * (formulario POST al TPV). 409 `already_subscribed` / `exempt`; 503
+   * (formulario POST al TPV). 409 `business_required` (quien paga debe ser
+   * titular de un negocio) / `already_subscribed` / `exempt`; 503
    * `not_configured`; 400 si la URL no es de un origen permitido.
    */
   CHECKOUT: "/api/memberships/checkout/",
@@ -856,4 +857,42 @@ export const MEMBERSHIPS = {
    * `upgrade_requires_payment` / `no_subscription`.
    */
   CHANGE_PLAN: "/api/memberships/change-plan/",
+} as const;
+
+/**
+ * Negocios (`popyplan/docs/NEGOCIOS.md`). `POST` crea el negocio de la
+ * persona (JSON o multipart con `logo`); `MINE` es `GET`/`PATCH` del
+ * negocio del que es titular (404 si no tiene).
+ */
+export const BUSINESSES = {
+  CREATE: "/api/businesses/",
+  MINE: "/api/businesses/mine/",
+} as const;
+
+/**
+ * `GET /api/panel/negocio/{org_id}/stats/?from&to&group_by=day|week|month`
+ * y su `export/` (CSV). Solo negocios; las cifras, agregadas.
+ */
+export const NEGOCIO = {
+  STATS: (orgId: number | string) => `/api/panel/negocio/${orgId}/stats/`,
+  STATS_EXPORT: (orgId: number | string) => `/api/panel/negocio/${orgId}/stats/export/`,
+} as const;
+
+/**
+ * Agenda municipal (`/api/panel/paraguas/{org_id}/actividades/`, solo
+ * administraciones con `publicar_actividades`). El listado es **paginado**
+ * (`page_size` hasta 200). `DELETE` cancela. La importación va en dos
+ * pasos: `preview` (multipart `file` o JSON `ics_url`) y `commit`
+ * `{token, skip_invalid}`.
+ */
+export const AGENDA = {
+  LIST: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/`,
+  DETAIL: (orgId: number | string, eventId: string) =>
+    `/api/panel/paraguas/${orgId}/actividades/${eventId}/`,
+  TEMPLATE: (orgId: number | string) =>
+    `/api/panel/paraguas/${orgId}/actividades/import/template.csv`,
+  IMPORT_PREVIEW: (orgId: number | string) =>
+    `/api/panel/paraguas/${orgId}/actividades/import/preview/`,
+  IMPORT_COMMIT: (orgId: number | string) =>
+    `/api/panel/paraguas/${orgId}/actividades/import/commit/`,
 } as const;
