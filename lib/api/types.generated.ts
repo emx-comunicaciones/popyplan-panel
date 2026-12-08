@@ -12607,18 +12607,7 @@ export interface components {
              * @description Debe tener rol referente en esta misma entidad (se valida en el servicio).
              */
             readonly referent: number | null;
-            /**
-             * Rol de equipo
-             * @description Solo para negocios: el rol que obtiene la persona en el equipo al aceptar. Vacío en una invitación normal. Nunca el titular.
-             *
-             *     * `titular` - Titular
-             *     * `moderador` - Moderador
-             *     * `dinamizador` - Dinamizador
-             *     * `analista` - Analista
-             *     * `referente` - Referente
-             *     * `voluntario` - Voluntario
-             */
-            readonly team_role: components["schemas"]["OrgMembershipRoleEnum"];
+            readonly team_role: components["schemas"]["OrgMembershipRoleEnum"] | components["schemas"]["BlankEnum"];
             /** Estado */
             readonly status: components["schemas"]["EntityInvitationStatusEnum"];
             /**
