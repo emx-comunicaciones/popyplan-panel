@@ -9,6 +9,7 @@ import es from "@/messages/es.json";
 import eu from "@/messages/eu.json";
 
 import { ENTIDAD_MENU_ITEMS } from "@/lib/auth/entidadMenu";
+import { NEGOCIO_MENU_ITEMS } from "@/lib/auth/negocioMenu";
 import { PARAGUAS_MENU_ITEMS } from "@/lib/auth/paraguasMenu";
 import { PLATAFORMA_MENU_ITEMS } from "@/lib/auth/plataformaMenu";
 
@@ -303,7 +304,7 @@ describe("menuSectionFor", () => {
       const area = route.split("/").filter(Boolean)[0];
       const items =
         area === "entidad"
-          ? ENTIDAD_MENU_ITEMS
+          ? [...ENTIDAD_MENU_ITEMS, ...NEGOCIO_MENU_ITEMS]
           : area === "paraguas"
             ? PARAGUAS_MENU_ITEMS
             : PLATAFORMA_MENU_ITEMS;

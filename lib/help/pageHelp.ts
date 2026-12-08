@@ -66,10 +66,17 @@ export const PAGE_HELP: readonly PageHelpEntry[] = [
   { route: "/entidad/[slug]/informes", key: "entidad.informes" },
   { route: "/entidad/[slug]/configuracion", key: "entidad.configuracion" },
 
+  // Negocio (secciones propias dentro de `/entidad/[slug]/…`)
+  { route: "/entidad/[slug]/equipo", key: "negocio.equipo" },
+  { route: "/entidad/[slug]/marca", key: "negocio.marca" },
+  { route: "/entidad/[slug]/suscripcion", key: "negocio.suscripcion" },
+
   // Paraguas (`/paraguas/[slug]/…`)
   { route: "/paraguas/[slug]", key: "paraguas.inicio" },
   { route: "/paraguas/[slug]/territorio", key: "paraguas.territorio" },
   { route: "/paraguas/[slug]/red-financiada", key: "paraguas.redFinanciada" },
+  { route: "/paraguas/[slug]/actividades", key: "paraguas.actividades" },
+  { route: "/paraguas/[slug]/actividades/importar", key: "paraguas.importar" },
   { route: "/paraguas/[slug]/informes", key: "paraguas.informes" },
 
   // Plataforma (`/plataforma/…`)

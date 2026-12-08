@@ -6,15 +6,19 @@ describe("paraguasMenuFor", () => {
   // Literales, no `[...PARAGUAS_MENU_ITEMS]`: con la constante, añadir una
   // sección al menú del paraguas dejaría estos casos en verde sin que
   // nadie hubiera decidido que ese rol la ve.
-  it("titular, moderador y analista ven las cuatro secciones", () => {
-    for (const role of ["titular", "moderador", "analista"]) {
-      expect(paraguasMenuFor(role)).toEqual(["inicio", "territorio", "red-financiada", "informes"]);
+  it("titular y moderador ven las cinco secciones", () => {
+    for (const role of ["titular", "moderador"]) {
+      expect(paraguasMenuFor(role)).toEqual(["inicio", "territorio", "red-financiada", "actividades", "informes"]);
     }
   });
 
-  it("dinamizador y referente ven todo salvo Informes (no exportan)", () => {
+  it("analista no publica actividades: ve todo salvo Actividades", () => {
+    expect(paraguasMenuFor("analista")).toEqual(["inicio", "territorio", "red-financiada", "informes"]);
+  });
+
+  it("dinamizador y referente ven Actividades pero no Informes (no exportan)", () => {
     for (const role of ["dinamizador", "referente"]) {
-      expect(paraguasMenuFor(role)).toEqual(["inicio", "territorio", "red-financiada"]);
+      expect(paraguasMenuFor(role)).toEqual(["inicio", "territorio", "red-financiada", "actividades"]);
     }
   });
 

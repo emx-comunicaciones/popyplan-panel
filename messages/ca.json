@@ -114,7 +114,8 @@
       "inicio": "Inici",
       "territorio": "Territori",
       "redFinanciada": "Xarxa finançada",
-      "informes": "Informes"
+      "informes": "Informes",
+      "actividades": "Activitats"
     },
     "plataforma": {
       "navLabel": "Seccions de la plataforma",
@@ -138,6 +139,16 @@
       "nomencladores": "Nomenclàtors",
       "buscaDelTesoro": "Caça del tresor",
       "comercial": "Comercial"
+    },
+    "negocio": {
+      "navLabel": "Seccions de l'àrea de negoci",
+      "inicio": "Inici",
+      "actividades": "Activitats",
+      "asistencia": "Assistència",
+      "comunidades": "Comunitats",
+      "equipo": "Equip",
+      "marca": "Marca i dades",
+      "suscripcion": "Subscripció"
     }
   },
   "layout": {
@@ -263,6 +274,12 @@
       },
       "redFinanciada": {
         "title": "Xarxa finançada"
+      },
+      "actividades": {
+        "title": "Agenda municipal"
+      },
+      "importar": {
+        "title": "Importa l'agenda"
       }
     },
     "plataforma": {
@@ -386,6 +403,17 @@
       "comercialConfiguracion": {
         "title": "Configuració"
       }
+    },
+    "negocio": {
+      "equipo": {
+        "title": "Equip del negoci"
+      },
+      "marca": {
+        "title": "Marca i dades del negoci"
+      },
+      "suscripcion": {
+        "title": "Subscripció del negoci"
+      }
     }
   },
   "accessibility": {
@@ -497,7 +525,7 @@
       "description": "El teu lloc és a l'aplicació: allà hi tens els teus plans, les teves comunitats i la teva gent. Descarrega-la i entra-hi amb aquest mateix compte.",
       "storesLabel": "Descarrega l'aplicació",
       "openApp": "Obre l'aplicació",
-      "subscription": "La meva subscripció"
+      "registerBusiness": "Dona d'alta el meu negoci"
     }
   },
   "entidad": {
@@ -1732,6 +1760,16 @@
       "duplicado": "Ja existeix alguna cosa semblant.",
       "noEncontrado": "No existeix o no la portes tu.",
       "desconocido": "No s'ha pogut completar. Torna-ho a provar."
+    },
+    "negocioStats": {
+      "periodoInvalido": "El període triat no és vàlid.",
+      "sinAcceso": "No tens accés a les estadístiques d'aquest negoci.",
+      "desconocido": "No s'han pogut carregar les estadístiques. Torna-ho a provar."
+    },
+    "agenda": {
+      "invalido": "Revisa les dades: alguna no és vàlida.",
+      "sinAcceso": "No tens accés a l'agenda d'aquest municipi.",
+      "desconocido": "No s'ha pogut completar l'operació. Torna-ho a provar."
     }
   },
   "reports": {
@@ -2209,6 +2247,43 @@
           "paraguas.territorio"
         ],
         "audience": "Tots els rols de l'administració."
+      },
+      "actividades": {
+        "title": "Agenda municipal",
+        "summary": "Les activitats del teu municipi: llista, alta, edició i cancel·lació.",
+        "details": "Les activitats de l'agenda neixen amb el segell de l'ajuntament i estan obertes a qualsevol usuari; poden ser informatives o amb inscripció i aforament. Filtra per estat, títol i dates. Cancel·lar una activitat avisa qui s'hi hagués inscrit.",
+        "actions": [
+          "Crear una activitat",
+          "Editar o cancel·lar una activitat",
+          "Importar l'agenda des d'un fitxer o un calendari"
+        ],
+        "tips": [
+          "Per carregar moltes activitats alhora fes servir «Importar agenda»."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.territorio"
+        ],
+        "audience": "Titular, moderador, dinamitzador i referent."
+      },
+      "importar": {
+        "title": "Importar agenda",
+        "summary": "Carrega moltes activitats alhora des d'un CSV, un Excel, un ICS o un calendari iCal.",
+        "details": "Es fa en tres passos: pujar l'origen, revisar cada fila (errors i avisos) i publicar. Abans de publicar no s'escriu res. Cada fila s'identifica pel seu identificador: si ja existeix s'actualitza i, si no, es crea; les cancel·lades no es tornen a publicar. Pots ometre les files amb errors i publicar la resta.",
+        "actions": [
+          "Descarregar la plantilla CSV",
+          "Revisar els errors i avisos de cada fila",
+          "Publicar i veure el resum"
+        ],
+        "tips": [
+          "Màxim 5 MB i 1000 files per importació.",
+          "La revisió caduca als 30 minuts."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ],
+        "audience": "Titular, moderador, dinamitzador i referent."
       }
     },
     "plataforma": {
@@ -2961,6 +3036,60 @@
           "plataforma.comercial",
           "plataforma.comercialPipeline"
         ]
+      }
+    },
+    "negocio": {
+      "equipo": {
+        "title": "Equip del negoci",
+        "summary": "Qui pot gestionar el teu negoci i amb quin rol.",
+        "details": "L'equip només el gestiona la persona titular. Afegeix una persona amb el rol que necessiti o treu-la de l'equip. Els rols limiten el que veu cadascuna: per exemple, qui només analitza veu les estadístiques i res més.",
+        "actions": [
+          "Afegir una persona amb un rol",
+          "Treure una persona de l'equip"
+        ],
+        "tips": [
+          "Dona a cada persona el rol mínim que necessita."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Només la persona titular del negoci."
+      },
+      "marca": {
+        "title": "Marca i dades del negoci",
+        "summary": "Nom, categoria, municipi, contacte, logotip i colors del teu negoci.",
+        "details": "Aquestes dades surten a la fitxa pública del teu negoci i a cada activitat que publiques amb la seva marca. El CIF no es pot canviar. Sense subscripció activa i amb activitats futures publicades, no es poden canviar el nom, el logotip ni els colors.",
+        "actions": [
+          "Editar les dades i desar",
+          "Canviar el logotip i els colors"
+        ],
+        "tips": [
+          "El logotip es veu petit: fes servir una imatge quadrada i senzilla."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Només la persona titular del negoci."
+      },
+      "suscripcion": {
+        "title": "Subscripció del negoci",
+        "summary": "Tarifa, estat i pagament del teu negoci.",
+        "details": "Els usuaris fan servir Popyplan gratis; el negoci paga una tarifa mensual amb IVA inclòs. El pagament es fa amb targeta al TPV segur de Redsys. Pots pujar o baixar de tarifa i cancel·lar quan vulguis: l'accés dura fins al final del període pagat.",
+        "actions": [
+          "Triar tarifa i pagar",
+          "Canviar de tarifa",
+          "Cancel·lar o reprendre la subscripció"
+        ],
+        "tips": [
+          "Sense subscripció activa no pots publicar activitats amb la marca del negoci."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Només la persona titular del negoci."
       }
     }
   },
@@ -4233,6 +4362,119 @@
     "redFinanciada": {
       "heading": "Xarxa finançada",
       "noAccessDescription": "El teu rol no té accés a la Xarxa finançada."
+    },
+    "agenda": {
+      "heading": "Activitats",
+      "intro": "L'agenda del teu municipi: activitats informatives o amb inscripció, obertes a qualsevol usuari.",
+      "noAccessDescription": "El teu rol no pot gestionar l'agenda del municipi.",
+      "newActivity": "Nova activitat",
+      "editActivity": "Edita l'activitat",
+      "import": "Importa l'agenda",
+      "searchLabel": "Cerca per títol",
+      "statusLabel": "Estat",
+      "statusAll": "Tots",
+      "statusScheduled": "Programada",
+      "statusCancelled": "Cancel·lada",
+      "statusCompleted": "Celebrada",
+      "fromLabel": "Des de",
+      "toLabel": "Fins a",
+      "loadError": "No hem pogut carregar l'agenda",
+      "loading": "Carregant l'agenda…",
+      "empty": "No hi ha activitats amb aquests filtres",
+      "emptyDescription": "Crea una activitat o importa la teva agenda des d'un fitxer o un calendari.",
+      "tableCaption": "Activitats de l'agenda municipal",
+      "colActivity": "Activitat",
+      "colPlace": "Municipi",
+      "colType": "Tipus",
+      "colStatus": "Estat",
+      "colActions": "Accions",
+      "typeInfo": "Informativa",
+      "typeSignup": "Amb inscripció: {taken} de {capacity}",
+      "edit": "Edita",
+      "cancelActivity": "Cancel·la",
+      "cancelConfirmTitle": "Vols cancel·lar l'activitat?",
+      "cancelConfirmDescription": "«{title}» sortirà de l'agenda i s'avisarà qui s'hi hagués inscrit. No es pot desfer.",
+      "total": "{count, plural, one {# activitat} other {# activitats}}",
+      "previous": "Anterior",
+      "next": "Següent"
+    },
+    "agendaImport": {
+      "heading": "Importa l'agenda",
+      "stepsLabel": "Passos de la importació",
+      "step1": "1. Puja",
+      "step2": "2. Revisa",
+      "step3": "3. Publica",
+      "uploadTitle": "Puja la teva agenda",
+      "uploadIntro": "Puja un fitxer CSV, Excel o ICS, o indica l'adreça d'un calendari iCal. Abans de publicar res podràs revisar cada fila.",
+      "sourceLegend": "Origen de l'agenda",
+      "sourceFile": "Fitxer",
+      "sourceUrl": "Calendari iCal per URL",
+      "fileLabel": "Fitxer CSV, Excel o ICS",
+      "fileHint": "Fins a {max} MB i 1000 files. Si fas servir CSV, baixa la plantilla.",
+      "fileBadType": "El fitxer ha de ser .csv, .xlsx o .ics.",
+      "fileTooBig": "El fitxer supera els {max} MB.",
+      "urlLabel": "Adreça del calendari (https://…)",
+      "urlHint": "Una adreça pública d'un calendari iCal (.ics).",
+      "urlHttps": "L'adreça ha de començar per https://.",
+      "reading": "Llegint…",
+      "reviewButton": "Revisa l'agenda",
+      "downloadTemplate": "Baixa la plantilla CSV",
+      "templateError": "No hem pogut baixar la plantilla.",
+      "previewError": "No hem pogut llegir el fitxer. Comprova que és una agenda vàlida.",
+      "publishError": "No hem pogut publicar l'agenda. Torna-ho a provar.",
+      "expired": "La revisió ha caducat. Torna a començar per revisar-la de nou.",
+      "summaryTitle": "Resultat de la revisió",
+      "summary": {
+        "total": "Files",
+        "valid": "Vàlides",
+        "invalid": "Amb errors",
+        "willCreate": "Es crearan",
+        "willUpdate": "S'actualitzaran",
+        "ignored": "Ignorades"
+      },
+      "reviewNote": "Cada fila s'identifica pel seu identificador (uid): si ja existeix s'actualitza, si no es crea. Les activitats cancel·lades no es tornen a publicar. Encara no s'ha publicat res.",
+      "onlyProblems": "Mostra només files amb errors o avisos",
+      "tableCaption": "Files de l'agenda amb el que es farà amb cadascuna",
+      "colRow": "Fila",
+      "colActivity": "Activitat",
+      "colAction": "Què es farà",
+      "colNotes": "Errors i avisos",
+      "invalidRow": "Amb errors",
+      "actionCreate": "Crea",
+      "actionUpdate": "Actualitza",
+      "actionSkip": "Omet",
+      "warning": "Avís",
+      "skipInvalid": "{count, plural, one {Omet la fila amb errors i publica la resta} other {Omet les # files amb errors i publica la resta}}",
+      "nothingToPublish": "No hi ha cap fila per crear o actualitzar. Corregeix el fitxer i torna'l a pujar.",
+      "publishButton": "{count, plural, one {Publica # activitat} other {Publica # activitats}}",
+      "publishing": "Publicant…",
+      "startOver": "Torna a començar",
+      "resultTitle": "Agenda publicada",
+      "resultDone": "La importació ha acabat.",
+      "result": {
+        "created": "Creades",
+        "updated": "Actualitzades",
+        "unchanged": "Sense canvis",
+        "skippedCancelled": "Omeses per cancel·lades",
+        "images": "Imatges baixades",
+        "total": "Files llegides"
+      },
+      "goToAgenda": "Mostra l'agenda",
+      "importAnother": "Importa una altra agenda",
+      "fields": {
+        "title": "Títol",
+        "description": "Descripció",
+        "starts_at": "Data d'inici",
+        "ends_at": "Data de fi",
+        "place": "Lloc",
+        "address": "Adreça",
+        "category": "Categoria",
+        "capacity": "Aforament",
+        "external_url": "Enllaç",
+        "informative": "Informativa",
+        "image": "Imatge",
+        "uid": "Identificador"
+      }
     }
   },
   "events": {
@@ -5724,7 +5966,7 @@
   "cuenta": {
     "suscripcion": {
       "title": "La meva subscripció",
-      "intro": "Crea activitats i sigues propietari de comunitats amb una subscripció de Popyplan. La subscripció es gestiona aquí, no a l'app.",
+      "intro": "Les persones fan servir Popyplan gratis: només els negocis paguen una tarifa per publicar activitats amb la seva marca. La subscripció es gestiona aquí, no a l'aplicació.",
       "loading": "Carregant la teva subscripció…",
       "loadError": "No hem pogut carregar la teva subscripció.",
       "retry": "Torna-ho a provar",
@@ -5740,10 +5982,11 @@
         "renewsOn": "Activa fins al {date}, quan es renova automàticament.",
         "endsOn": "Activa fins al {date}.",
         "cancelNotice": "Has cancel·lat: no es renovarà després d'aquesta data.",
-        "chargeFailed": "No hem pogut cobrar la renovació i la teva subscripció s'ha donat de baixa. Pots tornar a subscriure't quan vulguis."
+        "chargeFailed": "No hem pogut cobrar la renovació i la teva subscripció s'ha donat de baixa. Pots tornar a subscriure't quan vulguis.",
+        "business": "Negoci: {name}"
       },
       "plans": {
-        "heading": "Tria el teu pla",
+        "heading": "Tria la tarifa del teu negoci",
         "perMonth": "/ mes",
         "taxIncluded": "IVA inclòs",
         "cancelAnytime": "Cancel·la quan vulguis des d'aquesta pàgina.",
@@ -5751,17 +5994,17 @@
         "redirecting": "Redirigint…",
         "subscribeAria": "Subscriure'm al pla {plan}",
         "selected": "Pla seleccionat",
-        "organizer": {
-          "name": "Organitzador",
-          "description": "Crea activitats des de l'app."
-        },
-        "community_owner": {
-          "name": "Comunitat",
-          "description": "Sigues propietari de comunitats. Inclou tot el d'Organitzador."
-        },
         "consent": "Accepto les condicions de subscripció i sol·licito l'accés immediat; entenc que en començar perdo el dret de desistiment de 14 dies.",
         "consentLink": "Llegir les condicions (apartat 7)",
-        "cardPayment": "El pagament es fa amb targeta a la passarel·la segura de Redsys; no guardem les dades de la teva targeta."
+        "cardPayment": "El pagament es fa amb targeta a la passarel·la segura de Redsys; no guardem les dades de la teva targeta.",
+        "business": {
+          "name": "Negoci",
+          "description": "Publica activitats amb la marca del teu negoci i consulta'n les estadístiques."
+        },
+        "business_plus": {
+          "name": "Negoci amb comunitats",
+          "description": "Tot el que inclou Negoci i, a més, comunitats amb la marca del teu negoci."
+        }
       },
       "manage": {
         "title": "Gestionar la subscripció",
@@ -5771,14 +6014,14 @@
           "button": "Tornar a subscriure'm"
         },
         "upgrade": {
-          "title": "Pujar a Comunitat",
-          "description": "Es cobra ara i el període es reinicia avui. El mes d'Organitzador ja pagat no es retorna.",
-          "button": "Pujar a Comunitat"
+          "title": "Puja a Negoci amb comunitats",
+          "description": "Es cobra ara i el període es reinicia avui. El mes de Negoci que ja has pagat no es retorna.",
+          "button": "Puja a Negoci amb comunitats"
         },
         "downgrade": {
-          "title": "Baixar a Organitzador",
-          "description": "El canvi s'aplica a la propera renovació; fins llavors mantens Comunitat.",
-          "button": "Baixar a Organitzador"
+          "title": "Baixa a Negoci",
+          "description": "El canvi s'aplica en la propera renovació; fins llavors mantens Negoci amb comunitats.",
+          "button": "Baixa a Negoci"
         },
         "pending": "S'aplicarà el {date}: passaràs a {plan}.",
         "cancel": {
@@ -5802,18 +6045,143 @@
         "alreadyCanceled": "La teva subscripció ja estava cancel·lada.",
         "notCanceled": "La teva subscripció no estava cancel·lada.",
         "samePlan": "Ja tens aquest pla.",
-        "upgradeRequiresPayment": "Per pujar de pla cal pagar el pla nou: fes servir el botó «Pujar a Comunitat»."
+        "upgradeRequiresPayment": "Per pujar de tarifa cal pagar la tarifa nova: fes servir el botó «Puja a Negoci amb comunitats»."
       },
       "gracias": {
         "title": "Gràcies",
         "confirming": "Confirmant el teu pagament…",
         "successTitle": "La teva subscripció és activa",
-        "successOrganizer": "Ja pots crear activitats des de l'app.",
-        "successCommunity": "Ja pots crear activitats i ser propietari de comunitats des de l'app.",
+        "successCommunity": "El teu negoci ja pot publicar activitats i crear comunitats amb la seva marca.",
         "pendingTitle": "Estem confirmant el teu pagament",
         "pendingDescription": "Pot trigar uns minuts. Veuràs la subscripció activa aviat; no cal que tornis a pagar.",
-        "backToSubscription": "Anar a la meva subscripció"
+        "backToSubscription": "Anar a la meva subscripció",
+        "successBusiness": "El teu negoci ja pot publicar activitats amb la seva marca.",
+        "goToBusiness": "Ves a l'àrea del meu negoci"
+      },
+      "business": {
+        "requiredTitle": "Primer, el teu negoci",
+        "requiredDescription": "Les tarifes són per a negocis. Dona d'alta el teu negoci i després tria la tarifa i paga. Els usuaris no paguen res.",
+        "registerCta": "Dona d'alta el meu negoci"
       }
+    }
+  },
+  "negocio": {
+    "noSection": "Aquesta secció no existeix a l'àrea d'un negoci.",
+    "inactive": {
+      "title": "El teu negoci no té cap subscripció activa",
+      "description": "Sense subscripció no pots publicar activitats amb la marca del teu negoci. El que ja has publicat continua allà.",
+      "cta": "Ves a la subscripció"
+    },
+    "alta": {
+      "title": "Dona d'alta el meu negoci",
+      "intro": "Els usuaris fan servir Popyplan gratis. El teu negoci publica activitats amb la seva marca des de 20 € al mes, IVA inclòs.",
+      "loading": "Carregant…",
+      "loadError": "No hem pogut comprovar el teu compte.",
+      "retry": "Torna-ho a provar",
+      "exemptTitle": "No necessites subscripció",
+      "exemptDescription": "El teu compte no necessita una subscripció de negoci.",
+      "step1Title": "Pas 1 de 2: dades i marca",
+      "createButton": "Crea el negoci i tria tarifa",
+      "step2Title": "Pas 2 de 2: tria la teva tarifa",
+      "created": "El teu negoci «{name}» ja està creat. Tria una tarifa i paga per començar a publicar activitats amb la seva marca.",
+      "createdActive": "El teu negoci «{name}» ja és actiu.",
+      "goToBusiness": "Ves a l'àrea del meu negoci"
+    },
+    "form": {
+      "name": "Nom del negoci",
+      "cif": "CIF",
+      "cifHint": "També val el NIF o el NIE si ets autònom. No es pot canviar després.",
+      "placeRequired": "Tria el municipi del teu negoci per continuar.",
+      "category": "Categoria",
+      "description": "Descripció",
+      "address": "Adreça",
+      "website": "Web (https://…)",
+      "websiteHttps": "La web ha de començar per https://.",
+      "phone": "Telèfon públic del negoci",
+      "email": "Correu de contacte",
+      "publicHint": "Aquestes dades del negoci es mostren a la seva fitxa pública.",
+      "logo": "Logotip",
+      "saving": "Desant…",
+      "saved": "Canvis desats.",
+      "errorForbidden": "No pots donar d'alta un negoci amb aquest compte.",
+      "errorGeneric": "No hem pogut desar les dades. Revisa-les i torna-ho a provar."
+    },
+    "categories": {
+      "sports": "Esportius",
+      "leisure": "Oci",
+      "culture": "Cultura",
+      "health_wellness": "Salut i benestar",
+      "food": "Gastronomia",
+      "tourism": "Turisme",
+      "training": "Formació",
+      "other": "Altres"
+    },
+    "stats": {
+      "heading": "Estadístiques del teu negoci",
+      "groupBy": "Agrupa per",
+      "groupDay": "Dia",
+      "groupWeek": "Setmana",
+      "groupMonth": "Mes",
+      "exportCsv": "Exporta CSV",
+      "exporting": "Exportant…",
+      "loadError": "No hem pogut carregar les estadístiques",
+      "loading": "Carregant estadístiques…",
+      "summaryHeading": "Resum del període",
+      "events": "Activitats",
+      "registrations": "Inscripcions",
+      "attended": "Assistents",
+      "attendanceRate": "Assistència",
+      "averageOccupancy": "Ocupació mitjana",
+      "views": "Visualitzacions",
+      "followers": "Seguidors",
+      "cancelledEvents": "Activitats cancel·lades",
+      "noShow": "No han assistit",
+      "waitlist": "En llista d'espera",
+      "cancellations": "Inscripcions cancel·lades",
+      "followersSuppressed": "Els seguidors s'oculten («—») mentre n'hi hagi menys de 5, per protegir la privacitat dels usuaris.",
+      "followersUnavailable": "Els seguidors no estan disponibles ara mateix.",
+      "scopeNote": "Xifres de les activitats del teu negoci que comencen en el període, sense comptar el teu equip. Les visualitzacions són anònimes: no sabem qui les ha fet.",
+      "emptyTitle": "Encara no hi ha dades en aquest període",
+      "emptyDescription": "Publica activitats amb la marca del teu negoci o amplia el període per veure les estadístiques.",
+      "seriesHeading": "Evolució",
+      "registrationsChart": "Inscripcions i assistència",
+      "registrationsChartAria": "Gràfic de barres d'inscripcions, assistents i absències per període",
+      "viewsChart": "Visualitzacions",
+      "viewsChartAria": "Gràfic de línies de les visualitzacions per període",
+      "seriesTable": "Mostra les dades en una taula",
+      "seriesTableCaption": "Activitats, inscripcions, assistència i visualitzacions per període",
+      "colPeriod": "Període",
+      "topHeading": "Activitats més vistes",
+      "topCaption": "Activitats del període amb les seves inscripcions, ocupació, assistència i visualitzacions",
+      "colPlan": "Activitat",
+      "colOccupancy": "Ocupació",
+      "ofCapacity": "{count} de {capacity}"
+    },
+    "comunidades": {
+      "loading": "Carregant…",
+      "upgradeTitle": "Comunitats amb la marca del teu negoci",
+      "upgradeDescription": "La teva tarifa actual no inclou comunitats. Amb Negoci amb comunitats pots crear comunitats amb la teva marca, a més de tot el que inclou Negoci.",
+      "upgradePrice": "Negoci amb comunitats: {price} al mes, IVA inclòs.",
+      "upgradeCta": "Puja de tarifa"
+    },
+    "equipo": {
+      "heading": "Equip",
+      "intro": "Qui pot gestionar el teu negoci i amb quin rol.",
+      "noAccessDescription": "Només la persona titular del negoci gestiona l'equip."
+    },
+    "marca": {
+      "heading": "Marca i dades",
+      "noAccessDescription": "Només la persona titular del negoci en canvia la marca i les dades.",
+      "loading": "Carregant les dades del teu negoci…",
+      "loadError": "No hem pogut carregar les dades del teu negoci.",
+      "retry": "Torna-ho a provar",
+      "inactiveNote": "Sense subscripció activa no pots canviar el nom, el logotip ni els colors mentre tinguis activitats futures publicades. La resta de dades sí.",
+      "cardTitle": "Dades del negoci",
+      "save": "Desa els canvis"
+    },
+    "suscripcion": {
+      "heading": "Subscripció",
+      "noAccessDescription": "Només la persona titular del negoci gestiona la subscripció."
     }
   }
 }
