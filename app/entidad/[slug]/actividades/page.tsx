@@ -3,9 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { ActividadesTable } from "@/components/entidad/ActividadesTable";
+import { NegocioActividades } from "@/components/negocio/NegocioActividades";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { isEntidadPanelRole } from "@/lib/auth/area";
-import { entidadMenuFor } from "@/lib/auth/entidadMenu";
+import { isNegocioMembership, sectionsForMembership } from "@/lib/auth/negocioMenu";
 import { getServerSession } from "@/lib/auth/session";
 
 /**
@@ -39,11 +40,24 @@ export default async function EntidadActividadesPage({
     redirect("/");
   }
 
-  const menu = entidadMenuFor(membership.role);
+  const menu = sectionsForMembership(membership);
   const t = await getTranslations();
   if (!menu.includes("actividades")) {
     return (
       <EmptyState title={t("common.noAccess")} description={t("entidad.actividades.noAccessDescription")} />
+    );
+  }
+
+  if (isNegocioMembership(membership)) {
+    return (
+      <div className="flex flex-col gap-4">
+        <h1 className="text-xl font-semibold text-text-base">{t("entidad.actividades.heading")}</h1>
+        <NegocioActividades
+          orgId={membership.organization_id}
+          slug={slug}
+          canManage={ENTITY_EVENT_MANAGE_ROLES.has(membership.role)}
+        />
+      </div>
     );
   }
 

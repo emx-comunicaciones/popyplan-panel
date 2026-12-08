@@ -266,5 +266,6 @@ export const config = {
     "/plataforma/:path*",
     "/elegir-entidad",
     "/cuenta/:path*",
+    "/negocio/:path*",
   ],
 };

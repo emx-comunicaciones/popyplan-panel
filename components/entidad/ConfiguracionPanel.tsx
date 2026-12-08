@@ -336,7 +336,7 @@ function DatosEntidad({ orgId }: { orgId: number | string }) {
   );
 }
 
-function Equipo({ orgId, currentUserId }: { orgId: number | string; currentUserId: number }) {
+export function Equipo({ orgId, currentUserId }: { orgId: number | string; currentUserId: number }) {
   const t = useTranslations();
   const members = useOrgMembers(orgId);
   const addMember = useAddOrgMember(orgId);

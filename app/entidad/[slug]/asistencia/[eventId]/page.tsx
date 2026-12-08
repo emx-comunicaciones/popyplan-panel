@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { AttendanceView } from "@/components/entidad/AttendanceView";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { isEntidadPanelRole } from "@/lib/auth/area";
-import { entidadMenuFor } from "@/lib/auth/entidadMenu";
+import { sectionsForMembership } from "@/lib/auth/negocioMenu";
 import { getServerSession } from "@/lib/auth/session";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -43,7 +43,7 @@ export default async function EntidadAsistenciaPage({
 
   const t = await getTranslations();
 
-  if (!entidadMenuFor(membership.role).includes("asistencia")) {
+  if (!sectionsForMembership(membership).includes("asistencia")) {
     return (
       <EmptyState title={t("common.noAccess")} description={t("entidad.asistencia.noAccessDescription")} />
     );

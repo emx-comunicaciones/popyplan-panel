@@ -3,9 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { ComunidadesPanel } from "@/components/entidad/ComunidadesPanel";
+import { NegocioComunidades } from "@/components/negocio/NegocioComunidades";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { isEntidadPanelRole } from "@/lib/auth/area";
-import { entidadMenuFor } from "@/lib/auth/entidadMenu";
+import { isNegocioMembership, sectionsForMembership } from "@/lib/auth/negocioMenu";
 import { getServerSession } from "@/lib/auth/session";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -33,7 +34,7 @@ export default async function EntidadComunidadesPage({
 
   const t = await getTranslations();
 
-  if (!entidadMenuFor(membership.role).includes("comunidades")) {
+  if (!sectionsForMembership(membership).includes("comunidades")) {
     return (
       <EmptyState title={t("common.noAccess")} description={t("entidad.comunidades.noAccessDescription")} />
     );
@@ -44,7 +45,11 @@ export default async function EntidadComunidadesPage({
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-xl font-semibold text-text-base">{t("entidad.comunidades.heading")}</h1>
-      <ComunidadesPanel orgId={membership.organization_id} canManage={canManage} />
+      {isNegocioMembership(membership) ? (
+        <NegocioComunidades orgId={membership.organization_id} slug={slug} canManage={canManage} />
+      ) : (
+        <ComunidadesPanel orgId={membership.organization_id} canManage={canManage} />
+      )}
     </div>
   );
 }
