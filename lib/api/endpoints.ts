@@ -932,6 +932,26 @@ export const PLATAFORMA_COBROS = {
 export const NEGOCIO = {
   STATS: (orgId: number | string) => `/api/panel/negocio/${orgId}/stats/`,
   STATS_EXPORT: (orgId: number | string) => `/api/panel/negocio/${orgId}/stats/export/`,
+  /**
+   * Plan destacado (`NEGOCIOS.md` §6.11, solo la persona titular de un
+   * negocio). `GET` lista plana de promociones; `CHECKOUT` `POST {event,
+   * success_url, cancel_url}` → `{redsys: {url, params}, order}` (pago único
+   * por Redsys, sin token). 409 con `code`: `business_not_approved`,
+   * `business_inactive`, `event_not_promotable`, `promotion_active`; 503
+   * `not_configured`.
+   */
+  PROMOTIONS: (orgId: number | string) => `/api/panel/negocio/${orgId}/promotions/`,
+  PROMOTIONS_CHECKOUT: (orgId: number | string) => `/api/panel/negocio/${orgId}/promotions/checkout/`,
+} as const;
+
+/**
+ * Perfil público del ayuntamiento (`NEGOCIOS.md` §6.10): `GET`/`PATCH`
+ * (JSON o multipart con `logo`), solo la persona titular de una
+ * administración. Nunca se editan por aquí territorio, nivel, verificación,
+ * CIF, municipio ni `parent`.
+ */
+export const PARAGUAS_PERFIL = {
+  DETAIL: (orgId: number | string) => `/api/panel/paraguas/${orgId}/perfil/`,
 } as const;
 
 /**
@@ -951,4 +971,19 @@ export const AGENDA = {
     `/api/panel/paraguas/${orgId}/actividades/import/preview/`,
   IMPORT_COMMIT: (orgId: number | string) =>
     `/api/panel/paraguas/${orgId}/actividades/import/commit/`,
+  /**
+   * Cifras de la agenda (`NEGOCIOS.md` §6.8): misma forma que
+   * `NEGOCIO.STATS` (`?from&to&group_by=day|week|month`), con `ver_panel`;
+   * `STATS_EXPORT` es el CSV (`exportar_informes`).
+   */
+  STATS: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/stats/`,
+  STATS_EXPORT: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/stats/export/`,
+  /**
+   * Calendario iCal diario (`NEGOCIOS.md` §6.9, `publicar_actividades`).
+   * `FEED`: `GET` (404 si no hay), `PUT {url, active?}` (400 si no es https
+   * o apunta a una red privada), `DELETE` 204. `FEED_SYNC`: `POST` →
+   * `{status: ok|error, summary, feed}` (un fallo del calendario no es un 4xx).
+   */
+  FEED: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/feed/`,
+  FEED_SYNC: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/feed/sync/`,
 } as const;

@@ -6,12 +6,17 @@
  * negocio. `followers` llega `null` (con `followers_suppressed`) cuando hay
  * menos de `PANEL_MIN_GROUP_SIZE` seguidores: se pinta «—», nunca un cero.
  * Sin `from`/`to` el backend usa los últimos 30 días; tope 1461 días.
+ *
+ * Las cifras de la agenda municipal (`GET
+ * /api/panel/paraguas/{org}/actividades/stats/`, `NEGOCIOS.md` §6.8) tienen
+ * **la misma forma** (mismo servicio en el backend): se piden con
+ * `scope: "agenda"` y el resto del hook, el CSV y el tablero se reutilizan.
  */
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 
 import { ApiError, apiFetch, fetchWithAuth } from "@/lib/api/client";
 import { detailOf } from "@/lib/api/drfError";
-import { NEGOCIO } from "@/lib/api/endpoints";
+import { AGENDA, NEGOCIO } from "@/lib/api/endpoints";
 import type { NegocioStats, NegocioStatsGroupBy } from "@/lib/api/types";
 import { triggerDownload } from "@/lib/download/triggerDownload";
 import { filenameFromContentDisposition } from "@/lib/download/filenameFrom";
@@ -29,6 +34,14 @@ export class NegocioStatsError extends Error {
     this.detail = detail;
   }
 }
+
+/** De quién son las cifras: un negocio (`negocio/stats`) o la agenda de un ayuntamiento (`actividades/stats`). */
+export type StatsScope = "negocio" | "agenda";
+
+const STATS_PATHS = {
+  negocio: { stats: NEGOCIO.STATS, export: NEGOCIO.STATS_EXPORT },
+  agenda: { stats: AGENDA.STATS, export: AGENDA.STATS_EXPORT },
+} as const;
 
 export interface NegocioStatsParams {
   from: string;
@@ -56,13 +69,14 @@ export function useNegocioStats(
   orgId: number | string,
   params: NegocioStatsParams,
   enabled = true,
+  scope: StatsScope = "negocio",
 ): UseQueryResult<NegocioStats, NegocioStatsError> {
   return useQuery<NegocioStats, NegocioStatsError>({
-    queryKey: ["negocio-stats", String(orgId), params.from, params.to, params.groupBy],
+    queryKey: ["negocio-stats", scope, String(orgId), params.from, params.to, params.groupBy],
     enabled,
     queryFn: async () => {
       try {
-        return await apiFetch<NegocioStats>(`${NEGOCIO.STATS(orgId)}?${query(params)}`);
+        return await apiFetch<NegocioStats>(`${STATS_PATHS[scope].stats(orgId)}?${query(params)}`);
       } catch (error) {
         throw toStatsError(error);
       }
@@ -71,10 +85,14 @@ export function useNegocioStats(
 }
 
 /** Descarga el CSV (`stats/export/`, `exportar_informes`) con el mismo periodo y agrupación. */
-export async function downloadNegocioStats(orgId: number | string, params: NegocioStatsParams): Promise<void> {
+export async function downloadNegocioStats(
+  orgId: number | string,
+  params: NegocioStatsParams,
+  scope: StatsScope = "negocio",
+): Promise<void> {
   let response: Response;
   try {
-    response = await fetchWithAuth(`${NEGOCIO.STATS_EXPORT(orgId)}?${query(params)}`);
+    response = await fetchWithAuth(`${STATS_PATHS[scope].export(orgId)}?${query(params)}`);
   } catch (error) {
     throw toStatsError(error);
   }

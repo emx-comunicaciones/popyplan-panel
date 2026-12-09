@@ -13,7 +13,7 @@ vi.mock("@/lib/api/client", async () => {
 vi.mock("@/lib/download/triggerDownload", () => ({ triggerDownload: triggerMock }));
 
 import { ApiError } from "@/lib/api/client";
-import { NEGOCIO } from "@/lib/api/endpoints";
+import { AGENDA, NEGOCIO } from "@/lib/api/endpoints";
 
 import { downloadNegocioStats, useNegocioStats } from "./useNegocioStats";
 
@@ -71,5 +71,16 @@ describe("useNegocioStats", () => {
     await waitFor(() => expect(result.current.isError).toBe(true));
     expect(result.current.error?.kind).toBe("desconocido");
     expect(result.current.error?.message).toBe("No se pudieron cargar las estadísticas.");
+  });
+
+  it("con scope agenda pide las cifras de la agenda municipal y su CSV", async () => {
+    apiFetchMock.mockResolvedValue({ summary: {}, series: [], top_events: [], period: {} });
+    const { result } = renderHook(() => useNegocioStats(7, PARAMS, true, "agenda"), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(apiFetchMock).toHaveBeenCalledWith(`${AGENDA.STATS(7)}?from=2026-11-01&to=2026-11-30&group_by=week`);
+
+    fetchWithAuthMock.mockResolvedValue({ blob: async () => new Blob(["a"]), headers: new Headers() });
+    await downloadNegocioStats(7, PARAMS, "agenda");
+    expect(fetchWithAuthMock).toHaveBeenCalledWith(`${AGENDA.STATS_EXPORT(7)}?from=2026-11-01&to=2026-11-30&group_by=week`);
   });
 });

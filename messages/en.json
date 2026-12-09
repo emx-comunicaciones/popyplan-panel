@@ -158,7 +158,9 @@
       "territorio": "Territory",
       "redFinanciada": "Funded network",
       "informes": "Reports (export)",
-      "actividades": "Activities"
+      "actividades": "Activities",
+      "perfil": "Public profile",
+      "equipo": "Team"
     },
     "plataforma": {
       "navLabel": "Platform sections",
@@ -325,6 +327,15 @@
       },
       "importar": {
         "title": "Import agenda"
+      },
+      "perfil": {
+        "title": "Town hall public profile"
+      },
+      "equipo": {
+        "title": "Town hall team"
+      },
+      "cifras": {
+        "title": "Municipal agenda figures"
       }
     },
     "plataforma": {
@@ -1818,12 +1829,17 @@
     "negocioStats": {
       "periodoInvalido": "The chosen period is not valid.",
       "sinAcceso": "You do not have access to this business's statistics.",
-      "desconocido": "The statistics could not be loaded. Try again."
+      "desconocido": "The statistics could not be loaded. Try again.",
+      "sinAccesoAgenda": "You do not have access to the agenda figures."
     },
     "agenda": {
       "invalido": "Check the details: one of them is not valid.",
       "sinAcceso": "You do not have access to this municipality's agenda.",
       "desconocido": "The operation could not be completed. Try again."
+    },
+    "agendaFeed": {
+      "sinAcceso": "You cannot manage the agenda calendar.",
+      "desconocido": "The calendar could not be loaded. Try again."
     }
   },
   "reports": {
@@ -2309,7 +2325,8 @@
         "actions": [
           "Create an activity",
           "Edit or cancel an activity",
-          "Import the agenda from a file or a calendar"
+          "Import the agenda from a file or a calendar",
+          "See the agenda figures"
         ],
         "tips": [
           "To load many activities at once use “Import agenda”."
@@ -2327,7 +2344,8 @@
         "actions": [
           "Download the CSV template",
           "Review each row's errors and warnings",
-          "Publish and see the summary"
+          "Publish and see the summary",
+          "Save an iCal calendar so it syncs every day"
         ],
         "tips": [
           "Maximum 5 MB and 1000 rows per import.",
@@ -2338,6 +2356,60 @@
           "paraguas.inicio"
         ],
         "audience": "Owner, moderator, facilitator and referent."
+      },
+      "cifras": {
+        "title": "Agenda figures",
+        "summary": "Activities, sign-ups, attendance and views of your municipality's agenda.",
+        "audience": "All roles in the area see the figures; exporting the CSV is only for owner, moderator and analyst.",
+        "details": "They are aggregated figures for the agenda activities that start in the period, not counting your team. Views are anonymous. Followers are hidden (“—”) while there are fewer than 5, to protect users' privacy.",
+        "actions": [
+          "Choose the period and group by day, week or month",
+          "See the trend in charts or in a table",
+          "Export the figures to CSV"
+        ],
+        "tips": [
+          "The month summary is also on Home."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ]
+      },
+      "perfil": {
+        "title": "Town hall public profile",
+        "summary": "Description, logo, colours, contact details and presence in the municipality directory.",
+        "audience": "Only the owner.",
+        "details": "This is where you edit how your town hall presents itself. The public directory never shows people, communities or figures, and the phone is the entity's. Territory, level, verification and tax ID cannot be edited from here.",
+        "actions": [
+          "Edit the description, logo and colours",
+          "Change the website and contact email",
+          "Decide whether the town hall appears in the directory and what it shows"
+        ],
+        "tips": [
+          "Only the fields you change are saved."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.equipo"
+        ]
+      },
+      "equipo": {
+        "title": "Town hall team",
+        "summary": "Who can manage the town hall's agenda and area and with which role.",
+        "audience": "Only the owner.",
+        "details": "The team is managed only by the owner. The roles are Administrator, Publisher and Statistics only, and they limit what each person sees: for example, someone who only sees statistics publishes nothing. The invited person gets an email and must accept the invitation in the app; the role applies on acceptance.",
+        "actions": [
+          "Invite someone by email with a role",
+          "Resend or revoke a pending invitation",
+          "Remove someone from the team"
+        ],
+        "tips": [
+          "Give each person the minimum role they need."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.actividades"
+        ]
       }
     },
     "plataforma": {
@@ -4522,7 +4594,11 @@
       "territoryLink": "View the territory",
       "networkHeading": "Funded network",
       "networkLink": "View the funded network",
-      "fundedEntities": "Funded entities"
+      "fundedEntities": "Funded entities",
+      "agendaHeading": "Municipal agenda",
+      "agendaLink": "See the agenda figures",
+      "agendaLoading": "Loading the agenda figures…",
+      "agendaLoadError": "We could not load the agenda figures"
     },
     "territorio": {
       "heading": "Territory",
@@ -4576,7 +4652,8 @@
       "cancelConfirmDescription": "“{title}” will leave the agenda and anyone signed up will be notified. This cannot be undone.",
       "total": "{count, plural, one {# activity} other {# activities}}",
       "previous": "Previous",
-      "next": "Next"
+      "next": "Next",
+      "stats": "Figures"
     },
     "agendaImport": {
       "heading": "Import agenda",
@@ -4654,6 +4731,86 @@
         "informative": "Informational",
         "image": "Image",
         "uid": "Identifier"
+      }
+    },
+    "cifras": {
+      "heading": "Agenda figures",
+      "intro": "How your municipality's agenda is doing: activities, sign-ups, attendance and views per period.",
+      "backToAgenda": "Back to the agenda",
+      "scopeNote": "Figures for the activities of your town hall's agenda that start in the period, not counting your team. Views are anonymous: we do not know who made them.",
+      "emptyDescription": "Publish activities in the agenda or extend the period to see the figures."
+    },
+    "feed": {
+      "title": "Calendar sync",
+      "intro": "Give the address of an iCal calendar and we will sync it with the agenda every day, with the same rules as the import: what already exists is updated, new items are created and cancelled activities are not published again.",
+      "loading": "Loading the calendar…",
+      "loadError": "We could not load the calendar",
+      "retry": "Retry",
+      "urlLabel": "Calendar address (https://…)",
+      "urlHint": "A public address of an iCal calendar (.ics).",
+      "saveNew": "Save calendar",
+      "saveChanges": "Save the new address",
+      "saving": "Saving…",
+      "saveError": "We could not save the calendar.",
+      "activeLabel": "Sync every day",
+      "activeOn": "The calendar is synced every morning.",
+      "activeOff": "The daily sync is off. You can sync by hand whenever you want.",
+      "deactivated": "The calendar was turned off after 3 failures in a row and the owner and moderators were notified by email. Check the address and turn the sync back on.",
+      "lastHeading": "Last sync",
+      "statusOk": "Successful",
+      "statusError": "Failed",
+      "lastRun": "Last run: {date}",
+      "neverRun": "It has not been synced yet.",
+      "failures": "{count, plural, one {# failure in a row} other {# failures in a row}} out of {max}: at {max} it is turned off.",
+      "syncNow": "Sync now",
+      "syncing": "Syncing…",
+      "syncError": "We could not sync the calendar.",
+      "syncedOk": "Sync finished: see the result above.",
+      "syncedError": "The calendar could not be read: see the reason above.",
+      "delete": "Delete calendar",
+      "deleteTitle": "Delete the calendar?",
+      "deleteDescription": "It will no longer be synced every day. The activities already in the agenda stay as they are.",
+      "deleteError": "We could not delete the calendar."
+    },
+    "perfil": {
+      "heading": "Public profile",
+      "intro": "How your town hall presents itself: description, logo, colours, contact details and what the municipality directory shows.",
+      "noAccessDescription": "Only the owner can edit the public profile.",
+      "loading": "Loading the profile…",
+      "loadError": "We could not load the profile",
+      "retry": "Retry",
+      "brandTitle": "Brand and contact",
+      "description": "Description",
+      "logo": "Logo",
+      "website": "Website",
+      "websiteHttps": "The address must start with https://.",
+      "email": "Contact email",
+      "directoryTitle": "Municipality directory",
+      "listed": "Appear in the municipality directory",
+      "listedOn": "Your town hall is visible to any user in the directory.",
+      "listedOff": "Your town hall does not appear in the directory.",
+      "directoryNever": "The directory never shows people, communities or figures; the phone is the entity's, never a person's.",
+      "publicDescription": "Public description",
+      "publicWebsite": "Public website",
+      "publicEmail": "Public email",
+      "publicPhone": "Public phone",
+      "publicPhoneHint": "The entity's phone, never a person's.",
+      "save": "Save profile",
+      "saving": "Saving…",
+      "saved": "Profile saved.",
+      "errorForbidden": "You cannot edit this town hall's profile.",
+      "errorGeneric": "We could not save the profile. Check the data and try again.",
+      "loadErrorGeneric": "Try again in a few minutes."
+    },
+    "equipo": {
+      "heading": "Team",
+      "intro": "Who can manage your town hall's agenda and area, and with which role.",
+      "noAccessDescription": "Only the owner manages the town hall team.",
+      "inviteIntro": "Invite by email whoever you want to help you with the town hall's agenda and area. They will get an email and must accept the invitation in the app; the role applies on acceptance.",
+      "roleHelp": {
+        "moderador": "Runs the day to day: sees the figures, publishes activities in the agenda and syncs the calendar.",
+        "dinamizador": "Publishes activities in the agenda, imports them and syncs the calendar. Sees the figures.",
+        "analista": "Only sees the area's figures and reports."
       }
     }
   },
@@ -6351,7 +6508,9 @@
       "topCaption": "Activities in the period with their sign-ups, occupancy, attendance and views",
       "colPlan": "Activity",
       "colOccupancy": "Occupancy",
-      "ofCapacity": "{count} of {capacity}"
+      "ofCapacity": "{count} of {capacity}",
+      "promotedViews": "Views on featured days",
+      "promotedViewsNote": "Views on featured days are those of the days when one of your plans was featured; they are also counted in “Views”."
     },
     "comunidades": {
       "loading": "Loading…",

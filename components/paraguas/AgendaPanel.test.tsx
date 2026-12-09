@@ -31,6 +31,7 @@ describe("AgendaPanel", () => {
     expect(screen.getByText("Informativa")).toBeInTheDocument();
     expect(screen.getByText("Con inscripción: 5 de 20")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Importar agenda" })).toHaveAttribute("href", "/paraguas/ayto/actividades/importar");
+    expect(screen.getByRole("link", { name: "Cifras" })).toHaveAttribute("href", "/paraguas/ayto/actividades/cifras");
     expect(screen.getByText("2 actividades")).toBeInTheDocument();
   });
 

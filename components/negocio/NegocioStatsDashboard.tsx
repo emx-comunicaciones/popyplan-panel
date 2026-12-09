@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { downloadNegocioStats, useNegocioStats, type NegocioStatsError } from "@/hooks/useNegocioStats";
+import { downloadNegocioStats, useNegocioStats, type NegocioStatsError, type StatsScope } from "@/hooks/useNegocioStats";
 import type { NegocioStats, NegocioStatsGroupBy } from "@/lib/api/types";
 import { errorKindText } from "@/lib/i18n/errorKindText";
 import { localeForUseLocale } from "@/lib/i18n/locale";
@@ -32,6 +32,13 @@ export interface NegocioStatsDashboardProps {
   orgId: number | string;
   /** `exportar_informes` (titular, moderador, analista): sin él no se ofrece el CSV. */
   canExport: boolean;
+  /**
+   * De quién son las cifras. `negocio` (por defecto): los planes del negocio;
+   * `agenda`: la agenda de un ayuntamiento (`actividades/stats`, misma forma y
+   * mismo servicio en el backend), que cambia los textos y no enseña las
+   * visualizaciones de planes destacados (solo existen para negocios).
+   */
+  scope?: StatsScope;
 }
 
 const PRESETS = ["mes", "trimestre", "anio", "plurianual"] as const;
@@ -47,6 +54,17 @@ const STATS_ERROR_KEYS = {
   periodo_invalido: "errors.negocioStats.periodoInvalido",
   sin_acceso: "errors.negocioStats.sinAcceso",
   desconocido: "errors.negocioStats.desconocido",
+} as const;
+
+const AGENDA_STATS_ERROR_KEYS = {
+  ...STATS_ERROR_KEYS,
+  sin_acceso: "errors.negocioStats.sinAccesoAgenda",
+} as const;
+
+/** Textos que cambian según de quién sean las cifras. */
+const SCOPE_TEXT = {
+  negocio: { note: "negocio.stats.scopeNote", empty: "negocio.stats.emptyDescription" },
+  agenda: { note: "paraguas.cifras.scopeNote", empty: "paraguas.cifras.emptyDescription" },
 } as const;
 
 // Colores de la marca del panel (tokens de `globals.css`): tres series con
@@ -67,7 +85,7 @@ function formatDate(iso: string, locale: string): string {
  * `null` por debajo del umbral de agregación (`followers_suppressed`): se
  * pinta «—» con la explicación al lado, nunca un cero ni el valor real.
  */
-export function NegocioStatsDashboard({ orgId, canExport }: NegocioStatsDashboardProps) {
+export function NegocioStatsDashboard({ orgId, canExport, scope = "negocio" }: NegocioStatsDashboardProps) {
   const t = useTranslations();
   const locale = useLocale();
   const [preset, setPreset] = useState<PeriodPreset>("mes");
@@ -76,13 +94,14 @@ export function NegocioStatsDashboard({ orgId, canExport }: NegocioStatsDashboar
   const [pending, setPending] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<NegocioStatsError | null>(null);
-  const stats = useNegocioStats(orgId, { from: period.since, to: period.until, groupBy }, !pending);
+  const errorKeys = scope === "agenda" ? AGENDA_STATS_ERROR_KEYS : STATS_ERROR_KEYS;
+  const stats = useNegocioStats(orgId, { from: period.since, to: period.until, groupBy }, !pending, scope);
 
   async function handleExport() {
     setExporting(true);
     setExportError(null);
     try {
-      await downloadNegocioStats(orgId, { from: period.since, to: period.until, groupBy });
+      await downloadNegocioStats(orgId, { from: period.since, to: period.until, groupBy }, scope);
     } catch (error) {
       setExportError(error as NegocioStatsError);
     } finally {
@@ -128,7 +147,7 @@ export function NegocioStatsDashboard({ orgId, canExport }: NegocioStatsDashboar
       </div>
       {exportError ? (
         <p role="alert" className="text-sm text-error">
-          {errorKindText(exportError, STATS_ERROR_KEYS, t, "errors.negocioStats.desconocido")}
+          {errorKindText(exportError, errorKeys, t, "errors.negocioStats.desconocido")}
         </p>
       ) : null}
 
@@ -137,20 +156,21 @@ export function NegocioStatsDashboard({ orgId, canExport }: NegocioStatsDashboar
           title={t("negocio.stats.loadError")}
           description={
             stats.error.detail ??
-            errorKindText(stats.error, STATS_ERROR_KEYS, t, "errors.negocioStats.desconocido")
+            errorKindText(stats.error, errorKeys, t, "errors.negocioStats.desconocido")
           }
         />
       ) : !stats.data ? (
         <p className="text-sm text-text-secondary">{t("negocio.stats.loading")}</p>
       ) : (
-        <StatsBody data={stats.data} locale={locale} />
+        <StatsBody data={stats.data} locale={locale} scope={scope} />
       )}
     </div>
   );
 }
 
-function StatsBody({ data, locale }: { data: NegocioStats; locale: string }) {
+function StatsBody({ data, locale, scope }: { data: NegocioStats; locale: string; scope: StatsScope }) {
   const t = useTranslations("negocio.stats");
+  const tAll = useTranslations();
   const s = data.summary;
   const followersHidden = s.followers === null;
   const hasActivity = s.events > 0 || s.cancelled_events > 0 || s.views > 0;
@@ -168,6 +188,7 @@ function StatsBody({ data, locale }: { data: NegocioStats; locale: string }) {
           <StatCard label={t("attendanceRate")} value={formatPct(s.attendance_rate)} />
           <StatCard label={t("averageOccupancy")} value={formatPct(s.average_occupancy)} />
           <StatCard label={t("views")} value={formatCount(s.views)} />
+          {scope === "negocio" ? <StatCard label={t("promotedViews")} value={formatCount(s.promoted_views)} /> : null}
           <StatCard label={t("followers")} value={followersHidden ? "—" : formatCount(s.followers)} />
           <StatCard label={t("cancelledEvents")} value={formatCount(s.cancelled_events)} />
           <StatCard label={t("noShow")} value={formatCount(s.no_show)} />
@@ -179,7 +200,8 @@ function StatsBody({ data, locale }: { data: NegocioStats; locale: string }) {
             {s.followers_suppressed ? t("followersSuppressed") : t("followersUnavailable")}
           </p>
         ) : null}
-        <p className="text-xs text-text-secondary">{t("scopeNote")}</p>
+        <p className="text-xs text-text-secondary">{tAll(SCOPE_TEXT[scope].note)}</p>
+        {scope === "negocio" ? <p className="text-xs text-text-secondary">{t("promotedViewsNote")}</p> : null}
       </section>
 
       {hasActivity ? (
@@ -188,7 +210,7 @@ function StatsBody({ data, locale }: { data: NegocioStats; locale: string }) {
           <TopEvents data={data} locale={locale} />
         </>
       ) : (
-        <EmptyState title={t("emptyTitle")} description={t("emptyDescription")} />
+        <EmptyState title={t("emptyTitle")} description={tAll(SCOPE_TEXT[scope].empty)} />
       )}
     </>
   );

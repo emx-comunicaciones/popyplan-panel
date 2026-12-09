@@ -158,7 +158,9 @@
       "territorio": "Territori",
       "redFinanciada": "Xarxa finançada",
       "informes": "Informes",
-      "actividades": "Activitats"
+      "actividades": "Activitats",
+      "perfil": "Perfil públic",
+      "equipo": "Equip"
     },
     "plataforma": {
       "navLabel": "Seccions de la plataforma",
@@ -325,6 +327,15 @@
       },
       "importar": {
         "title": "Importa l'agenda"
+      },
+      "perfil": {
+        "title": "Perfil públic de l'ajuntament"
+      },
+      "equipo": {
+        "title": "Equip de l'ajuntament"
+      },
+      "cifras": {
+        "title": "Xifres de l'agenda municipal"
       }
     },
     "plataforma": {
@@ -1818,12 +1829,17 @@
     "negocioStats": {
       "periodoInvalido": "El període triat no és vàlid.",
       "sinAcceso": "No tens accés a les estadístiques d'aquest negoci.",
-      "desconocido": "No s'han pogut carregar les estadístiques. Torna-ho a provar."
+      "desconocido": "No s'han pogut carregar les estadístiques. Torna-ho a provar.",
+      "sinAccesoAgenda": "No tens accés a les xifres de l'agenda."
     },
     "agenda": {
       "invalido": "Revisa les dades: alguna no és vàlida.",
       "sinAcceso": "No tens accés a l'agenda d'aquest municipi.",
       "desconocido": "No s'ha pogut completar l'operació. Torna-ho a provar."
+    },
+    "agendaFeed": {
+      "sinAcceso": "No pots gestionar el calendari de l'agenda.",
+      "desconocido": "No s'ha pogut carregar el calendari. Torna-ho a provar."
     }
   },
   "reports": {
@@ -2309,7 +2325,8 @@
         "actions": [
           "Crear una activitat",
           "Editar o cancel·lar una activitat",
-          "Importar l'agenda des d'un fitxer o un calendari"
+          "Importar l'agenda des d'un fitxer o un calendari",
+          "Veure les xifres de l'agenda"
         ],
         "tips": [
           "Per carregar moltes activitats alhora fes servir «Importar agenda»."
@@ -2327,7 +2344,8 @@
         "actions": [
           "Descarregar la plantilla CSV",
           "Revisar els errors i avisos de cada fila",
-          "Publicar i veure el resum"
+          "Publicar i veure el resum",
+          "Desar un calendari iCal perquè se sincronitzi cada dia"
         ],
         "tips": [
           "Màxim 5 MB i 1000 files per importació.",
@@ -2338,6 +2356,60 @@
           "paraguas.inicio"
         ],
         "audience": "Titular, moderador, dinamitzador i referent."
+      },
+      "cifras": {
+        "title": "Xifres de l'agenda",
+        "summary": "Activitats, inscripcions, assistència i visualitzacions de l'agenda del teu municipi.",
+        "audience": "Tots els rols de l'àrea veuen les xifres; exportar el CSV, només titular, moderador i analista.",
+        "details": "Són xifres agregades de les activitats de l'agenda que comencen en el període, sense comptar el teu equip. Les visualitzacions són anònimes. Els seguidors s'oculten («—») mentre n'hi hagi menys de 5, per protegir la privacitat dels usuaris.",
+        "actions": [
+          "Tria el període i agrupa per dia, setmana o mes",
+          "Mira l'evolució en gràfics o en una taula",
+          "Exporta les xifres a CSV"
+        ],
+        "tips": [
+          "El resum del mes també és a Inici."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ]
+      },
+      "perfil": {
+        "title": "Perfil públic de l'ajuntament",
+        "summary": "Descripció, logotip, colors, contacte i presència al directori del municipi.",
+        "audience": "Només la persona titular.",
+        "details": "Aquí s'edita com es presenta el teu ajuntament. El directori públic mai no mostra persones, comunitats ni xifres, i el telèfon és el de l'entitat. El territori, el nivell, la verificació i el CIF no s'editen des d'aquí.",
+        "actions": [
+          "Edita la descripció, el logotip i els colors",
+          "Canvia la web i el correu de contacte",
+          "Decideix si l'ajuntament surt al directori i què mostra"
+        ],
+        "tips": [
+          "Només es desen els camps que canvies."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.equipo"
+        ]
+      },
+      "equipo": {
+        "title": "Equip de l'ajuntament",
+        "summary": "Qui pot gestionar l'agenda i l'àrea de l'ajuntament i amb quin rol.",
+        "audience": "Només la persona titular.",
+        "details": "L'equip el gestiona només la persona titular. Els rols són Administrador, Publicador i Només estadístiques, i limiten el que veu cada persona: per exemple, qui només veu estadístiques no publica res. La persona convidada rep un correu i ha d'acceptar la invitació a l'app; el rol s'aplica en acceptar.",
+        "actions": [
+          "Convida una persona per correu amb un rol",
+          "Reenvia o revoca una invitació pendent",
+          "Treu una persona de l'equip"
+        ],
+        "tips": [
+          "Dona a cada persona el rol mínim que necessita."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.actividades"
+        ]
       }
     },
     "plataforma": {
@@ -4522,7 +4594,11 @@
       "territoryLink": "Veure el territori",
       "networkHeading": "Xarxa finançada",
       "networkLink": "Veure la xarxa finançada",
-      "fundedEntities": "Entitats finançades"
+      "fundedEntities": "Entitats finançades",
+      "agendaHeading": "Agenda del municipi",
+      "agendaLink": "Veure les xifres de l'agenda",
+      "agendaLoading": "Carregant les xifres de l'agenda…",
+      "agendaLoadError": "No hem pogut carregar les xifres de l'agenda"
     },
     "territorio": {
       "heading": "Territori",
@@ -4576,7 +4652,8 @@
       "cancelConfirmDescription": "«{title}» sortirà de l'agenda i s'avisarà qui s'hi hagués inscrit. No es pot desfer.",
       "total": "{count, plural, one {# activitat} other {# activitats}}",
       "previous": "Anterior",
-      "next": "Següent"
+      "next": "Següent",
+      "stats": "Xifres"
     },
     "agendaImport": {
       "heading": "Importa l'agenda",
@@ -4654,6 +4731,86 @@
         "informative": "Informativa",
         "image": "Imatge",
         "uid": "Identificador"
+      }
+    },
+    "cifras": {
+      "heading": "Xifres de l'agenda",
+      "intro": "Com funciona l'agenda del teu municipi: activitats, inscripcions, assistència i visualitzacions per període.",
+      "backToAgenda": "Torna a l'agenda",
+      "scopeNote": "Xifres de les activitats de l'agenda del teu ajuntament que comencen en el període, sense comptar el teu equip. Les visualitzacions són anònimes: no sabem qui les ha fetes.",
+      "emptyDescription": "Publica activitats a l'agenda o amplia el període per veure les xifres."
+    },
+    "feed": {
+      "title": "Sincronització del calendari",
+      "intro": "Indica l'adreça d'un calendari iCal i el sincronitzarem amb l'agenda cada dia, amb les mateixes regles que la importació: el que ja existeix s'actualitza, el que és nou es crea i les activitats cancel·lades no es tornen a publicar.",
+      "loading": "Carregant el calendari…",
+      "loadError": "No hem pogut carregar el calendari",
+      "retry": "Torna-ho a provar",
+      "urlLabel": "Adreça del calendari (https://…)",
+      "urlHint": "Una adreça pública d'un calendari iCal (.ics).",
+      "saveNew": "Desa el calendari",
+      "saveChanges": "Desa l'adreça nova",
+      "saving": "Desant…",
+      "saveError": "No hem pogut desar el calendari.",
+      "activeLabel": "Sincronitza cada dia",
+      "activeOn": "El calendari se sincronitza cada dia al matí.",
+      "activeOff": "La sincronització diària està desactivada. Pots sincronitzar a mà quan vulguis.",
+      "deactivated": "El calendari es va desactivar després de 3 errors seguits i es va avisar per correu el titular i els moderadors. Revisa l'adreça i torna a activar la sincronització.",
+      "lastHeading": "Última sincronització",
+      "statusOk": "Correcta",
+      "statusError": "Amb error",
+      "lastRun": "Última vegada: {date}",
+      "neverRun": "Encara no s'ha sincronitzat.",
+      "failures": "{count, plural, one {# error seguit} other {# errors seguits}} de {max}: en arribar a {max} es desactiva.",
+      "syncNow": "Sincronitza ara",
+      "syncing": "Sincronitzant…",
+      "syncError": "No hem pogut sincronitzar el calendari.",
+      "syncedOk": "Sincronització acabada: mira el resultat més amunt.",
+      "syncedError": "El calendari no s'ha pogut llegir: mira el motiu més amunt.",
+      "delete": "Esborra el calendari",
+      "deleteTitle": "Vols esborrar el calendari?",
+      "deleteDescription": "Deixarà de sincronitzar-se cada dia. Les activitats que ja són a l'agenda es queden tal com són.",
+      "deleteError": "No hem pogut esborrar el calendari."
+    },
+    "perfil": {
+      "heading": "Perfil públic",
+      "intro": "Com es presenta el teu ajuntament: descripció, logotip, colors, contacte i el que mostra el directori del municipi.",
+      "noAccessDescription": "Només la persona titular pot editar el perfil públic.",
+      "loading": "Carregant el perfil…",
+      "loadError": "No hem pogut carregar el perfil",
+      "retry": "Torna-ho a provar",
+      "brandTitle": "Marca i contacte",
+      "description": "Descripció",
+      "logo": "Logotip",
+      "website": "Web",
+      "websiteHttps": "L'adreça ha de començar per https://.",
+      "email": "Correu de contacte",
+      "directoryTitle": "Directori del municipi",
+      "listed": "Aparèixer al directori del municipi",
+      "listedOn": "El teu ajuntament és visible per a qualsevol usuari al directori.",
+      "listedOff": "El teu ajuntament no apareix al directori.",
+      "directoryNever": "El directori mai no mostra persones, comunitats ni xifres; el telèfon és el de l'entitat, mai el d'una persona.",
+      "publicDescription": "Descripció pública",
+      "publicWebsite": "Web pública",
+      "publicEmail": "Correu públic",
+      "publicPhone": "Telèfon públic",
+      "publicPhoneHint": "El telèfon de l'entitat, mai el d'una persona.",
+      "save": "Desa el perfil",
+      "saving": "Desant…",
+      "saved": "Perfil desat.",
+      "errorForbidden": "No pots editar el perfil d'aquest ajuntament.",
+      "errorGeneric": "No hem pogut desar el perfil. Revisa les dades i torna-ho a provar.",
+      "loadErrorGeneric": "Torna-ho a provar d'aquí a uns minuts."
+    },
+    "equipo": {
+      "heading": "Equip",
+      "intro": "Qui pot gestionar l'agenda i l'àrea del teu ajuntament, i amb quin rol.",
+      "noAccessDescription": "Només la persona titular gestiona l'equip de l'ajuntament.",
+      "inviteIntro": "Convida per correu qui vulguis que t'ajudi amb l'agenda i l'àrea de l'ajuntament. Rebrà un correu i haurà d'acceptar la invitació a l'app; el rol s'aplica en acceptar.",
+      "roleHelp": {
+        "moderador": "Porta el dia a dia: veu les xifres, publica activitats a l'agenda i sincronitza el calendari.",
+        "dinamizador": "Publica activitats a l'agenda, les importa i sincronitza el calendari. Veu les xifres.",
+        "analista": "Només veu les xifres i els informes de l'àrea."
       }
     }
   },
@@ -6351,7 +6508,9 @@
       "topCaption": "Activitats del període amb les seves inscripcions, ocupació, assistència i visualitzacions",
       "colPlan": "Activitat",
       "colOccupancy": "Ocupació",
-      "ofCapacity": "{count} de {capacity}"
+      "ofCapacity": "{count} de {capacity}",
+      "promotedViews": "Visualitzacions en dies destacats",
+      "promotedViewsNote": "Les visualitzacions en dies destacats són les dels dies en què un pla teu va estar destacat; també compten a «Visualitzacions»."
     },
     "comunidades": {
       "loading": "Carregant…",

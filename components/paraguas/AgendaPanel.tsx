@@ -92,6 +92,9 @@ export function AgendaPanel({ orgId, slug }: AgendaPanelProps) {
         <LinkButton href={`/paraguas/${slug}/actividades/importar`} variant="secondary" className="w-full sm:w-auto">
           {t("import")}
         </LinkButton>
+        <LinkButton href={`/paraguas/${slug}/actividades/cifras`} variant="secondary" className="w-full sm:w-auto">
+          {t("stats")}
+        </LinkButton>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

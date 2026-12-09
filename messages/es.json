@@ -158,7 +158,9 @@
       "territorio": "Territorio",
       "redFinanciada": "Red financiada",
       "informes": "Informes",
-      "actividades": "Actividades"
+      "actividades": "Actividades",
+      "perfil": "Perfil público",
+      "equipo": "Equipo"
     },
     "plataforma": {
       "navLabel": "Secciones de plataforma",
@@ -325,6 +327,15 @@
       },
       "importar": {
         "title": "Importar agenda"
+      },
+      "perfil": {
+        "title": "Perfil público del ayuntamiento"
+      },
+      "equipo": {
+        "title": "Equipo del ayuntamiento"
+      },
+      "cifras": {
+        "title": "Cifras de la agenda municipal"
       }
     },
     "plataforma": {
@@ -1818,12 +1829,17 @@
     "negocioStats": {
       "periodoInvalido": "El periodo elegido no es válido.",
       "sinAcceso": "No tienes acceso a las estadísticas de este negocio.",
-      "desconocido": "No se pudieron cargar las estadísticas. Inténtalo de nuevo."
+      "desconocido": "No se pudieron cargar las estadísticas. Inténtalo de nuevo.",
+      "sinAccesoAgenda": "No tienes acceso a las cifras de la agenda."
     },
     "agenda": {
       "invalido": "Revisa los datos: alguno no es válido.",
       "sinAcceso": "No tienes acceso a la agenda de este municipio.",
       "desconocido": "No se pudo completar la operación. Inténtalo de nuevo."
+    },
+    "agendaFeed": {
+      "sinAcceso": "No puedes gestionar el calendario de la agenda.",
+      "desconocido": "No se pudo cargar el calendario. Inténtalo de nuevo."
     }
   },
   "reports": {
@@ -2309,7 +2325,8 @@
         "actions": [
           "Crear una actividad",
           "Editar o cancelar una actividad",
-          "Importar la agenda desde un fichero o un calendario"
+          "Importar la agenda desde un fichero o un calendario",
+          "Ver las cifras de la agenda"
         ],
         "tips": [
           "Para cargar muchas actividades de una vez usa «Importar agenda»."
@@ -2327,7 +2344,8 @@
         "actions": [
           "Descargar la plantilla CSV",
           "Revisar los errores y avisos de cada fila",
-          "Publicar y ver el resumen"
+          "Publicar y ver el resumen",
+          "Guardar un calendario iCal para que se sincronice cada día"
         ],
         "tips": [
           "Máximo 5 MB y 1000 filas por importación.",
@@ -2338,6 +2356,60 @@
           "paraguas.inicio"
         ],
         "audience": "Titular, moderador, dinamizador y referente."
+      },
+      "cifras": {
+        "title": "Cifras de la agenda",
+        "summary": "Actividades, inscripciones, asistencia y visualizaciones de la agenda de tu municipio.",
+        "audience": "Todos los roles del área ven las cifras; exportar el CSV, solo titular, moderador y analista.",
+        "details": "Son cifras agregadas de las actividades de la agenda que empiezan en el periodo, sin contar a tu equipo. Las visualizaciones son anónimas. Los seguidores se ocultan («—») mientras haya menos de 5, para proteger la privacidad de los usuarios.",
+        "actions": [
+          "Elegir el periodo y agrupar por día, semana o mes",
+          "Ver la evolución en gráficos o en una tabla",
+          "Exportar las cifras a CSV"
+        ],
+        "tips": [
+          "El resumen del mes también está en Inicio."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ]
+      },
+      "perfil": {
+        "title": "Perfil público del ayuntamiento",
+        "summary": "Descripción, logo, colores, contacto y presencia en el directorio del municipio.",
+        "audience": "Solo la persona titular.",
+        "details": "Aquí se edita cómo se presenta tu ayuntamiento. El directorio público nunca enseña personas, comunidades ni cifras, y el teléfono es el de la entidad. El territorio, el nivel, la verificación y el CIF no se editan desde aquí.",
+        "actions": [
+          "Editar descripción, logo y colores",
+          "Cambiar la web y el correo de contacto",
+          "Decidir si el ayuntamiento sale en el directorio y qué enseña"
+        ],
+        "tips": [
+          "Solo se guardan los campos que cambias."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.equipo"
+        ]
+      },
+      "equipo": {
+        "title": "Equipo del ayuntamiento",
+        "summary": "Quién puede gestionar la agenda y el área del ayuntamiento y con qué rol.",
+        "audience": "Solo la persona titular.",
+        "details": "El equipo lo gestiona solo la persona titular. Los roles son Administrador, Publicador y Solo estadísticas, y limitan lo que ve cada persona: por ejemplo, quien solo ve estadísticas no publica nada. La persona invitada recibe un correo y tiene que aceptar la invitación en la app; el rol se aplica al aceptar.",
+        "actions": [
+          "Invitar a una persona por correo con un rol",
+          "Reenviar o revocar una invitación pendiente",
+          "Quitar a una persona del equipo"
+        ],
+        "tips": [
+          "Dale a cada persona el rol mínimo que necesita."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.actividades"
+        ]
       }
     },
     "plataforma": {
@@ -4522,7 +4594,11 @@
       "territoryLink": "Ver el territorio",
       "networkHeading": "Red financiada",
       "networkLink": "Ver la red financiada",
-      "fundedEntities": "Entidades financiadas"
+      "fundedEntities": "Entidades financiadas",
+      "agendaHeading": "Agenda del municipio",
+      "agendaLink": "Ver las cifras de la agenda",
+      "agendaLoading": "Cargando las cifras de la agenda…",
+      "agendaLoadError": "No hemos podido cargar las cifras de la agenda"
     },
     "territorio": {
       "heading": "Territorio",
@@ -4576,7 +4652,8 @@
       "cancelConfirmDescription": "«{title}» saldrá de la agenda y se avisará a quien estuviera inscrito. No se puede deshacer.",
       "total": "{count, plural, one {# actividad} other {# actividades}}",
       "previous": "Anterior",
-      "next": "Siguiente"
+      "next": "Siguiente",
+      "stats": "Cifras"
     },
     "agendaImport": {
       "heading": "Importar agenda",
@@ -4654,6 +4731,86 @@
         "informative": "Informativa",
         "image": "Imagen",
         "uid": "Identificador"
+      }
+    },
+    "cifras": {
+      "heading": "Cifras de la agenda",
+      "intro": "Cómo funciona la agenda de tu municipio: actividades, inscripciones, asistencia y visualizaciones por periodo.",
+      "backToAgenda": "Volver a la agenda",
+      "scopeNote": "Cifras de las actividades de la agenda de tu ayuntamiento que empiezan en el periodo, sin contar a tu equipo. Las visualizaciones son anónimas: no sabemos quién las hizo.",
+      "emptyDescription": "Publica actividades en la agenda o amplía el periodo para ver las cifras."
+    },
+    "feed": {
+      "title": "Sincronización del calendario",
+      "intro": "Indica la dirección de un calendario iCal y lo sincronizaremos con la agenda cada día, con las mismas reglas que la importación: lo que ya existe se actualiza, lo nuevo se crea y las actividades canceladas no se vuelven a publicar.",
+      "loading": "Cargando el calendario…",
+      "loadError": "No hemos podido cargar el calendario",
+      "retry": "Reintentar",
+      "urlLabel": "Dirección del calendario (https://…)",
+      "urlHint": "Una dirección pública de un calendario iCal (.ics).",
+      "saveNew": "Guardar calendario",
+      "saveChanges": "Guardar la nueva dirección",
+      "saving": "Guardando…",
+      "saveError": "No hemos podido guardar el calendario.",
+      "activeLabel": "Sincronizar cada día",
+      "activeOn": "El calendario se sincroniza cada día por la mañana.",
+      "activeOff": "La sincronización diaria está desactivada. Puedes sincronizar a mano cuando quieras.",
+      "deactivated": "El calendario se desactivó tras 3 fallos seguidos y se avisó por correo al titular y a los moderadores. Revisa la dirección y vuelve a activar la sincronización.",
+      "lastHeading": "Última sincronización",
+      "statusOk": "Correcta",
+      "statusError": "Con error",
+      "lastRun": "Última vez: {date}",
+      "neverRun": "Todavía no se ha sincronizado.",
+      "failures": "{count, plural, one {# fallo seguido} other {# fallos seguidos}} de {max}: al llegar a {max} se desactiva.",
+      "syncNow": "Sincronizar ahora",
+      "syncing": "Sincronizando…",
+      "syncError": "No hemos podido sincronizar el calendario.",
+      "syncedOk": "Sincronización terminada: mira el resultado más arriba.",
+      "syncedError": "El calendario no se ha podido leer: mira el motivo más arriba.",
+      "delete": "Borrar calendario",
+      "deleteTitle": "¿Borrar el calendario?",
+      "deleteDescription": "Se dejará de sincronizar cada día. Las actividades que ya están en la agenda se quedan como están.",
+      "deleteError": "No hemos podido borrar el calendario."
+    },
+    "perfil": {
+      "heading": "Perfil público",
+      "intro": "Cómo se presenta tu ayuntamiento: descripción, logo, colores, contacto y lo que enseña el directorio del municipio.",
+      "noAccessDescription": "Solo la persona titular puede editar el perfil público.",
+      "loading": "Cargando el perfil…",
+      "loadError": "No hemos podido cargar el perfil",
+      "retry": "Reintentar",
+      "brandTitle": "Marca y contacto",
+      "description": "Descripción",
+      "logo": "Logo",
+      "website": "Web",
+      "websiteHttps": "La dirección tiene que empezar por https://.",
+      "email": "Correo de contacto",
+      "directoryTitle": "Directorio del municipio",
+      "listed": "Aparecer en el directorio del municipio",
+      "listedOn": "Tu ayuntamiento es visible para cualquier usuario en el directorio.",
+      "listedOff": "Tu ayuntamiento no aparece en el directorio.",
+      "directoryNever": "El directorio nunca enseña personas, comunidades ni cifras; el teléfono es el de la entidad, nunca el de una persona.",
+      "publicDescription": "Descripción pública",
+      "publicWebsite": "Web pública",
+      "publicEmail": "Correo público",
+      "publicPhone": "Teléfono público",
+      "publicPhoneHint": "El teléfono de la entidad, nunca el de una persona.",
+      "save": "Guardar perfil",
+      "saving": "Guardando…",
+      "saved": "Perfil guardado.",
+      "errorForbidden": "No puedes editar el perfil de este ayuntamiento.",
+      "errorGeneric": "No hemos podido guardar el perfil. Revisa los datos e inténtalo de nuevo.",
+      "loadErrorGeneric": "Inténtalo de nuevo en unos minutos."
+    },
+    "equipo": {
+      "heading": "Equipo",
+      "intro": "Quién puede gestionar la agenda y el área de tu ayuntamiento, y con qué rol.",
+      "noAccessDescription": "Solo la persona titular gestiona el equipo del ayuntamiento.",
+      "inviteIntro": "Invita por email a quien quieras que te ayude con la agenda y el área del ayuntamiento. Recibirá un correo y tendrá que aceptar la invitación en la app; el rol se aplica al aceptar.",
+      "roleHelp": {
+        "moderador": "Lleva el día a día: ve las cifras, publica actividades en la agenda y sincroniza el calendario.",
+        "dinamizador": "Publica actividades en la agenda, las importa y sincroniza el calendario. Ve las cifras.",
+        "analista": "Solo ve las cifras y los informes del área."
       }
     }
   },
@@ -6351,7 +6508,9 @@
       "topCaption": "Actividades del periodo con sus inscripciones, ocupación, asistencia y visualizaciones",
       "colPlan": "Actividad",
       "colOccupancy": "Ocupación",
-      "ofCapacity": "{count} de {capacity}"
+      "ofCapacity": "{count} de {capacity}",
+      "promotedViews": "Visualizaciones en días destacados",
+      "promotedViewsNote": "Las visualizaciones en días destacados son las de los días en que un plan tuyo estuvo destacado; también cuentan en «Visualizaciones»."
     },
     "comunidades": {
       "loading": "Cargando…",

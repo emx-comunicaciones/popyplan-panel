@@ -1772,3 +1772,42 @@ export type AgendaImportPreview = components["schemas"]["ImportPreview"];
 export type AgendaImportRow = components["schemas"]["ImportRow"];
 export type AgendaImportCommit = components["schemas"]["ImportCommit"];
 export type AgendaEventRow = components["schemas"]["EventList"];
+
+/**
+ * Calendario iCal de la agenda (`feed/`, `NEGOCIOS.md` §6.9). `last_summary`
+ * sale como `unknown` en el esquema: el backend manda un objeto de recuentos
+ * (`created`, `updated`, `unchanged`, `invalid`, `skipped_cancelled`, `error`…).
+ */
+export type AgendaFeed = Omit<components["schemas"]["AgendaFeed"], "last_summary" | "last_status"> & {
+  last_status: "" | "ok" | "error";
+  last_summary: Record<string, unknown> | null;
+};
+export type AgendaFeedSync = Omit<components["schemas"]["AgendaFeedSync"], "feed" | "summary"> & {
+  summary: Record<string, unknown>;
+  feed: AgendaFeed;
+};
+
+/** Perfil público del ayuntamiento (`GET`/`PATCH panel/paraguas/{org}/perfil/`, `NEGOCIOS.md` §6.10). */
+export type ParaguasProfile = components["schemas"]["PerfilAdministracion"];
+
+/**
+ * Cuerpo de escritura del perfil: todo opcional (quirk de spectacular con los
+ * `Patched*Request`); `logo` viaja como fichero (multipart).
+ */
+export interface ParaguasProfileWrite {
+  description?: string;
+  logo?: File | null;
+  primary_color?: string;
+  secondary_color?: string;
+  website?: string;
+  contact_email?: string;
+  listed_in_directory?: boolean;
+  public_description?: string;
+  public_website?: string;
+  public_email?: string;
+  public_phone?: string;
+}
+
+/** Plan destacado de un negocio (`GET panel/negocio/{org}/promotions/`, `NEGOCIOS.md` §6.11). */
+export type Promotion = components["schemas"]["Promotion"];
+export type PromotionStatus = components["schemas"]["PromotionStatusEnum"];

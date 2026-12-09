@@ -158,7 +158,9 @@
       "territorio": "Lurraldea",
       "redFinanciada": "Finantzatutako sarea",
       "informes": "Txostenak",
-      "actividades": "Jarduerak"
+      "actividades": "Jarduerak",
+      "perfil": "Profil publikoa",
+      "equipo": "Taldea"
     },
     "plataforma": {
       "navLabel": "Plataformaren atalak",
@@ -325,6 +327,15 @@
       },
       "importar": {
         "title": "Agenda inportatu"
+      },
+      "perfil": {
+        "title": "Udalaren profil publikoa"
+      },
+      "equipo": {
+        "title": "Udalaren taldea"
+      },
+      "cifras": {
+        "title": "Udal agendaren zifrak"
       }
     },
     "plataforma": {
@@ -1818,12 +1829,17 @@
     "negocioStats": {
       "periodoInvalido": "Aukeratutako aldia ez da baliozkoa.",
       "sinAcceso": "Ez duzu negozio honen estatistiketarako sarbiderik.",
-      "desconocido": "Ezin izan dira estatistikak kargatu. Saiatu berriro."
+      "desconocido": "Ezin izan dira estatistikak kargatu. Saiatu berriro.",
+      "sinAccesoAgenda": "Ez duzu agendaren zifretarako sarbiderik."
     },
     "agenda": {
       "invalido": "Berrikusi datuak: batzuk ez dira baliozkoak.",
       "sinAcceso": "Ez duzu udalerri honen agendarako sarbiderik.",
       "desconocido": "Ezin izan da eragiketa osatu. Saiatu berriro."
+    },
+    "agendaFeed": {
+      "sinAcceso": "Ezin duzu agendaren egutegia kudeatu.",
+      "desconocido": "Ezin izan da egutegia kargatu. Saiatu berriro."
     }
   },
   "reports": {
@@ -2309,7 +2325,8 @@
         "actions": [
           "Jarduera bat sortu",
           "Jarduera bat editatu edo bertan behera utzi",
-          "Agenda fitxategi batetik edo egutegi batetik inportatu"
+          "Agenda fitxategi batetik edo egutegi batetik inportatu",
+          "Ikusi agendaren zifrak"
         ],
         "tips": [
           "Jarduera asko batera kargatzeko erabili «Inportatu agenda»."
@@ -2327,7 +2344,8 @@
         "actions": [
           "CSV txantiloia deskargatu",
           "Errenkada bakoitzaren akatsak eta oharrak berrikusi",
-          "Argitaratu eta laburpena ikusi"
+          "Argitaratu eta laburpena ikusi",
+          "Gorde iCal egutegi bat egunero sinkroniza dadin"
         ],
         "tips": [
           "Gehienez 5 MB eta 1000 errenkada inportazio bakoitzeko.",
@@ -2338,6 +2356,60 @@
           "paraguas.inicio"
         ],
         "audience": "Titularra, moderatzailea, dinamizatzailea eta erreferentea."
+      },
+      "cifras": {
+        "title": "Agendaren zifrak",
+        "summary": "Zure udalerriko agendaren jarduerak, izen-emateak, asistentzia eta ikustaldiak.",
+        "audience": "Eremuko rol guztiek ikusten dituzte zifrak; CSVa esportatzea titularrak, moderatzaileak eta analistak soilik egin dezakete.",
+        "details": "Agendako jardueren zifra agregatuak dira, aldian hasten direnak, zure taldea kontatu gabe. Ikustaldiak anonimoak dira. Jarraitzaileak ezkutatuta daude («—») 5 baino gutxiago direnean, erabiltzaileen pribatutasuna babesteko.",
+        "actions": [
+          "Aukeratu aldia eta taldekatu egunka, astekako edo hilka",
+          "Ikusi bilakaera grafikoetan edo taula batean",
+          "Esportatu zifrak CSV formatuan"
+        ],
+        "tips": [
+          "Hilabetearen laburpena Hasieran ere badago."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ]
+      },
+      "perfil": {
+        "title": "Udalaren profil publikoa",
+        "summary": "Deskribapena, logotipoa, koloreak, kontaktua eta udalerriko direktorioan agertzea.",
+        "audience": "Titularrak soilik.",
+        "details": "Hemen editatzen da zure udala nola aurkezten den. Direktorio publikoak ez ditu inoiz pertsonak, komunitateak edo zifrak erakusten, eta telefonoa erakundearena da. Lurraldea, maila, egiaztapena eta IFZ ezin dira hemendik editatu.",
+        "actions": [
+          "Editatu deskribapena, logotipoa eta koloreak",
+          "Aldatu webgunea eta harremanetarako posta",
+          "Erabaki udala direktorioan agertuko den eta zer erakutsiko duen"
+        ],
+        "tips": [
+          "Aldatzen dituzun eremuak soilik gordetzen dira."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.equipo"
+        ]
+      },
+      "equipo": {
+        "title": "Udalaren taldea",
+        "summary": "Nork kudea dezakeen udalaren agenda eta eremua eta zein rolekin.",
+        "audience": "Titularrak soilik.",
+        "details": "Taldea titularrak soilik kudeatzen du. Rolak Administratzailea, Argitaratzailea eta Estatistikak soilik dira, eta pertsona bakoitzak ikusten duena mugatzen dute: adibidez, estatistikak soilik ikusten dituenak ez du ezer argitaratzen. Gonbidatuak posta bat jasotzen du eta gonbidapena aplikazioan onartu behar du; rola onartzean aplikatzen da.",
+        "actions": [
+          "Gonbidatu pertsona bat posta bidez rol batekin",
+          "Birbidali edo errebokatu zain dagoen gonbidapena",
+          "Kendu pertsona bat taldetik"
+        ],
+        "tips": [
+          "Eman pertsona bakoitzari behar duen gutxieneko rola."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.actividades"
+        ]
       }
     },
     "plataforma": {
@@ -4522,7 +4594,11 @@
       "territoryLink": "Lurraldea ikusi",
       "networkHeading": "Finantzatutako sarea",
       "networkLink": "Finantzatutako sarea ikusi",
-      "fundedEntities": "Finantzatutako erakundeak"
+      "fundedEntities": "Finantzatutako erakundeak",
+      "agendaHeading": "Udalerriko agenda",
+      "agendaLink": "Ikusi agendaren zifrak",
+      "agendaLoading": "Agendaren zifrak kargatzen…",
+      "agendaLoadError": "Ezin izan ditugu agendaren zifrak kargatu"
     },
     "territorio": {
       "heading": "Lurraldea",
@@ -4576,7 +4652,8 @@
       "cancelConfirmDescription": "«{title}» agendatik kenduko da eta izena emanda zeukatenei jakinaraziko zaie. Ezin da desegin.",
       "total": "{count, plural, one {# jarduera} other {# jarduera}}",
       "previous": "Aurrekoa",
-      "next": "Hurrengoa"
+      "next": "Hurrengoa",
+      "stats": "Zifrak"
     },
     "agendaImport": {
       "heading": "Agenda inportatu",
@@ -4654,6 +4731,86 @@
         "informative": "Informatiboa",
         "image": "Irudia",
         "uid": "Identifikatzailea"
+      }
+    },
+    "cifras": {
+      "heading": "Agendaren zifrak",
+      "intro": "Zure udalerriko agendak nola funtzionatzen duen: jarduerak, izen-emateak, asistentzia eta ikustaldiak aldiko.",
+      "backToAgenda": "Itzuli agendara",
+      "scopeNote": "Zure udaleko agendako jardueren zifrak, aldian hasten direnak, zure taldea kontatu gabe. Ikustaldiak anonimoak dira: ez dakigu nork egin dituen.",
+      "emptyDescription": "Argitaratu jarduerak agendan edo luzatu aldia zifrak ikusteko."
+    },
+    "feed": {
+      "title": "Egutegiaren sinkronizazioa",
+      "intro": "Eman iCal egutegi baten helbidea eta egunero sinkronizatuko dugu agendarekin, inportazioaren arau berberekin: lehendik dagoena eguneratu egiten da, berria sortu eta bertan behera utzitako jarduerak ez dira berriz argitaratzen.",
+      "loading": "Egutegia kargatzen…",
+      "loadError": "Ezin izan dugu egutegia kargatu",
+      "retry": "Saiatu berriro",
+      "urlLabel": "Egutegiaren helbidea (https://…)",
+      "urlHint": "iCal egutegi baten helbide publikoa (.ics).",
+      "saveNew": "Gorde egutegia",
+      "saveChanges": "Gorde helbide berria",
+      "saving": "Gordetzen…",
+      "saveError": "Ezin izan dugu egutegia gorde.",
+      "activeLabel": "Sinkronizatu egunero",
+      "activeOn": "Egutegia egunero goizean sinkronizatzen da.",
+      "activeOff": "Eguneroko sinkronizazioa desaktibatuta dago. Nahi duzunean sinkroniza dezakezu eskuz.",
+      "deactivated": "Egutegia 3 hutsegite jarraian izan ondoren desaktibatu zen eta titularrari eta moderatzaileei posta bidez jakinarazi zitzaien. Egiaztatu helbidea eta aktibatu berriro sinkronizazioa.",
+      "lastHeading": "Azken sinkronizazioa",
+      "statusOk": "Zuzena",
+      "statusError": "Errorearekin",
+      "lastRun": "Azken aldia: {date}",
+      "neverRun": "Oraindik ez da sinkronizatu.",
+      "failures": "{count, plural, one {# hutsegite jarraian} other {# hutsegite jarraian}} {max}tik: {max}ra iristean desaktibatu egiten da.",
+      "syncNow": "Sinkronizatu orain",
+      "syncing": "Sinkronizatzen…",
+      "syncError": "Ezin izan dugu egutegia sinkronizatu.",
+      "syncedOk": "Sinkronizazioa amaituta: ikusi emaitza gainean.",
+      "syncedError": "Egutegia ezin izan da irakurri: ikusi arrazoia gainean.",
+      "delete": "Ezabatu egutegia",
+      "deleteTitle": "Egutegia ezabatu?",
+      "deleteDescription": "Ez da egunero sinkronizatuko. Agendan dauden jarduerak dauden bezala geratuko dira.",
+      "deleteError": "Ezin izan dugu egutegia ezabatu."
+    },
+    "perfil": {
+      "heading": "Profil publikoa",
+      "intro": "Zure udala nola aurkezten den: deskribapena, logotipoa, koloreak, kontaktua eta udalerriko direktorioak erakusten duena.",
+      "noAccessDescription": "Titularrak soilik editatu dezake profil publikoa.",
+      "loading": "Profila kargatzen…",
+      "loadError": "Ezin izan dugu profila kargatu",
+      "retry": "Saiatu berriro",
+      "brandTitle": "Marka eta kontaktua",
+      "description": "Deskribapena",
+      "logo": "Logotipoa",
+      "website": "Webgunea",
+      "websiteHttps": "Helbideak https://-ekin hasi behar du.",
+      "email": "Harremanetarako posta",
+      "directoryTitle": "Udalerriko direktorioa",
+      "listed": "Udalerriko direktorioan agertu",
+      "listedOn": "Zure udala ikusgai dago direktorioan edozein erabiltzailearentzat.",
+      "listedOff": "Zure udala ez da direktorioan agertzen.",
+      "directoryNever": "Direktorioak ez ditu inoiz pertsonak, komunitateak edo zifrak erakusten; telefonoa erakundearena da, inoiz ez pertsona batena.",
+      "publicDescription": "Deskribapen publikoa",
+      "publicWebsite": "Web publikoa",
+      "publicEmail": "Posta publikoa",
+      "publicPhone": "Telefono publikoa",
+      "publicPhoneHint": "Erakundearen telefonoa, inoiz ez pertsona batena.",
+      "save": "Gorde profila",
+      "saving": "Gordetzen…",
+      "saved": "Profila gorde da.",
+      "errorForbidden": "Ezin duzu udal honen profila editatu.",
+      "errorGeneric": "Ezin izan dugu profila gorde. Egiaztatu datuak eta saiatu berriro.",
+      "loadErrorGeneric": "Saiatu berriro minutu batzuk barru."
+    },
+    "equipo": {
+      "heading": "Taldea",
+      "intro": "Nork kudea dezakeen zure udalaren agenda eta eremua, eta zein rolekin.",
+      "noAccessDescription": "Titularrak soilik kudeatzen du udalaren taldea.",
+      "inviteIntro": "Gonbidatu posta bidez udalaren agendan eta eremuan laguntzea nahi duzun pertsona. Posta bat jasoko du eta gonbidapena aplikazioan onartu beharko du; rola onartzean aplikatzen da.",
+      "roleHelp": {
+        "moderador": "Egunerokoa darama: zifrak ikusten ditu, agendan jarduerak argitaratzen ditu eta egutegia sinkronizatzen du.",
+        "dinamizador": "Agendan jarduerak argitaratzen ditu, inportatzen ditu eta egutegia sinkronizatzen du. Zifrak ikusten ditu.",
+        "analista": "Eremuaren zifrak eta txostenak soilik ikusten ditu."
       }
     }
   },
@@ -6351,7 +6508,9 @@
       "topCaption": "Aldiko jarduerak, haien izen-emateak, okupazioa, asistentzia eta ikustaldiekin",
       "colPlan": "Jarduera",
       "colOccupancy": "Okupazioa",
-      "ofCapacity": "{count} / {capacity}"
+      "ofCapacity": "{count} / {capacity}",
+      "promotedViews": "Nabarmendutako egunetako ikustaldiak",
+      "promotedViewsNote": "Nabarmendutako egunetako ikustaldiak zure plan bat nabarmenduta egon zeneko egunetakoak dira; «Ikustaldiak» atalean ere zenbatzen dira."
     },
     "comunidades": {
       "loading": "Kargatzen…",

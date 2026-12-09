@@ -77,6 +77,7 @@ export const PAGE_HELP: readonly PageHelpEntry[] = [
   { route: "/paraguas/[slug]/red-financiada", key: "paraguas.redFinanciada" },
   { route: "/paraguas/[slug]/actividades", key: "paraguas.actividades" },
   { route: "/paraguas/[slug]/actividades/importar", key: "paraguas.importar" },
+  { route: "/paraguas/[slug]/actividades/cifras", key: "paraguas.cifras" },
   { route: "/paraguas/[slug]/informes", key: "paraguas.informes" },
 
   // Plataforma (`/plataforma/…`)
