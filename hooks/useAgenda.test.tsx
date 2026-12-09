@@ -127,4 +127,13 @@ describe("agenda municipal", () => {
     await waitFor(() => expect(cancel.result.current.isSuccess).toBe(true));
     expect(apiFetchMock).toHaveBeenCalledWith(AGENDA.DETAIL(9, "e1"), { method: "DELETE" });
   });
+
+  it("un fallo no HTTP al descargar la plantilla es «desconocido»", async () => {
+    fetchWithAuthMock.mockRejectedValue(new Error("red caída"));
+    await expect(downloadAgendaTemplate(9)).rejects.toMatchObject({
+      kind: "desconocido",
+      message: "No se pudo descargar la plantilla.",
+    });
+    expect(triggerMock).not.toHaveBeenCalled();
+  });
 });

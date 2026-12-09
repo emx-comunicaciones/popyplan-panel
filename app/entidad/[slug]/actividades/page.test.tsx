@@ -15,6 +15,14 @@ vi.mock("@/hooks/useEntityEvents", async () => {
   return { ...actual, useEntityEvents: useEntityEventsMock };
 });
 
+const negocioActividadesMock = vi.hoisted(() => vi.fn());
+vi.mock("@/components/negocio/NegocioActividades", () => ({
+  NegocioActividades: (props: unknown) => {
+    negocioActividadesMock(props);
+    return <div>negocio-actividades</div>;
+  },
+}));
+
 import EntidadActividadesPage, { generateMetadata } from "./page";
 
 const EVENT_ROW = {
@@ -204,5 +212,35 @@ describe("EntidadActividadesPage", () => {
       "href",
       "/entidad/alfaville/asistencia/e3",
     );
+  });
+
+  it("un negocio ve sus actividades con el plan de la membresía", async () => {
+    getServerSessionMock.mockResolvedValue({
+      token: "t",
+      me: buildMe({
+        org_memberships: [
+          buildOrgMembership({
+            role: "titular",
+            organization_slug: "gym",
+            organization_id: 7,
+            organization_type: "negocio",
+            business_plan: "business",
+          }),
+        ],
+      }),
+      platformRole: { role: null },
+    });
+
+    render(await EntidadActividadesPage({ params: Promise.resolve({ slug: "gym" }) }));
+
+    expect(screen.getByRole("heading", { name: "Actividades" })).toBeInTheDocument();
+    expect(screen.queryByText("Sin acceso")).not.toBeInTheDocument();
+    expect(screen.getByText("negocio-actividades")).toBeInTheDocument();
+    expect(negocioActividadesMock).toHaveBeenLastCalledWith({
+      orgId: 7,
+      slug: "gym",
+      canManage: true,
+      plan: "business",
+    });
   });
 });

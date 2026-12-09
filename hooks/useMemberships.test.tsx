@@ -69,4 +69,12 @@ describe("useMemberships", () => {
     await waitFor(() => expect(change.result.current.isSuccess).toBe(true));
     expect(apiFetchMock).toHaveBeenCalledWith(MEMBERSHIPS.CHANGE_PLAN, { method: "POST", body: { plan: "business" } });
   });
+
+  it("si el servidor no devuelve el estado de membresía, se invalida en vez de guardarlo", async () => {
+    apiFetchMock.mockResolvedValue(null);
+    const cancel = renderHook(() => useCancelSubscription(), { wrapper });
+    cancel.result.current.mutate();
+    await waitFor(() => expect(cancel.result.current.isSuccess).toBe(true));
+    expect(apiFetchMock).toHaveBeenCalledWith(MEMBERSHIPS.CANCEL, { method: "POST" });
+  });
 });

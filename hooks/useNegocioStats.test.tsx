@@ -64,4 +64,12 @@ describe("useNegocioStats", () => {
     fetchWithAuthMock.mockRejectedValue(new ApiError(403, {}));
     await expect(downloadNegocioStats(7, PARAMS)).rejects.toMatchObject({ kind: "sin_acceso" });
   });
+
+  it("un fallo no HTTP es «desconocido»", async () => {
+    apiFetchMock.mockRejectedValueOnce(new Error("red caída"));
+    const { result } = renderHook(() => useNegocioStats(9, PARAMS), { wrapper });
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.error?.kind).toBe("desconocido");
+    expect(result.current.error?.message).toBe("No se pudieron cargar las estadísticas.");
+  });
 });

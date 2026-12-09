@@ -83,4 +83,13 @@ describe("useBusiness", () => {
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(apiFetchMock).toHaveBeenCalledWith(BUSINESSES.MINE, { method: "PATCH", body: { phone_public: "943123456" } });
   });
+
+  it("un fallo no HTTP al guardar es «desconocido»", async () => {
+    apiFetchMock.mockRejectedValue(new Error("red caída"));
+    const { result } = renderHook(() => useUpdateBusiness(), { wrapper });
+    result.current.mutate({ phone_public: "943123456" });
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.error?.kind).toBe("desconocido");
+    expect(result.current.error?.message).toBe("No se pudieron guardar los cambios.");
+  });
 });

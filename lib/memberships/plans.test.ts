@@ -7,6 +7,7 @@ import {
   formatPlanPrice,
   hasActiveSubscription,
   parsePlanParam,
+  planIncludesCommunities,
 } from "./plans";
 
 const me = (over: Partial<MembershipMe>): MembershipMe => ({
@@ -48,5 +49,11 @@ describe("plans", () => {
       success_url: "https://panel.test/cuenta/suscripcion/gracias",
       cancel_url: "https://panel.test/cuenta/suscripcion",
     });
+  });
+
+  it("planIncludesCommunities solo es cierto con business_plus", () => {
+    expect(planIncludesCommunities("business_plus")).toBe(true);
+    expect(planIncludesCommunities("business")).toBe(false);
+    expect(planIncludesCommunities(null)).toBe(false);
   });
 });
