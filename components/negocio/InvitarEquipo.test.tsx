@@ -18,13 +18,14 @@ afterEach(() => apiFetchMock.mockReset());
 
 const TEAM = buildEntityInvitation({ id: 11, email: "ana@example.com", display_name: "Ana", team_role: "moderador" });
 const NORMAL = buildEntityInvitation({ id: 12, email: "persona@example.com", display_name: "Persona" });
+const TRANSFER = buildEntityInvitation({ id: 13, email: "nuevo@example.com", display_name: "Nuevo", team_role: "titular" });
 
 function mockApi(extra: (path: string, options?: { method?: string; body?: unknown }) => unknown = () => undefined) {
   apiFetchMock.mockImplementation(async (path: string, options?: { method?: string; body?: unknown }) => {
     const custom = extra(path, options);
     if (custom instanceof Error) throw custom;
     if (custom !== undefined) return custom;
-    if (path.includes("/invitations/?status=pending")) return [TEAM, NORMAL];
+    if (path.includes("/invitations/?status=pending")) return [TEAM, NORMAL, TRANSFER];
     throw new Error(`inesperado ${path}`);
   });
 }
@@ -34,8 +35,18 @@ describe("InvitarEquipo", () => {
     mockApi();
     render(<InvitarEquipo orgId={5} />);
     expect(await screen.findByText("Ana")).toBeInTheDocument();
-    expect(within(screen.getByRole("list")).getByText("Moderador/a")).toBeInTheDocument();
+    expect(within(screen.getByRole("list")).getByText("Administrador")).toBeInTheDocument();
     expect(screen.queryByText("Persona")).not.toBeInTheDocument();
+    // El traspaso de titularidad tiene su propia tarjeta.
+    expect(screen.queryByText("Nuevo")).not.toBeInTheDocument();
+  });
+
+  it("solo ofrece los tres roles de un negocio, con sus etiquetas", async () => {
+    mockApi();
+    render(<InvitarEquipo orgId={5} />);
+    await screen.findByText("Ana");
+    const options = within(screen.getByLabelText("Rol")).getAllByRole("option");
+    expect(options.map((option) => option.textContent)).toEqual(["Administrador", "Publicador", "Solo estadísticas"]);
   });
 
   it("explica el rol elegido y manda email, nombre y team_role", async () => {

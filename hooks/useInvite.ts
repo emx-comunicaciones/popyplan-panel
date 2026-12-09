@@ -43,7 +43,7 @@ export interface InviteInput {
   community?: string | null;
   referentUser?: number | null;
   /** Invitación al **equipo** de un negocio (solo negocios y solo el titular): el rol que tendrá al aceptar. */
-  teamRole?: "moderador" | "dinamizador" | "analista" | "referente" | "voluntario";
+  teamRole?: "moderador" | "dinamizador" | "analista";
 }
 
 export function useInvite(

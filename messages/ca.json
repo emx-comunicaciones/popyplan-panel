@@ -46,6 +46,11 @@
       "comment": "Comentari",
       "message": "Missatge",
       "organization": "Entitat"
+    },
+    "businessRole": {
+      "moderador": "Administrador",
+      "dinamizador": "Publicador",
+      "analista": "Només estadístiques"
     }
   },
   "account": {
@@ -3083,10 +3088,11 @@
       "equipo": {
         "title": "Equip del negoci",
         "summary": "Qui pot gestionar el teu negoci i amb quin rol.",
-        "details": "L'equip només el gestiona la persona titular. Afegeix una persona amb el rol que necessiti o treu-la de l'equip. Els rols limiten el que veu cadascuna: per exemple, qui només analitza veu les estadístiques i res més.",
+        "details": "L'equip només el gestiona la persona titular. Convida una persona amb el rol que necessiti —Administrador, Publicador o Només estadístiques— o treu-la de l'equip. Els rols limiten el que veu cadascuna: per exemple, qui només veu estadístiques no publica res. Si cedeixes el negoci, el traspàs de titularitat avisa de les seves conseqüències i el pots cancel·lar mentre l'altra persona no accepti.",
         "actions": [
-          "Afegir una persona amb un rol",
-          "Treure una persona de l'equip"
+          "Convidar una persona amb un rol",
+          "Treure una persona de l'equip",
+          "Traspassar la titularitat a una altra persona o cancel·lar un traspàs pendent"
         ],
         "tips": [
           "Dona a cada persona el rol mínim que necessita."
@@ -6234,11 +6240,9 @@
       "revokeDescription": "La invitació a {email} deixarà de valer i no podrà acceptar-la.",
       "revokeError": "No hem pogut revocar la invitació.",
       "roleHelp": {
-        "moderador": "Porta el dia a dia: veu les estadístiques, publica activitats, passa assistència i gestiona comunitats.",
+        "moderador": "Du el dia a dia: veu les estadístiques, publica activitats, passa assistència i gestiona comunitats.",
         "dinamizador": "Publica activitats i passa assistència. Veu les estadístiques.",
-        "analista": "Només veu les estadístiques del negoci.",
-        "referente": "Publica activitats i passa assistència.",
-        "voluntario": "Fa una mà amb les activitats des de l'app; no entra al tauler."
+        "analista": "Només veu les estadístiques del negoci."
       }
     },
     "marca": {
@@ -6254,6 +6258,32 @@
     "suscripcion": {
       "heading": "Subscripció",
       "noAccessDescription": "Només la persona titular del negoci gestiona la subscripció."
+    },
+    "transfer": {
+      "title": "Traspassar la titularitat",
+      "loading": "Carregant…",
+      "loadError": "No hem pogut carregar l'estat del traspàs.",
+      "intro": "Si vens o cedeixes el negoci, convida la nova persona titular. Fins que ella accepti a l'app, continues sent titular i no canvia res.",
+      "consequencesTitle": "Què passa quan accepti",
+      "consequences": {
+        "roleChange": "Passes a ser Administrador del negoci i la nova persona passa a ser titular.",
+        "subscriptionEnds": "La teva subscripció es dona de baixa al final del període ja pagat; el negoci continua actiu fins a aquesta data amb el seu pla.",
+        "mustSubscribe": "La nova persona titular s'ha de subscriure perquè el negoci continuï actiu després d'aquesta data.",
+        "accepts": "Només pot acceptar una persona adulta amb el correu verificat i que no sigui titular d'un altre negoci."
+      },
+      "email": "Correu de la nova persona titular",
+      "name": "Nom (opcional)",
+      "understood": "He entès les conseqüències del traspàs.",
+      "submit": "Traspassar el negoci",
+      "confirmTitle": "Traspassar el negoci a {email}?",
+      "confirmButton": "Sí, traspassar",
+      "requestError": "No hem pogut iniciar el traspàs. Revisa el correu i torna-ho a provar.",
+      "pendingTitle": "Traspàs pendent a {name}",
+      "pendingDescription": "Està esperant que accepti la invitació a l'app. Fins llavors continues sent titular i el pots cancel·lar.",
+      "revoke": "Cancel·la el traspàs",
+      "revokeTitle": "Cancel·lar el traspàs?",
+      "revokeDescription": "La invitació deixarà de valer i continuaràs sent la persona titular.",
+      "revokeError": "No hem pogut cancel·lar el traspàs."
     }
   }
 }

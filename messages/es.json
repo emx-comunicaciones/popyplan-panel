@@ -46,6 +46,11 @@
       "comment": "Comentario",
       "message": "Mensaje",
       "organization": "Entidad"
+    },
+    "businessRole": {
+      "moderador": "Administrador",
+      "dinamizador": "Publicador",
+      "analista": "Solo estadísticas"
     }
   },
   "account": {
@@ -3083,10 +3088,11 @@
       "equipo": {
         "title": "Equipo del negocio",
         "summary": "Quién puede gestionar tu negocio y con qué rol.",
-        "details": "El equipo lo gestiona solo la persona titular. Añade a una persona con el rol que necesite o quítala del equipo. Los roles limitan lo que ve cada una: por ejemplo, quien solo analiza ve las estadísticas y nada más.",
+        "details": "El equipo lo gestiona solo la persona titular. Invita a una persona con el rol que necesite —Administrador, Publicador o Solo estadísticas— o quítala del equipo. Los roles limitan lo que ve cada una: por ejemplo, quien solo ve estadísticas no publica nada. Si cedes el negocio, el traspaso de titularidad avisa de sus consecuencias y puedes cancelarlo mientras la otra persona no acepte.",
         "actions": [
-          "Añadir a una persona con un rol",
-          "Quitar a una persona del equipo"
+          "Invitar a una persona con un rol",
+          "Quitar a una persona del equipo",
+          "Traspasar la titularidad a otra persona o cancelar un traspaso pendiente"
         ],
         "tips": [
           "Da a cada persona el rol mínimo que necesita."
@@ -6236,9 +6242,7 @@
       "roleHelp": {
         "moderador": "Lleva el día a día: ve las estadísticas, publica actividades, pasa asistencia y gestiona comunidades.",
         "dinamizador": "Publica actividades y pasa asistencia. Ve las estadísticas.",
-        "analista": "Solo ve las estadísticas del negocio.",
-        "referente": "Publica actividades y pasa asistencia.",
-        "voluntario": "Echa una mano con las actividades desde la app; no entra en el panel."
+        "analista": "Solo ve las estadísticas del negocio."
       }
     },
     "marca": {
@@ -6254,6 +6258,32 @@
     "suscripcion": {
       "heading": "Suscripción",
       "noAccessDescription": "Solo la persona titular del negocio gestiona la suscripción."
+    },
+    "transfer": {
+      "title": "Traspasar la titularidad",
+      "loading": "Cargando…",
+      "loadError": "No hemos podido cargar el estado del traspaso.",
+      "intro": "Si vendes o cedes el negocio, invita a la nueva persona titular. Hasta que ella acepte en la app, sigues siendo titular y no cambia nada.",
+      "consequencesTitle": "Qué pasa cuando acepte",
+      "consequences": {
+        "roleChange": "Pasas a ser Administrador del negocio y la nueva persona pasa a ser titular.",
+        "subscriptionEnds": "Tu suscripción se da de baja al final del periodo ya pagado; el negocio sigue activo hasta esa fecha con su plan.",
+        "mustSubscribe": "La nueva persona titular debe suscribirse para que el negocio siga activo después de esa fecha.",
+        "accepts": "Solo puede aceptar una persona adulta con el correo verificado y que no sea titular de otro negocio."
+      },
+      "email": "Correo de la nueva persona titular",
+      "name": "Nombre (opcional)",
+      "understood": "He entendido las consecuencias del traspaso.",
+      "submit": "Traspasar el negocio",
+      "confirmTitle": "¿Traspasar el negocio a {email}?",
+      "confirmButton": "Sí, traspasar",
+      "requestError": "No hemos podido iniciar el traspaso. Revisa el correo e inténtalo de nuevo.",
+      "pendingTitle": "Traspaso pendiente a {name}",
+      "pendingDescription": "Está esperando a que acepte la invitación en la app. Hasta entonces sigues siendo titular y puedes cancelarlo.",
+      "revoke": "Cancelar el traspaso",
+      "revokeTitle": "¿Cancelar el traspaso?",
+      "revokeDescription": "La invitación dejará de valer y seguirás siendo la persona titular.",
+      "revokeError": "No hemos podido cancelar el traspaso."
     }
   }
 }

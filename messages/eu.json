@@ -46,6 +46,11 @@
       "comment": "Iruzkina",
       "message": "Mezua",
       "organization": "Erakundea"
+    },
+    "businessRole": {
+      "moderador": "Administratzailea",
+      "dinamizador": "Argitaratzailea",
+      "analista": "Estatistikak bakarrik"
     }
   },
   "account": {
@@ -3083,10 +3088,11 @@
       "equipo": {
         "title": "Negozioaren taldea",
         "summary": "Nork kudea dezakeen zure negozioa eta zer rolekin.",
-        "details": "Titularrak bakarrik kudeatzen du taldea. Gehitu pertsona bat behar duen rolarekin edo kendu taldetik. Rolek mugatzen dute pertsona bakoitzak zer ikusten duen: adibidez, aztertzeko bakarrik denak estatistikak ikusten ditu, besterik ez.",
+        "details": "Titularrak bakarrik kudeatzen du taldea. Gonbidatu pertsona bat behar duen rolarekin —Administratzailea, Argitaratzailea edo Estatistikak bakarrik— edo kendu taldetik. Rolek mugatzen dute pertsona bakoitzak zer ikusten duen: adibidez, estatistikak bakarrik ikusten dituenak ez du ezer argitaratzen. Negozioa uzten baduzu, titulartasunaren eskualdaketak ondorioak azaltzen ditu eta bertan behera utz dezakezu beste pertsonak onartu arte.",
         "actions": [
-          "Pertsona bat rol batekin gehitu",
-          "Pertsona bat taldetik kendu"
+          "Gonbidatu pertsona bat rol batekin",
+          "Kendu pertsona bat taldetik",
+          "Titulartasuna beste pertsona bati eskualdatu edo zain dagoen eskualdaketa bertan behera utzi"
         ],
         "tips": [
           "Eman pertsona bakoitzari behar duen gutxieneko rola."
@@ -6234,11 +6240,9 @@
       "revokeDescription": "{email} helbideari egindako gonbidapenak ez du balioko eta ezingo du onartu.",
       "revokeError": "Ezin izan dugu gonbidapena indargabetu.",
       "roleHelp": {
-        "moderador": "Egunerokoa darama: estatistikak ikusten ditu, jarduerak argitaratzen ditu, asistentzia pasatzen du eta komunitateak kudeatzen ditu.",
-        "dinamizador": "Jarduerak argitaratzen ditu eta asistentzia pasatzen du. Estatistikak ikusten ditu.",
-        "analista": "Negozioaren estatistikak bakarrik ikusten ditu.",
-        "referente": "Jarduerak argitaratzen ditu eta asistentzia pasatzen du.",
-        "voluntario": "Jardueretan laguntzen du aplikaziotik; ez da panelean sartzen."
+        "moderador": "Egunerokoa daramka: estatistikak ikusten ditu, jarduerak argitaratzen ditu, asistentzia hartzen du eta komunitateak kudeatzen ditu.",
+        "dinamizador": "Jarduerak argitaratzen ditu eta asistentzia hartzen du. Estatistikak ikusten ditu.",
+        "analista": "Negozioaren estatistikak soilik ikusten ditu."
       }
     },
     "marca": {
@@ -6254,6 +6258,32 @@
     "suscripcion": {
       "heading": "Harpidetza",
       "noAccessDescription": "Negozioaren titularrak soilik kudeatzen du harpidetza."
+    },
+    "transfer": {
+      "title": "Titulartasuna eskualdatu",
+      "loading": "Kargatzen…",
+      "loadError": "Ezin izan dugu eskualdaketaren egoera kargatu.",
+      "intro": "Negozioa saltzen edo uzten baduzu, gonbidatu titular berria. Hark aplikazioan onartu arte, titular izaten jarraitzen duzu eta ez da ezer aldatzen.",
+      "consequencesTitle": "Onartzen duenean gertatzen dena",
+      "consequences": {
+        "roleChange": "Negozioaren Administratzaile bihurtzen zara eta pertsona berria titular.",
+        "subscriptionEnds": "Zure harpidetza ordaindutako aldiaren amaieran baja ematen da; negozioak aktibo jarraitzen du data horretara arte bere planarekin.",
+        "mustSubscribe": "Titular berriak harpidetu behar du negozioak data horren ondoren aktibo jarrai dezan.",
+        "accepts": "Helduak bakarrik onar dezake, posta egiaztatuta duena eta beste negozio baten titularra ez dena."
+      },
+      "email": "Titular berriaren posta",
+      "name": "Izena (aukerakoa)",
+      "understood": "Eskualdaketaren ondorioak ulertu ditut.",
+      "submit": "Negozioa eskualdatu",
+      "confirmTitle": "Negozioa {email} helbidera eskualdatu?",
+      "confirmButton": "Bai, eskualdatu",
+      "requestError": "Ezin izan dugu eskualdaketa hasi. Berrikusi posta eta saiatu berriro.",
+      "pendingTitle": "Eskualdaketa zain: {name}",
+      "pendingDescription": "Aplikazioan gonbidapena onartu zain dago. Ordura arte titular zara eta bertan behera utz dezakezu.",
+      "revoke": "Eskualdaketa bertan behera utzi",
+      "revokeTitle": "Eskualdaketa bertan behera utzi?",
+      "revokeDescription": "Gonbidapenak ez du balioko eta titular izaten jarraituko duzu.",
+      "revokeError": "Ezin izan dugu eskualdaketa bertan behera utzi."
     }
   }
 }

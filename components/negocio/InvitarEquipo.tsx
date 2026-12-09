@@ -11,18 +11,17 @@ import { useInvite, type InviteInput } from "@/hooks/useInvite";
 import { useResendInvitation } from "@/hooks/useResendInvitation";
 import { useRevokeInvitation } from "@/hooks/useRevokeInvitation";
 import type { EntityInvitation } from "@/lib/api/types";
-import { ORG_ROLE_LABEL_KEYS, enumLabel } from "@/lib/i18n/enumLabels";
+import { BUSINESS_ROLE_LABEL_KEYS, enumLabel } from "@/lib/i18n/enumLabels";
 
 type TeamRole = NonNullable<InviteInput["teamRole"]>;
 
-const TEAM_ROLES: readonly TeamRole[] = ["moderador", "dinamizador", "analista", "referente", "voluntario"];
+/** Los tres roles de un negocio; `referente`/`voluntario`/`titular` los rechaza el backend (400). */
+const TEAM_ROLES: readonly TeamRole[] = ["moderador", "dinamizador", "analista"];
 
 const ROLE_HELP_KEYS: Record<TeamRole, string> = {
   moderador: "negocio.equipo.roleHelp.moderador",
   dinamizador: "negocio.equipo.roleHelp.dinamizador",
   analista: "negocio.equipo.roleHelp.analista",
-  referente: "negocio.equipo.roleHelp.referente",
-  voluntario: "negocio.equipo.roleHelp.voluntario",
 };
 
 const FIELD = "w-full rounded-md border border-border px-3 py-1.5 text-[15px] focus-visible:outline-primary-700";
@@ -47,7 +46,10 @@ export function InvitarEquipo({ orgId }: { orgId: number | string }) {
   const [revoking, setRevoking] = useState<EntityInvitation | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
-  const teamInvitations = (pending.data ?? []).filter((invitation) => invitation.team_role);
+  // El traspaso de titularidad (`team_role: 'titular'`) tiene su propia tarjeta.
+  const teamInvitations = (pending.data ?? []).filter(
+    (invitation) => invitation.team_role && invitation.team_role !== "titular",
+  );
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -91,7 +93,7 @@ export function InvitarEquipo({ orgId }: { orgId: number | string }) {
           <select id="equipo-invite-role" value={role} onChange={(e) => setRole(e.target.value as TeamRole)} className={FIELD} aria-describedby="equipo-invite-role-help">
             {TEAM_ROLES.map((value) => (
               <option key={value} value={value}>
-                {enumLabel(ORG_ROLE_LABEL_KEYS, value, t)}
+                {enumLabel(BUSINESS_ROLE_LABEL_KEYS, value, t)}
               </option>
             ))}
           </select>
@@ -135,7 +137,7 @@ export function InvitarEquipo({ orgId }: { orgId: number | string }) {
                 <div className="min-w-0 text-[15px] text-text-base">
                   <p className="truncate font-medium">{invitation.display_name || invitation.email}</p>
                   {invitation.display_name ? <p className="truncate text-xs text-text-secondary">{invitation.email}</p> : null}
-                  <p className="text-xs text-text-secondary">{enumLabel(ORG_ROLE_LABEL_KEYS, invitation.team_role, t)}</p>
+                  <p className="text-xs text-text-secondary">{enumLabel(BUSINESS_ROLE_LABEL_KEYS, invitation.team_role, t)}</p>
                 </div>
                 <div className="flex gap-2">
                   <Button

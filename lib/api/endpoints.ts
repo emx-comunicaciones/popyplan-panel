@@ -877,6 +877,14 @@ export const MEMBERSHIPS = {
    * `upgrade_requires_payment` / `no_subscription`.
    */
   CHANGE_PLAN: "/api/memberships/change-plan/",
+  /**
+   * `GET` → lista **plana** de mis cobros pagados (`{id, order, plan, kind,
+   * amount_cents, base_cents, vat_cents, processed_at, invoice_number,
+   * invoiced_at, has_invoice}`; base + 21 % = total).
+   */
+  CHARGES: "/api/memberships/charges/",
+  /** `GET` → el PDF de la factura de un cobro (adjunto). 404 si no es mío o no tiene factura. */
+  CHARGE_INVOICE: (chargeId: number | string) => `/api/memberships/charges/${chargeId}/invoice/`,
 } as const;
 
 /**
@@ -887,6 +895,13 @@ export const MEMBERSHIPS = {
 export const BUSINESSES = {
   CREATE: "/api/businesses/",
   MINE: "/api/businesses/mine/",
+  /**
+   * `GET/POST/DELETE` del traspaso de titularidad (`NEGOCIOS.md` §6.4). `GET`
+   * 200 la invitación pendiente (`team_role: 'titular'`) o 404; `POST
+   * {email, display_name?}` 201 (400 correo inválido o el suyo; 409 ya hay un
+   * traspaso pendiente); `DELETE` 204 revoca (404 si no hay).
+   */
+  TRANSFER: "/api/businesses/mine/transfer/",
 } as const;
 
 /**

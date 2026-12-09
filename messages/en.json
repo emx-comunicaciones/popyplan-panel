@@ -46,6 +46,11 @@
       "comment": "Comment",
       "message": "Message",
       "organization": "Organisation"
+    },
+    "businessRole": {
+      "moderador": "Administrator",
+      "dinamizador": "Publisher",
+      "analista": "Statistics only"
     }
   },
   "account": {
@@ -3083,10 +3088,11 @@
       "equipo": {
         "title": "Business team",
         "summary": "Who can manage your business, and with which role.",
-        "details": "Only the owner manages the team. Add a person with the role they need or remove them. Roles limit what each person sees: for example, someone who only analyses sees the statistics and nothing else.",
+        "details": "Only the owner manages the team. Invite a person with the role they need —Administrator, Publisher or Statistics only— or remove them. Roles limit what each person sees: for example, someone who only sees statistics publishes nothing. If you hand over the business, the ownership transfer explains its consequences and you can cancel it until the other person accepts.",
         "actions": [
-          "Add a person with a role",
-          "Remove a person from the team"
+          "Invite a person with a role",
+          "Remove a person from the team",
+          "Transfer ownership to another person or cancel a pending transfer"
         ],
         "tips": [
           "Give each person the minimum role they need."
@@ -6236,9 +6242,7 @@
       "roleHelp": {
         "moderador": "Runs the day to day: sees the statistics, publishes activities, takes attendance and manages communities.",
         "dinamizador": "Publishes activities and takes attendance. Sees the statistics.",
-        "analista": "Only sees the business statistics.",
-        "referente": "Publishes activities and takes attendance.",
-        "voluntario": "Helps with activities from the app; does not enter the panel."
+        "analista": "Only sees the business statistics."
       }
     },
     "marca": {
@@ -6254,6 +6258,32 @@
     "suscripcion": {
       "heading": "Subscription",
       "noAccessDescription": "Only the business owner manages the subscription."
+    },
+    "transfer": {
+      "title": "Transfer ownership",
+      "loading": "Loading…",
+      "loadError": "We could not load the transfer status.",
+      "intro": "If you sell or hand over the business, invite the new owner. Until they accept in the app you remain the owner and nothing changes.",
+      "consequencesTitle": "What happens when they accept",
+      "consequences": {
+        "roleChange": "You become an Administrator of the business and the new person becomes the owner.",
+        "subscriptionEnds": "Your subscription is cancelled at the end of the period already paid; the business stays active until then with its plan.",
+        "mustSubscribe": "The new owner must subscribe for the business to stay active after that date.",
+        "accepts": "Only an adult with a verified email who does not own another business can accept."
+      },
+      "email": "New owner's email",
+      "name": "Name (optional)",
+      "understood": "I understand the consequences of the transfer.",
+      "submit": "Transfer the business",
+      "confirmTitle": "Transfer the business to {email}?",
+      "confirmButton": "Yes, transfer",
+      "requestError": "We could not start the transfer. Check the email and try again.",
+      "pendingTitle": "Transfer pending to {name}",
+      "pendingDescription": "Waiting for them to accept the invitation in the app. Until then you remain the owner and can cancel it.",
+      "revoke": "Cancel the transfer",
+      "revokeTitle": "Cancel the transfer?",
+      "revokeDescription": "The invitation will no longer be valid and you will remain the owner.",
+      "revokeError": "We could not cancel the transfer."
     }
   }
 }

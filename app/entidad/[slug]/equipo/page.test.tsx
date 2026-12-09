@@ -7,7 +7,10 @@ import { buildMe, buildOrgMembership } from "@/test-utils/fixtures/me";
 const getServerSessionMock = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/session", () => ({ getServerSession: getServerSessionMock }));
 
-vi.mock("@/components/entidad/ConfiguracionPanel", () => ({ Equipo: () => <div>equipo-lista</div> }));
+vi.mock("@/components/entidad/ConfiguracionPanel", () => ({
+  Equipo: ({ business }: { business?: boolean }) => <div>{business ? "equipo-lista-negocio" : "equipo-lista"}</div>,
+}));
+vi.mock("@/components/negocio/TransferirTitularidad", () => ({ TransferirTitularidad: () => <div>traspaso</div> }));
 vi.mock("@/components/negocio/InvitarEquipo", () => ({ InvitarEquipo: () => <div>invitar-equipo</div> }));
 
 import NegocioEquipoPage, { generateMetadata } from "./page";
@@ -38,14 +41,16 @@ describe("NegocioEquipoPage", () => {
     render(await NegocioEquipoPage(params));
     expect(screen.getByRole("heading", { name: "Equipo" })).toBeInTheDocument();
     expect(screen.getByText("invitar-equipo")).toBeInTheDocument();
-    expect(screen.getByText("equipo-lista")).toBeInTheDocument();
+    expect(screen.getByText("equipo-lista-negocio")).toBeInTheDocument();
+    expect(screen.getByText("traspaso")).toBeInTheDocument();
   });
 
   it("un moderador ve «Sin acceso»", async () => {
     mockSession("moderador");
     render(await NegocioEquipoPage(params));
     expect(screen.getByText("Sin acceso")).toBeInTheDocument();
-    expect(screen.queryByText("equipo-lista")).not.toBeInTheDocument();
+    expect(screen.queryByText("equipo-lista-negocio")).not.toBeInTheDocument();
+    expect(screen.queryByText("traspaso")).not.toBeInTheDocument();
   });
 
   it("sin sesión redirige a /login", async () => {
