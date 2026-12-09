@@ -19,6 +19,7 @@ import {
   useStartCheckout,
 } from "@/hooks/useMemberships";
 import { FALLBACK_PLANS, formatPlanPrice, hasActiveSubscription } from "@/lib/memberships/plans";
+import { isTrialing, trialDaysLeft } from "@/lib/memberships/trial";
 import { submitRedsysForm } from "@/lib/memberships/redsys";
 
 function bodyCode(error: unknown): string | undefined {
@@ -104,6 +105,9 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
   const plans: MembershipPlan[] = plansQuery.data && plansQuery.data.length > 0 ? plansQuery.data : FALLBACK_PLANS;
   const me = meQuery.data;
   const subscribed = hasActiveSubscription(me);
+  // Durante el mes de prueba no hay nada que cancelar ni cambiar (no hay
+  // tarjeta): se puede elegir tarifa y pagar (`checkout/` se admite).
+  const trialing = isTrialing(me);
   const busy =
     checkout.isPending || cancel.isPending || resume.isPending || changePlan.isPending || redirecting;
 
@@ -170,7 +174,7 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
   }
 
   const exempt = me?.exempt === true || notice === "exempt";
-  const showManage = !exempt && subscribed && !!me;
+  const showManage = !exempt && subscribed && !trialing && !!me;
   const noticeIsError = notice !== null && notice !== "alreadySubscribed";
   // Sin negocio no hay nada que cobrar: las personas usan Popyplan gratis y
   // la tarifa es del negocio (`business: null`; un backend antiguo que no
@@ -226,7 +230,7 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
         />
       ) : null}
 
-      {!exempt && !needsBusiness && !subscribed ? (
+      {!exempt && !needsBusiness && (!subscribed || trialing) ? (
         <section aria-labelledby="plans-heading" className="flex flex-col gap-3">
           <h2 id="plans-heading" className="text-base font-semibold text-text-base">
             {t("plans.heading")}
@@ -398,6 +402,22 @@ function StatusCard({ me, subscribed, locale }: { me: MembershipMe; subscribed: 
             {me.status === "none" ? t("status.none") : t("status.inactive")}
           </p>
         )}
+      </Card>
+    );
+  }
+  if (isTrialing(me)) {
+    const days = trialDaysLeft(me.trial_ends_at) ?? 0;
+    const trialDate = formatDate(me.trial_ends_at, locale) ?? "";
+    const trialPlan = me.plan === "none" ? null : t(`plans.${me.plan}.name`);
+    return (
+      <Card title={t("status.title")}>
+        {businessLine}
+        <p className="text-[15px] font-semibold text-text-base">{t("status.trialTitle")}</p>
+        <p role="status" className="mt-1 text-[15px] text-text-base">
+          {days === 0 ? t("status.trialLastDay", { date: trialDate }) : t("status.trialRemaining", { count: days, date: trialDate })}
+        </p>
+        {trialPlan ? <p className="mt-1 text-[15px] text-text-base">{t("status.trialPlan", { plan: trialPlan })}</p> : null}
+        <p className="mt-1 text-[15px] text-text-secondary">{t("status.trialChoose")}</p>
       </Card>
     );
   }

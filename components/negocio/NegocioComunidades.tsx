@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ComunidadesPanel } from "@/components/entidad/ComunidadesPanel";
 import { Card } from "@/components/ui/Card";
 import { LinkButton } from "@/components/ui/LinkButton";
+import { useBusinessReview } from "@/hooks/useBusiness";
 import { useMembershipPlans } from "@/hooks/useMemberships";
 import { FALLBACK_PLANS, formatPlanPrice } from "@/lib/memberships/plans";
 
@@ -22,12 +23,14 @@ export interface NegocioComunidadesProps {
  * Comunidades con la marca del negocio: solo con el plan `business_plus`
  * (50 €/mes). El titular con el plan básico (o sin suscripción) ve una
  * tarjeta para subir de tarifa en vez de la lista; el resto del equipo, que
- * no ve el plan, ve el panel y, si el backend rechaza, su mensaje.
+ * no ve el plan, ve el panel y, si el backend rechaza, su mensaje. Con el
+ * negocio suspendido por la plataforma no se ofrece crear ni editar.
  */
 export function NegocioComunidades({ orgId, slug, canManage, plan, isOwner = false }: NegocioComunidadesProps) {
   const t = useTranslations("negocio.comunidades");
   const locale = useLocale();
   const plans = useMembershipPlans();
+  const review = useBusinessReview(isOwner);
   // Solo el plan básico las bloquea: con `none` (cobro apagado) o inactivo manda el aviso de estado.
   if (plan === "business") {
     const plusPlan = (plans.data && plans.data.length > 0 ? plans.data : FALLBACK_PLANS).find(
@@ -54,5 +57,5 @@ export function NegocioComunidades({ orgId, slug, canManage, plan, isOwner = fal
     );
   }
 
-  return <ComunidadesPanel orgId={orgId} canManage={canManage} />;
+  return <ComunidadesPanel orgId={orgId} canManage={canManage && !review.suspended} />;
 }

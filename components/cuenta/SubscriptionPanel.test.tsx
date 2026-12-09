@@ -322,4 +322,39 @@ describe("SubscriptionPanel", () => {
     await userEvent.click(screen.getByRole("button", { name: "Suscribirme al plan Negocio" }));
     expect(await screen.findByRole("link", { name: "Dar de alta mi negocio" })).toBeInTheDocument();
   });
+
+  it("en el periodo de prueba: cuenta atrás con los días del backend, sin gestionar nada y con las tarifas para elegir", async () => {
+    const trialEnds = new Date(Date.now() + 20 * 86400000 - 60000).toISOString();
+    mockApi({
+      ...ME_NONE,
+      plan: "business_plus",
+      status: "trialing",
+      current_period_end: trialEnds,
+      trial_ends_at: trialEnds,
+      can_create_events: true,
+      business: { id: 1, slug: "gym", name: "Gym", active: true, plan: "business_plus" },
+    });
+    render(<SubscriptionPanel initialPlan={null} />);
+    expect(await screen.findByText("Periodo de prueba gratuito")).toBeInTheDocument();
+    expect(screen.getByText(/Te quedan 20 días de prueba/)).toBeInTheDocument();
+    expect(screen.getByText(/No se te ha cobrado nada/)).toBeInTheDocument();
+    expect(screen.getByText("Durante la prueba tienes: Negocio con comunidades.")).toBeInTheDocument();
+    // Nada que cancelar ni cambiar; sí se puede suscribir.
+    expect(screen.queryByText("Gestionar suscripción")).not.toBeInTheDocument();
+    expect(screen.getByTestId("plan-business")).toBeInTheDocument();
+  });
+
+  it("el último día de prueba lo dice", async () => {
+    const trialEnds = new Date(Date.now() - 1000).toISOString();
+    mockApi({
+      ...ME_NONE,
+      status: "trialing",
+      plan: "business",
+      current_period_end: trialEnds,
+      trial_ends_at: trialEnds,
+      business: { id: 1, slug: "gym", name: "Gym", active: true, plan: "business" },
+    });
+    render(<SubscriptionPanel initialPlan={null} />);
+    expect(await screen.findByText(/Tu prueba termina hoy/)).toBeInTheDocument();
+  });
 });

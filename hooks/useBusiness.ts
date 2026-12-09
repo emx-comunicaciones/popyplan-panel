@@ -13,7 +13,7 @@ import { useMutation, useQuery, useQueryClient, type UseMutationResult, type Use
 import { ApiError, apiFetch } from "@/lib/api/client";
 import { detailOf } from "@/lib/api/drfError";
 import { BUSINESSES } from "@/lib/api/endpoints";
-import type { Business, BusinessWriteFields } from "@/lib/api/types";
+import type { Business, BusinessReview, BusinessWriteFields } from "@/lib/api/types";
 
 export type BusinessErrorKind = "invalido" | "sin_permiso" | "sin_negocio" | "desconocido";
 
@@ -101,4 +101,28 @@ export function useUpdateBusiness(): UseMutationResult<Business, BusinessError, 
       void queryClient.invalidateQueries({ queryKey: ["panel-organization"] });
     },
   });
+}
+
+/**
+ * Estado de revisión del negocio de la persona titular (`business_review`
+ * de `GET /api/businesses/mine/`): `suspended` quita el sello, la ficha
+ * pública y la publicación (`NEGOCIOS.md` §6.5). El motivo de la
+ * suspensión solo se pinta si el backend lo manda (`business_review_reason`,
+ * hoy no forma parte de la ficha: llega por correo). El resto del equipo no
+ * puede leer la ficha (404/403): para ellos `status` es `null`.
+ */
+export interface BusinessReviewState {
+  status: BusinessReview | null;
+  reason: string | null;
+  suspended: boolean;
+  /** `true` mientras se lee la ficha (solo con `enabled`): aún no se sabe si está suspendido. */
+  loading: boolean;
+}
+
+export function useBusinessReview(enabled: boolean): BusinessReviewState {
+  const query = useBusinessMine(enabled);
+  const data = query.data as (Business & { business_review_reason?: unknown }) | undefined;
+  const reason = typeof data?.business_review_reason === "string" && data.business_review_reason !== "" ? data.business_review_reason : null;
+  const status = data?.business_review ?? null;
+  return { status, reason, suspended: status === "suspended", loading: enabled && query.isPending };
 }

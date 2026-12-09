@@ -3123,14 +3123,16 @@
       "suscripcion": {
         "title": "Subscripció del negoci",
         "summary": "Tarifa, estat i pagament del teu negoci.",
-        "details": "Els usuaris fan servir Popyplan gratis; el negoci paga una tarifa mensual amb IVA inclòs. El pagament es fa amb targeta al TPV segur de Redsys. Pots pujar o baixar de tarifa i cancel·lar quan vulguis: l'accés dura fins al final del període pagat.",
+        "details": "Els usuaris fan servir Popyplan gratis; el negoci paga una tarifa mensual amb IVA inclòs, després d'un període de prova gratuït sense targeta. El pagament es fa amb targeta al TPV segur de Redsys. Pots pujar o baixar de tarifa i cancel·lar quan vulguis: l'accés dura fins al final del període pagat. A sota completes les dades fiscals i veus els teus cobraments; la factura de cadascun es descarrega aquí tan aviat com Popyplan l'emet.",
         "actions": [
           "Triar tarifa i pagar",
           "Canviar de tarifa",
-          "Cancel·lar o reprendre la subscripció"
+          "Cancel·lar o reprendre la subscripció",
+          "Completar les dades fiscals i descarregar factures"
         ],
         "tips": [
-          "Sense subscripció activa no pots publicar activitats amb la marca del negoci."
+          "Sense subscripció activa no pots publicar activitats amb la marca del negoci.",
+          "Omple les dades fiscals abans del primer pagament perquè la factura surti bé."
         ],
         "related": [
           "entidad.inicio",
@@ -6030,7 +6032,12 @@
         "endsOn": "Activa fins al {date}.",
         "cancelNotice": "Has cancel·lat: no es renovarà després d'aquesta data.",
         "chargeFailed": "No hem pogut cobrar la renovació i la teva subscripció s'ha donat de baixa. Pots tornar a subscriure't quan vulguis.",
-        "business": "Negoci: {name}"
+        "business": "Negoci: {name}",
+        "trialTitle": "Període de prova gratuït",
+        "trialRemaining": "{count, plural, one {Et queda # dia} other {Et queden # dies}} de prova, fins al {date}. No se t'ha cobrat res.",
+        "trialLastDay": "La teva prova acaba avui ({date}). No se t'ha cobrat res.",
+        "trialPlan": "Durant la prova tens: {plan}.",
+        "trialChoose": "Tria una tarifa a sota abans que acabi perquè el teu negoci continuï actiu."
       },
       "plans": {
         "heading": "Tria la tarifa del teu negoci",
@@ -6122,7 +6129,7 @@
     },
     "alta": {
       "title": "Dona d'alta el meu negoci",
-      "intro": "Els usuaris fan servir Popyplan gratis. El teu negoci publica activitats amb la seva marca des de 20 € al mes, IVA inclòs.",
+      "intro": "Els usuaris fan servir Popyplan gratis; només paguen els negocis. El teu negoci publica activitats amb la seva marca i en consulta les estadístiques.",
       "loading": "Carregant…",
       "loadError": "No hem pogut comprovar el teu compte.",
       "retry": "Torna-ho a provar",
@@ -6133,7 +6140,13 @@
       "step2Title": "Pas 2 de 2: tria la teva tarifa",
       "created": "El teu negoci «{name}» ja està creat. Tria una tarifa i paga per començar a publicar activitats amb la seva marca.",
       "createdActive": "El teu negoci «{name}» ja és actiu.",
-      "goToBusiness": "Ves a l'àrea del meu negoci"
+      "goToBusiness": "Ves a l'àrea del meu negoci",
+      "trialTitle": "Comences amb un període de prova gratuït",
+      "trialBody": "Quan hagis donat d'alta el negoci podràs fer-lo servir des del primer moment, sense targeta. La prova es concedeix una sola vegada per CIF i per persona; si ja l'has gaudit, hauràs de triar tarifa per començar a publicar.",
+      "trialPrice": "Després, les tarifes comencen en {price} al mes, IVA inclòs.",
+      "trialRemaining": "{count, plural, one {Et queda # dia} other {Et queden # dies}} de prova gratuïta, fins al {date}. No cal targeta.",
+      "trialLastDay": "La teva prova gratuïta acaba avui ({date}).",
+      "chooseNow": "Triar tarifa ara"
     },
     "form": {
       "name": "Nom del negoci",
@@ -6284,6 +6297,54 @@
       "revokeTitle": "Cancel·lar el traspàs?",
       "revokeDescription": "La invitació deixarà de valer i continuaràs sent la persona titular.",
       "revokeError": "No hem pogut cancel·lar el traspàs."
+    },
+    "trial": {
+      "title": "Estàs en el teu període de prova gratuït",
+      "remaining": "{count, plural, one {Et queda # dia} other {Et queden # dies}} de prova, fins al {date}. No cal targeta.",
+      "lastDay": "La teva prova acaba avui ({date}).",
+      "description": "Quan acabi, el teu negoci deixarà de poder publicar amb la seva marca tret que triïs una tarifa.",
+      "cta": "Triar tarifa"
+    },
+    "suspended": {
+      "title": "La plataforma ha suspès el teu negoci",
+      "description": "Mentre duri la suspensió el teu negoci no pot publicar activitats ni comunitats amb la seva marca, i la seva fitxa pública no es mostra.",
+      "reason": "Motiu: {reason}",
+      "contact": "Hem avisat per correu la persona titular. Si creus que és un error, respon a aquest correu."
+    },
+    "fiscal": {
+      "title": "Dades fiscals",
+      "loading": "Carregant…",
+      "loadError": "No hem pogut carregar les dades fiscals.",
+      "intro": "Són les dades amb què Popyplan emet la factura de cada cobrament. Les pots completar o corregir quan vulguis.",
+      "cif": "CIF",
+      "legalName": "Raó social",
+      "address": "Adreça de facturació",
+      "postalCode": "Codi postal",
+      "city": "Població",
+      "email": "Correu de facturació",
+      "save": "Desa les dades fiscals",
+      "saving": "Desant…",
+      "saved": "Dades fiscals desades.",
+      "saveError": "No hem pogut desar les dades fiscals."
+    },
+    "cobros": {
+      "title": "Cobraments i factures",
+      "loading": "Carregant els teus cobraments…",
+      "loadError": "No hem pogut carregar els teus cobraments.",
+      "empty": "Encara no hi ha cobraments. Quan paguis una tarifa els veuràs aquí, amb la seva factura.",
+      "kind": {
+        "initial": "Alta de la subscripció",
+        "renewal": "Renovació",
+        "upgrade": "Canvi de tarifa",
+        "other": "Cobrament"
+      },
+      "breakdown": "Base {base} + IVA {vat} = {total}",
+      "download": "Descarrega la factura",
+      "downloadAria": "Descarrega la factura {number}",
+      "downloading": "Descarregant…",
+      "downloadError": "No hem pogut descarregar la factura. Torna-ho a provar.",
+      "invoiceNumber": "Factura {number}",
+      "invoiceSoon": "La factura estarà disponible aquí."
     }
   }
 }

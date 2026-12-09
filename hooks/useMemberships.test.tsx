@@ -4,20 +4,32 @@ import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 const apiFetchMock = vi.hoisted(() => vi.fn());
+const fetchWithAuthMock = vi.hoisted(() => vi.fn());
+const triggerMock = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/api/client", async () => {
   const actual = await vi.importActual<typeof import("@/lib/api/client")>("@/lib/api/client");
-  return { ...actual, apiFetch: apiFetchMock };
+  return { ...actual, apiFetch: apiFetchMock, fetchWithAuth: fetchWithAuthMock };
 });
+vi.mock("@/lib/download/triggerDownload", () => ({ triggerDownload: triggerMock }));
 
 import { MEMBERSHIPS } from "@/lib/api/endpoints";
-import { useCancelSubscription,
+import { ApiError } from "@/lib/api/client";
+import {
+  downloadChargeInvoice,
+  useCancelSubscription,
   useChangePlan,
+  useDownloadChargeInvoice,
+  useMyCharges,
   useMembershipMe,
   useMembershipPlans,
   useResumeSubscription,
   useStartCheckout, } from "./useMemberships";
 
-afterEach(() => apiFetchMock.mockReset());
+afterEach(() => {
+  apiFetchMock.mockReset();
+  fetchWithAuthMock.mockReset();
+  triggerMock.mockReset();
+});
 
 function wrapper({ children }: { children: ReactNode }) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
@@ -76,5 +88,39 @@ describe("useMemberships", () => {
     cancel.result.current.mutate();
     await waitFor(() => expect(cancel.result.current.isSuccess).toBe(true));
     expect(apiFetchMock).toHaveBeenCalledWith(MEMBERSHIPS.CANCEL, { method: "POST" });
+  });
+
+  it("lee mis cobros (lista plana)", async () => {
+    apiFetchMock.mockResolvedValue([{ id: 1, order: "2612AB12CD34" }]);
+    const { result } = renderHook(() => useMyCharges(), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(apiFetchMock).toHaveBeenCalledWith(MEMBERSHIPS.CHARGES);
+    expect(result.current.data).toEqual([{ id: 1, order: "2612AB12CD34" }]);
+  });
+
+  it("descarga la factura con el nombre del servidor, o el de reserva", async () => {
+    fetchWithAuthMock.mockResolvedValueOnce({
+      blob: async () => new Blob(["%PDF"]),
+      headers: new Headers({ "Content-Disposition": 'attachment; filename="F-2026-001.pdf"' }),
+    });
+    await downloadChargeInvoice(4, "factura-x.pdf");
+    expect(fetchWithAuthMock).toHaveBeenCalledWith(MEMBERSHIPS.CHARGE_INVOICE(4));
+    expect(triggerMock).toHaveBeenCalledWith(expect.any(Blob), "F-2026-001.pdf");
+
+    fetchWithAuthMock.mockResolvedValueOnce({ blob: async () => new Blob(["%PDF"]), headers: new Headers() });
+    await downloadChargeInvoice(4, "factura-x.pdf");
+    expect(triggerMock).toHaveBeenLastCalledWith(expect.any(Blob), "factura-x.pdf");
+  });
+
+  it("useDownloadChargeInvoice descarga y propaga un 404", async () => {
+    fetchWithAuthMock.mockResolvedValueOnce({ blob: async () => new Blob(["%PDF"]), headers: new Headers() });
+    const ok = renderHook(() => useDownloadChargeInvoice(), { wrapper });
+    ok.result.current.mutate({ chargeId: 9, fallbackName: "f.pdf" });
+    await waitFor(() => expect(ok.result.current.isSuccess).toBe(true));
+
+    fetchWithAuthMock.mockRejectedValueOnce(new ApiError(404, {}));
+    const bad = renderHook(() => useDownloadChargeInvoice(), { wrapper });
+    bad.result.current.mutate({ chargeId: 9, fallbackName: "f.pdf" });
+    await waitFor(() => expect(bad.result.current.isError).toBe(true));
   });
 });

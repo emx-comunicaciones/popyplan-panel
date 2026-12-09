@@ -3123,14 +3123,16 @@
       "suscripcion": {
         "title": "Negozioaren harpidetza",
         "summary": "Zure negozioaren tarifa, egoera eta ordainketa.",
-        "details": "Erabiltzaileek doan erabiltzen dute Popyplan; negozioak hileko tarifa ordaintzen du, BEZa barne. Ordainketa txartelaz egiten da, Redsysen TPV seguruan. Tarifaz alda dezakezu eta nahi duzunean utzi: sarbidea ordaindutako aldiaren amaierara arte irauten du.",
+        "details": "Erabiltzaileek doan erabiltzen dute Popyplan; negozioak hileko tarifa ordaintzen du, BEZa barne, txartelik gabeko doako proba-aldi baten ondoren. Ordainketa txartelaz egiten da, Redsysen TPV seguruan. Tarifaz alda dezakezu eta nahi duzunean utzi: sarbidea ordaindutako aldiaren amaierara arte irauten du. Behean datu fiskalak osatzen dituzu eta zure kobrantzak ikusten dituzu; faktura bakoitza hemen deskargatzen da Popyplanek egin bezain laster.",
         "actions": [
           "Tarifa aukeratu eta ordaindu",
           "Tarifaz aldatu",
-          "Harpidetza bertan behera utzi edo berrekin"
+          "Harpidetza bertan behera utzi edo berrekin",
+          "Datu fiskalak osatu eta fakturak deskargatu"
         ],
         "tips": [
-          "Harpidetza aktiborik gabe ezin dituzu negozioaren markarekin jarduerak argitaratu."
+          "Harpidetza aktiborik gabe ezin dituzu negozioaren markarekin jarduerak argitaratu.",
+          "Bete datu fiskalak lehen ordainketa baino lehen, faktura ondo ateratzeko."
         ],
         "related": [
           "entidad.inicio",
@@ -6030,7 +6032,12 @@
         "endsOn": "{date} arte aktibo.",
         "cancelNotice": "Ezeztatu duzu: data horren ondoren ez da berrituko.",
         "chargeFailed": "Ezin izan dugu berritzea kobratu, eta zure harpidetzari baja eman zaio. Nahi duzunean harpidetu zaitezke berriro.",
-        "business": "Negozioa: {name}"
+        "business": "Negozioa: {name}",
+        "trialTitle": "Doako proba-aldia",
+        "trialRemaining": "{count, plural, one {# egun} other {# egun}} geratzen zaizkizu probaldian, {date} arte. Ez zaizu ezer kobratu.",
+        "trialLastDay": "Zure proba gaur amaitzen da ({date}). Ez zaizu ezer kobratu.",
+        "trialPlan": "Proban honako hau duzu: {plan}.",
+        "trialChoose": "Aukeratu tarifa bat behean amaitu baino lehen, zure negozioak aktibo jarrai dezan."
       },
       "plans": {
         "heading": "Aukeratu zure negozioaren tarifa",
@@ -6122,7 +6129,7 @@
     },
     "alta": {
       "title": "Nire negozioa erregistratu",
-      "intro": "Erabiltzaileek doan erabiltzen dute Popyplan. Zure negozioak jarduerak argitaratzen ditu bere markarekin, hilean 20 €-tik aurrera, BEZa barne.",
+      "intro": "Erabiltzaileek doan erabiltzen dute Popyplan; negozioek bakarrik ordaintzen dute. Zure negozioak jarduerak argitaratzen ditu bere markarekin eta bere estatistikak kontsultatzen ditu.",
       "loading": "Kargatzen…",
       "loadError": "Ezin izan dugu zure kontua egiaztatu.",
       "retry": "Saiatu berriro",
@@ -6133,7 +6140,13 @@
       "step2Title": "2tik 2. urratsa: aukeratu tarifa",
       "created": "«{name}» negozioa sortu da. Aukeratu tarifa bat eta ordaindu, bere markarekin jarduerak argitaratzen hasteko.",
       "createdActive": "«{name}» negozioa aktibo dago dagoeneko.",
-      "goToBusiness": "Nire negozioaren eremura joan"
+      "goToBusiness": "Nire negozioaren eremura joan",
+      "trialTitle": "Doako proba-aldiarekin hasten zara",
+      "trialBody": "Negozioa alta ematen duzunean, lehen unetik erabili ahal izango duzu, txartelik gabe. Proba IFZ bakoitzeko eta pertsona bakoitzeko behin bakarrik ematen da; lehendik baliatu baduzu, tarifa bat aukeratu beharko duzu argitaratzen hasteko.",
+      "trialPrice": "Ondoren, tarifak {price} hilean hasten dira, BEZ barne.",
+      "trialRemaining": "{count, plural, one {# egun} other {# egun}} geratzen zaizkizu doako probaldian, {date} arte. Ez da txartelik behar.",
+      "trialLastDay": "Zure doako proba gaur amaitzen da ({date}).",
+      "chooseNow": "Aukeratu tarifa orain"
     },
     "form": {
       "name": "Negozioaren izena",
@@ -6284,6 +6297,54 @@
       "revokeTitle": "Eskualdaketa bertan behera utzi?",
       "revokeDescription": "Gonbidapenak ez du balioko eta titular izaten jarraituko duzu.",
       "revokeError": "Ezin izan dugu eskualdaketa bertan behera utzi."
+    },
+    "trial": {
+      "title": "Doako probaldian zaude",
+      "remaining": "{count, plural, one {# egun} other {# egun}} geratzen zaizkizu probaldian, {date} arte. Ez da txartelik behar.",
+      "lastDay": "Zure proba gaur amaitzen da ({date}).",
+      "description": "Amaitzen denean, zure negozioak ezingo du bere markarekin argitaratu, tarifa bat aukeratzen ez baduzu.",
+      "cta": "Aukeratu tarifa"
+    },
+    "suspended": {
+      "title": "Plataformak zure negozioa etendu du",
+      "description": "Etenaldiak irauten duen bitartean, zure negozioak ezin ditu jarduerak edo komunitateak bere markarekin argitaratu, eta bere fitxa publikoa ez da erakusten.",
+      "reason": "Arrazoia: {reason}",
+      "contact": "Titularrari posta bidez jakinarazi diogu. Akatsa dela uste baduzu, erantzun posta horri."
+    },
+    "fiscal": {
+      "title": "Datu fiskalak",
+      "loading": "Kargatzen…",
+      "loadError": "Ezin izan ditugu datu fiskalak kargatu.",
+      "intro": "Popyplanek kobrantza bakoitzaren faktura egiteko erabiltzen dituen datuak dira. Edonoiz osatu edo zuzendu ditzakezu.",
+      "cif": "IFZ",
+      "legalName": "Izen soziala",
+      "address": "Fakturazio-helbidea",
+      "postalCode": "Posta-kodea",
+      "city": "Herria",
+      "email": "Fakturazio-posta",
+      "save": "Gorde datu fiskalak",
+      "saving": "Gordetzen…",
+      "saved": "Datu fiskalak gorde dira.",
+      "saveError": "Ezin izan ditugu datu fiskalak gorde."
+    },
+    "cobros": {
+      "title": "Kobrantzak eta fakturak",
+      "loading": "Zure kobrantzak kargatzen…",
+      "loadError": "Ezin izan ditugu zure kobrantzak kargatu.",
+      "empty": "Oraindik ez dago kobrantzarik. Tarifa bat ordaintzen duzunean hemen ikusiko dituzu, bere fakturarekin.",
+      "kind": {
+        "initial": "Harpidetzaren alta",
+        "renewal": "Berritzea",
+        "upgrade": "Tarifa-aldaketa",
+        "other": "Kobrantza"
+      },
+      "breakdown": "Oinarria {base} + BEZ {vat} = {total}",
+      "download": "Deskargatu faktura",
+      "downloadAria": "Deskargatu {number} faktura",
+      "downloading": "Deskargatzen…",
+      "downloadError": "Ezin izan dugu faktura deskargatu. Saiatu berriro.",
+      "invoiceNumber": "{number} faktura",
+      "invoiceSoon": "Faktura hemen egongo da eskuragarri."
     }
   }
 }

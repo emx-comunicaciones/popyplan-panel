@@ -12,7 +12,7 @@ vi.mock("@/lib/api/client", async () => {
 import { ApiError } from "@/lib/api/client";
 import { BUSINESSES } from "@/lib/api/endpoints";
 
-import { useBusinessMine, useCreateBusiness, useUpdateBusiness } from "./useBusiness";
+import { useBusinessMine, useBusinessReview, useCreateBusiness, useUpdateBusiness } from "./useBusiness";
 
 afterEach(() => apiFetchMock.mockReset());
 
@@ -91,5 +91,26 @@ describe("useBusiness", () => {
     await waitFor(() => expect(result.current.isError).toBe(true));
     expect(result.current.error?.kind).toBe("desconocido");
     expect(result.current.error?.message).toBe("No se pudieron guardar los cambios.");
+  });
+
+  it("useBusinessReview: suspendido con motivo", async () => {
+    apiFetchMock.mockResolvedValue({ id: 5, business_review: "suspended", business_review_reason: "Suplantación" });
+    const { result } = renderHook(() => useBusinessReview(true), { wrapper });
+    expect(result.current.loading).toBe(true);
+    await waitFor(() => expect(result.current.suspended).toBe(true));
+    expect(result.current).toMatchObject({ status: "suspended", reason: "Suplantación", loading: false });
+  });
+
+  it("useBusinessReview: aprobado y sin motivo vacío", async () => {
+    apiFetchMock.mockResolvedValue({ id: 5, business_review: "approved", business_review_reason: "" });
+    const { result } = renderHook(() => useBusinessReview(true), { wrapper });
+    await waitFor(() => expect(result.current.status).toBe("approved"));
+    expect(result.current).toMatchObject({ suspended: false, reason: null });
+  });
+
+  it("useBusinessReview: desactivado no pide nada y no está cargando", () => {
+    const { result } = renderHook(() => useBusinessReview(false), { wrapper });
+    expect(apiFetchMock).not.toHaveBeenCalled();
+    expect(result.current).toEqual({ status: null, reason: null, suspended: false, loading: false });
   });
 });

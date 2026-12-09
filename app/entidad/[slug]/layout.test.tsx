@@ -16,9 +16,16 @@ vi.mock("@/lib/auth/session", () => ({
 }));
 vi.mock("@/lib/api/serverFetch", () => ({ serverFetch: serverFetchMock }));
 
+const apiFetchMock = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/api/client", async () => {
+  const actual = await vi.importActual<typeof import("@/lib/api/client")>("@/lib/api/client");
+  return { ...actual, apiFetch: apiFetchMock };
+});
+
 import EntidadLayout from "./layout";
 
 afterEach(() => {
+  apiFetchMock.mockReset();
   getServerSessionMock.mockReset();
   serverFetchMock.mockReset();
   vi.unstubAllEnvs();
@@ -454,5 +461,51 @@ describe("EntidadLayout", () => {
 
     expect(screen.getByRole("link", { name: "Inicio" })).toBeInTheDocument();
     expect(screen.getByText("contenido")).toBeInTheDocument();
+  });
+});
+
+describe("EntidadLayout de un negocio: avisos de la persona titular", () => {
+  async function renderNegocio(role: string, businessActive: boolean) {
+    getServerSessionMock.mockResolvedValue({
+      token: "t",
+      me: buildMe({
+        org_memberships: [
+          buildOrgMembership({
+            role,
+            organization_slug: "gym",
+            organization_name: "Gym",
+            organization_type: "negocio",
+            business_active: businessActive,
+          }),
+        ],
+      }),
+      platformRole: buildPlatformRole(null),
+    });
+    serverFetchMock.mockResolvedValue({ ok: true, status: 200, data: buildOrganization({ org_type: "negocio" }) });
+    const element = await EntidadLayout({ children: <p>contenido</p>, params: Promise.resolve({ slug: "gym" }) });
+    return render(element);
+  }
+
+  it("el titular de un negocio activo en prueba ve la cuenta atrás", async () => {
+    apiFetchMock.mockResolvedValue({
+      status: "trialing",
+      plan: "business_plus",
+      trial_ends_at: new Date(Date.now() + 10 * 86400000).toISOString(),
+    });
+    await renderNegocio("titular", true);
+    expect(await screen.findByText("Estás en tu periodo de prueba gratuito")).toBeInTheDocument();
+  });
+
+  it("el resto del equipo no ve la cuenta atrás ni pide la membresía", async () => {
+    await renderNegocio("dinamizador", true);
+    expect(screen.queryByText("Estás en tu periodo de prueba gratuito")).not.toBeInTheDocument();
+    expect(apiFetchMock).not.toHaveBeenCalled();
+  });
+
+  it("un negocio suspendido enseña el aviso de suspensión al titular, en vez del de suscripción", async () => {
+    apiFetchMock.mockResolvedValue({ id: 1, business_review: "suspended" });
+    await renderNegocio("titular", false);
+    expect(await screen.findByText("La plataforma ha suspendido tu negocio")).toBeInTheDocument();
+    expect(screen.queryByText("Tu negocio no tiene una suscripción activa")).not.toBeInTheDocument();
   });
 });

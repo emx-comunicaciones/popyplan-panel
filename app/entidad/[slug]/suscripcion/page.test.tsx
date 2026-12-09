@@ -15,6 +15,9 @@ vi.mock("@/components/cuenta/SubscriptionPanel", () => ({
   },
 }));
 
+vi.mock("@/components/negocio/DatosFiscales", () => ({ DatosFiscales: () => <div>datos-fiscales</div> }));
+vi.mock("@/components/negocio/CobrosYFacturas", () => ({ CobrosYFacturas: () => <div>cobros-y-facturas</div> }));
+
 import NegocioSuscripcionPage, { generateMetadata } from "./page";
 
 afterEach(() => getServerSessionMock.mockReset());
@@ -44,6 +47,8 @@ describe("NegocioSuscripcionPage", () => {
     expect(screen.getByRole("heading", { name: "Suscripción" })).toBeInTheDocument();
     expect(screen.getByText("panel-suscripcion")).toBeInTheDocument();
     expect(panelMock).toHaveBeenLastCalledWith({ initialPlan: "business_plus" });
+    expect(screen.getByText("datos-fiscales")).toBeInTheDocument();
+    expect(screen.getByText("cobros-y-facturas")).toBeInTheDocument();
   });
 
   it("un moderador ve «Sin acceso»", async () => {
@@ -51,6 +56,8 @@ describe("NegocioSuscripcionPage", () => {
     render(await NegocioSuscripcionPage(params));
     expect(screen.getByText("Sin acceso")).toBeInTheDocument();
     expect(screen.queryByText("panel-suscripcion")).not.toBeInTheDocument();
+    expect(screen.queryByText("datos-fiscales")).not.toBeInTheDocument();
+    expect(screen.queryByText("cobros-y-facturas")).not.toBeInTheDocument();
   });
 
   it("sin sesión redirige a /login", async () => {

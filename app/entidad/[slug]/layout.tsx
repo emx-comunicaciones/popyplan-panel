@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { PageHelp } from "@/components/help/PageHelp";
 import { NegocioRouteGuard } from "@/components/negocio/NegocioRouteGuard";
 import { NegocioStatusBanner } from "@/components/negocio/NegocioStatusBanner";
+import { NegocioTrialBanner } from "@/components/negocio/NegocioTrialBanner";
 import { SkipLink } from "@/components/ui/SkipLink";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { Footer } from "@/components/layout/Footer";
@@ -168,6 +169,10 @@ export default async function EntidadLayout({
             <>
               {membership.business_active === false ? (
                 <NegocioStatusBanner slug={slug} canManage={membership.role === "titular"} />
+              ) : membership.role === "titular" ? (
+                // Cuenta atrás del periodo de prueba (solo la persona titular
+                // gestiona la suscripción); no pinta nada sin prueba en curso.
+                <NegocioTrialBanner slug={slug} />
               ) : null}
               <NegocioRouteGuard allowed={menu} slug={slug}>
                 {children}

@@ -241,6 +241,8 @@ describe("EntidadActividadesPage", () => {
       slug: "gym",
       canManage: true,
       plan: "business",
+      // Es la persona titular: ella es quien puede leer la revisión del negocio.
+      isOwner: true,
     });
   });
 });

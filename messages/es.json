@@ -3123,14 +3123,16 @@
       "suscripcion": {
         "title": "Suscripción del negocio",
         "summary": "Tarifa, estado y pago de tu negocio.",
-        "details": "Los usuarios usan Popyplan gratis; el negocio paga una tarifa mensual con IVA incluido. El pago se hace con tarjeta en el TPV seguro de Redsys. Puedes subir o bajar de tarifa y cancelar cuando quieras: el acceso dura hasta el final del periodo pagado.",
+        "details": "Los usuarios usan Popyplan gratis; el negocio paga una tarifa mensual con IVA incluido, tras un periodo de prueba gratuito sin tarjeta. El pago se hace con tarjeta en el TPV seguro de Redsys. Puedes subir o bajar de tarifa y cancelar cuando quieras: el acceso dura hasta el final del periodo pagado. Abajo completas los datos fiscales y ves tus cobros; la factura de cada uno se descarga aquí en cuanto Popyplan la emite.",
         "actions": [
           "Elegir tarifa y pagar",
           "Cambiar de tarifa",
-          "Cancelar o reanudar la suscripción"
+          "Cancelar o reanudar la suscripción",
+          "Completar los datos fiscales y descargar facturas"
         ],
         "tips": [
-          "Sin suscripción activa no puedes publicar actividades con la marca del negocio."
+          "Sin suscripción activa no puedes publicar actividades con la marca del negocio.",
+          "Rellena los datos fiscales antes de tu primer pago para que la factura salga bien."
         ],
         "related": [
           "entidad.inicio",
@@ -6030,7 +6032,12 @@
         "endsOn": "Activa hasta el {date}.",
         "cancelNotice": "Has cancelado: no se renovará después de esa fecha.",
         "chargeFailed": "No hemos podido cobrar la renovación y tu suscripción se ha dado de baja. Puedes volver a suscribirte cuando quieras.",
-        "business": "Negocio: {name}"
+        "business": "Negocio: {name}",
+        "trialTitle": "Periodo de prueba gratuito",
+        "trialRemaining": "{count, plural, one {Te queda # día} other {Te quedan # días}} de prueba, hasta el {date}. No se te ha cobrado nada.",
+        "trialLastDay": "Tu prueba termina hoy ({date}). No se te ha cobrado nada.",
+        "trialPlan": "Durante la prueba tienes: {plan}.",
+        "trialChoose": "Elige abajo una tarifa antes de que termine para que tu negocio siga activo."
       },
       "plans": {
         "heading": "Elige la tarifa de tu negocio",
@@ -6122,7 +6129,7 @@
     },
     "alta": {
       "title": "Dar de alta mi negocio",
-      "intro": "Los usuarios usan Popyplan gratis. Tu negocio publica actividades con su marca desde 20 € al mes, IVA incluido.",
+      "intro": "Los usuarios usan Popyplan gratis; solo los negocios pagan. Tu negocio publica actividades con su marca y consulta sus estadísticas.",
       "loading": "Cargando…",
       "loadError": "No hemos podido comprobar tu cuenta.",
       "retry": "Reintentar",
@@ -6133,7 +6140,13 @@
       "step2Title": "Paso 2 de 2: elige tu tarifa",
       "created": "Tu negocio «{name}» está creado. Elige una tarifa y paga para empezar a publicar actividades con su marca.",
       "createdActive": "Tu negocio «{name}» ya está activo.",
-      "goToBusiness": "Ir al área de mi negocio"
+      "goToBusiness": "Ir al área de mi negocio",
+      "trialTitle": "Empiezas con un periodo de prueba gratuito",
+      "trialBody": "Al dar de alta tu negocio podrás usarlo desde el primer momento, sin tarjeta. La prueba se concede una sola vez por CIF y por persona; si ya la disfrutaste, tendrás que elegir tarifa para empezar a publicar.",
+      "trialPrice": "Después, las tarifas empiezan en {price} al mes, IVA incluido.",
+      "trialRemaining": "{count, plural, one {Te queda # día} other {Te quedan # días}} de prueba gratuita, hasta el {date}. No hace falta tarjeta.",
+      "trialLastDay": "Tu prueba gratuita termina hoy ({date}).",
+      "chooseNow": "Elegir tarifa ahora"
     },
     "form": {
       "name": "Nombre del negocio",
@@ -6284,6 +6297,54 @@
       "revokeTitle": "¿Cancelar el traspaso?",
       "revokeDescription": "La invitación dejará de valer y seguirás siendo la persona titular.",
       "revokeError": "No hemos podido cancelar el traspaso."
+    },
+    "trial": {
+      "title": "Estás en tu periodo de prueba gratuito",
+      "remaining": "{count, plural, one {Te queda # día} other {Te quedan # días}} de prueba, hasta el {date}. No hace falta tarjeta.",
+      "lastDay": "Tu prueba termina hoy ({date}).",
+      "description": "Cuando acabe, tu negocio dejará de poder publicar con su marca salvo que elijas una tarifa.",
+      "cta": "Elegir tarifa"
+    },
+    "suspended": {
+      "title": "La plataforma ha suspendido tu negocio",
+      "description": "Mientras dure la suspensión tu negocio no puede publicar actividades ni comunidades con su marca, y su ficha pública no se muestra.",
+      "reason": "Motivo: {reason}",
+      "contact": "Hemos avisado por correo a la persona titular. Si crees que es un error, responde a ese correo."
+    },
+    "fiscal": {
+      "title": "Datos fiscales",
+      "loading": "Cargando…",
+      "loadError": "No hemos podido cargar los datos fiscales.",
+      "intro": "Son los datos con los que Popyplan emite la factura de cada cobro. Puedes completarlos o corregirlos cuando quieras.",
+      "cif": "CIF",
+      "legalName": "Razón social",
+      "address": "Dirección de facturación",
+      "postalCode": "Código postal",
+      "city": "Población",
+      "email": "Correo de facturación",
+      "save": "Guardar datos fiscales",
+      "saving": "Guardando…",
+      "saved": "Datos fiscales guardados.",
+      "saveError": "No hemos podido guardar los datos fiscales."
+    },
+    "cobros": {
+      "title": "Cobros y facturas",
+      "loading": "Cargando tus cobros…",
+      "loadError": "No hemos podido cargar tus cobros.",
+      "empty": "Todavía no hay cobros. Cuando pagues una tarifa los verás aquí, con su factura.",
+      "kind": {
+        "initial": "Alta de la suscripción",
+        "renewal": "Renovación",
+        "upgrade": "Cambio de tarifa",
+        "other": "Cobro"
+      },
+      "breakdown": "Base {base} + IVA {vat} = {total}",
+      "download": "Descargar factura",
+      "downloadAria": "Descargar la factura {number}",
+      "downloading": "Descargando…",
+      "downloadError": "No hemos podido descargar la factura. Inténtalo de nuevo.",
+      "invoiceNumber": "Factura {number}",
+      "invoiceSoon": "La factura estará disponible aquí."
     }
   }
 }

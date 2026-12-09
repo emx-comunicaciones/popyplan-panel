@@ -3123,14 +3123,16 @@
       "suscripcion": {
         "title": "Business subscription",
         "summary": "Plan, status and payment for your business.",
-        "details": "Users use Popyplan for free; the business pays a monthly plan, VAT included. Payment is by card on Redsys's secure terminal. You can upgrade, downgrade and cancel whenever you like: access lasts until the end of the paid period.",
+        "details": "Users use Popyplan for free; the business pays a monthly plan, VAT included, after a free trial period with no card. Payment is by card on Redsys's secure terminal. You can upgrade, downgrade and cancel whenever you like: access lasts until the end of the paid period. Below you complete the tax details and see your payments; each invoice can be downloaded here as soon as Popyplan issues it.",
         "actions": [
           "Choose a plan and pay",
           "Change plan",
-          "Cancel or resume the subscription"
+          "Cancel or resume the subscription",
+          "Complete the tax details and download invoices"
         ],
         "tips": [
-          "Without an active subscription you cannot publish activities with the business brand."
+          "Without an active subscription you cannot publish activities with the business brand.",
+          "Fill in the tax details before your first payment so the invoice comes out right."
         ],
         "related": [
           "entidad.inicio",
@@ -6030,7 +6032,12 @@
         "endsOn": "Active until {date}.",
         "cancelNotice": "You have cancelled: it will not renew after that date.",
         "chargeFailed": "We couldn't charge your renewal, so your subscription has been cancelled. You can subscribe again whenever you want.",
-        "business": "Business: {name}"
+        "business": "Business: {name}",
+        "trialTitle": "Free trial period",
+        "trialRemaining": "{count, plural, one {# day left} other {# days left}} of trial, until {date}. You have not been charged anything.",
+        "trialLastDay": "Your trial ends today ({date}). You have not been charged anything.",
+        "trialPlan": "During the trial you have: {plan}.",
+        "trialChoose": "Choose a plan below before it ends so your business stays active."
       },
       "plans": {
         "heading": "Choose your business plan",
@@ -6122,7 +6129,7 @@
     },
     "alta": {
       "title": "Register my business",
-      "intro": "Users use Popyplan for free. Your business publishes activities with its brand from €20 a month, VAT included.",
+      "intro": "Users use Popyplan for free; only businesses pay. Your business publishes activities with its brand and sees its statistics.",
       "loading": "Loading…",
       "loadError": "We could not check your account.",
       "retry": "Retry",
@@ -6133,7 +6140,13 @@
       "step2Title": "Step 2 of 2: choose your plan",
       "created": "Your business “{name}” is created. Choose a plan and pay to start publishing activities with its brand.",
       "createdActive": "Your business “{name}” is already active.",
-      "goToBusiness": "Go to my business area"
+      "goToBusiness": "Go to my business area",
+      "trialTitle": "You start with a free trial period",
+      "trialBody": "Once your business is registered you can use it right away, with no card. The trial is granted only once per tax ID and per person; if you have already had it, you will need to choose a plan to start publishing.",
+      "trialPrice": "After that, plans start at {price} a month, VAT included.",
+      "trialRemaining": "{count, plural, one {# day left} other {# days left}} of free trial, until {date}. No card needed.",
+      "trialLastDay": "Your free trial ends today ({date}).",
+      "chooseNow": "Choose a plan now"
     },
     "form": {
       "name": "Business name",
@@ -6284,6 +6297,54 @@
       "revokeTitle": "Cancel the transfer?",
       "revokeDescription": "The invitation will no longer be valid and you will remain the owner.",
       "revokeError": "We could not cancel the transfer."
+    },
+    "trial": {
+      "title": "You are in your free trial period",
+      "remaining": "{count, plural, one {# day left} other {# days left}} of trial, until {date}. No card needed.",
+      "lastDay": "Your trial ends today ({date}).",
+      "description": "When it ends, your business will no longer be able to publish with its brand unless you choose a plan.",
+      "cta": "Choose a plan"
+    },
+    "suspended": {
+      "title": "The platform has suspended your business",
+      "description": "While the suspension lasts your business cannot publish activities or communities with its brand, and its public page is not shown.",
+      "reason": "Reason: {reason}",
+      "contact": "We have emailed the owner. If you think this is a mistake, reply to that email."
+    },
+    "fiscal": {
+      "title": "Tax details",
+      "loading": "Loading…",
+      "loadError": "We could not load the tax details.",
+      "intro": "These are the details Popyplan uses to issue the invoice for each payment. You can complete or correct them at any time.",
+      "cif": "Tax ID (CIF)",
+      "legalName": "Legal name",
+      "address": "Billing address",
+      "postalCode": "Postal code",
+      "city": "City",
+      "email": "Billing email",
+      "save": "Save tax details",
+      "saving": "Saving…",
+      "saved": "Tax details saved.",
+      "saveError": "We could not save the tax details."
+    },
+    "cobros": {
+      "title": "Payments and invoices",
+      "loading": "Loading your payments…",
+      "loadError": "We could not load your payments.",
+      "empty": "There are no payments yet. When you pay a plan you will see them here, with their invoice.",
+      "kind": {
+        "initial": "Subscription start",
+        "renewal": "Renewal",
+        "upgrade": "Plan change",
+        "other": "Payment"
+      },
+      "breakdown": "Base {base} + VAT {vat} = {total}",
+      "download": "Download invoice",
+      "downloadAria": "Download invoice {number}",
+      "downloading": "Downloading…",
+      "downloadError": "We could not download the invoice. Please try again.",
+      "invoiceNumber": "Invoice {number}",
+      "invoiceSoon": "The invoice will be available here."
     }
   }
 }

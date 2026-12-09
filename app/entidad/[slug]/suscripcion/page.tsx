@@ -3,6 +3,8 @@ import { getTranslations } from "next-intl/server";
 import { notFound, redirect } from "next/navigation";
 
 import { SubscriptionPanel } from "@/components/cuenta/SubscriptionPanel";
+import { CobrosYFacturas } from "@/components/negocio/CobrosYFacturas";
+import { DatosFiscales } from "@/components/negocio/DatosFiscales";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { isEntidadPanelRole } from "@/lib/auth/area";
 import { isNegocioMembership, negocioMenuFor } from "@/lib/auth/negocioMenu";
@@ -45,6 +47,8 @@ export default async function NegocioSuscripcionPage({
         <p className="mt-1 text-[15px] text-text-secondary">{t("cuenta.suscripcion.intro")}</p>
       </div>
       <SubscriptionPanel initialPlan={parsePlanParam(plan)} />
+      <DatosFiscales />
+      <CobrosYFacturas />
     </div>
   );
 }

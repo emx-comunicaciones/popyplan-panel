@@ -35,6 +35,49 @@ describe("NegocioAlta", () => {
     expect(screen.getByRole("button", { name: "Crear negocio y elegir tarifa" })).toBeDisabled();
   });
 
+  it("antes de crear explica el periodo de prueba, sin días, y el precio de «desde» sale de la API", async () => {
+    mockMe({ business: null });
+    render(<NegocioAlta />);
+    expect(await screen.findByText("Empiezas con un periodo de prueba gratuito")).toBeInTheDocument();
+    expect(screen.getByText(/una sola vez por CIF y por persona/)).toBeInTheDocument();
+    expect(await screen.findByText("Después, las tarifas empiezan en 20 € al mes, IVA incluido.")).toBeInTheDocument();
+    // Ninguna cifra de días a fuego en el texto.
+    expect(screen.queryByText(/30 días|un mes de prueba/i)).not.toBeInTheDocument();
+  });
+
+  it("si /plans/ falla, el precio de «desde» sale del respaldo", async () => {
+    apiFetchMock.mockImplementation(async (path: string) => {
+      if (path === "/api/memberships/plans/") throw new Error("caído");
+      if (path === "/api/memberships/me/")
+        return { plan: "none", status: "none", current_period_end: null, cancel_at_period_end: false, exempt: false, enforced: true, can_create_events: false, can_own_community: true, business: null };
+      return { count: 0, next: null, previous: null, results: [] };
+    });
+    render(<NegocioAlta />);
+    expect(await screen.findByText("Después, las tarifas empiezan en 20 € al mes, IVA incluido.")).toBeInTheDocument();
+  });
+
+  it("con negocio en prueba: días que quedan según el backend y enlace para elegir tarifa", async () => {
+    const trialEnds = new Date(Date.now() + 29 * 86400000 + 3600000).toISOString();
+    mockMe({
+      plan: "business_plus", status: "trialing", current_period_end: trialEnds, trial_ends_at: trialEnds,
+      business: { id: 1, slug: "gym", name: "Gym", active: true, plan: "business_plus" },
+    });
+    render(<NegocioAlta />);
+    expect(await screen.findByText(/Te quedan 30 días de prueba gratuita/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ir al área de mi negocio" })).toHaveAttribute("href", "/entidad/gym");
+    expect(screen.getByRole("link", { name: "Elegir tarifa ahora" })).toHaveAttribute("href", "/entidad/gym/suscripcion");
+  });
+
+  it("el último día de prueba lo dice", async () => {
+    const trialEnds = new Date(Date.now() - 1000).toISOString();
+    mockMe({
+      plan: "business_plus", status: "trialing", current_period_end: trialEnds, trial_ends_at: trialEnds,
+      business: { id: 1, slug: "gym", name: "Gym", active: true, plan: "business_plus" },
+    });
+    render(<NegocioAlta />);
+    expect(await screen.findByText(/Tu prueba gratuita termina hoy/)).toBeInTheDocument();
+  });
+
   it("con negocio sin pagar: paso 2, las dos tarifas con precio e IVA", async () => {
     mockMe({ business: { id: 1, slug: "gym", name: "Gym", active: false, plan: "none" } });
     render(<NegocioAlta />);
