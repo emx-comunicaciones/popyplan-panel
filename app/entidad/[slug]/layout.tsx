@@ -167,8 +167,12 @@ export default async function EntidadLayout({
         >
           {isNegocio ? (
             <>
-              {membership.business_active === false ? (
-                <NegocioStatusBanner slug={slug} canManage={membership.role === "titular"} />
+              {membership.business_active === false || membership.business_review === "suspended" ? (
+                <NegocioStatusBanner
+                  slug={slug}
+                  canManage={membership.role === "titular"}
+                  suspended={membership.business_review === "suspended"}
+                />
               ) : membership.role === "titular" ? (
                 // Cuenta atrás del periodo de prueba (solo la persona titular
                 // gestiona la suscripción); no pinta nada sin prueba en curso.

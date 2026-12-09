@@ -58,6 +58,7 @@ export default async function EntidadActividadesPage({
           canManage={ENTITY_EVENT_MANAGE_ROLES.has(membership.role)}
           plan={membership.business_plan}
           isOwner={membership.role === "titular"}
+          suspended={membership.business_review === "suspended"}
         />
       </div>
     );

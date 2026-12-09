@@ -241,8 +241,29 @@ describe("EntidadActividadesPage", () => {
       slug: "gym",
       canManage: true,
       plan: "business",
-      // Es la persona titular: ella es quien puede leer la revisión del negocio.
       isOwner: true,
+      suspended: false,
     });
+  });
+
+  it("un negocio suspendido pasa el aviso al componente, también para quien no es titular", async () => {
+    getServerSessionMock.mockResolvedValue({
+      token: "t",
+      me: buildMe({
+        org_memberships: [
+          buildOrgMembership({
+            role: "dinamizador",
+            organization_slug: "gym",
+            organization_id: 7,
+            organization_type: "negocio",
+            business_plan: "business",
+            business_review: "suspended",
+          }),
+        ],
+      }),
+      platformRole: { role: null },
+    });
+    render(await EntidadActividadesPage({ params: Promise.resolve({ slug: "gym" }) }));
+    expect(negocioActividadesMock).toHaveBeenLastCalledWith(expect.objectContaining({ isOwner: false, suspended: true }));
   });
 });

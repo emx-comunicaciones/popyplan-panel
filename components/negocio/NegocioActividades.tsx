@@ -1,7 +1,6 @@
 "use client";
 
 import { ActividadesTable } from "@/components/entidad/ActividadesTable";
-import { useBusinessReview } from "@/hooks/useBusiness";
 import type { EventAudience } from "@/lib/api/types";
 
 export interface NegocioActividadesProps {
@@ -10,8 +9,10 @@ export interface NegocioActividadesProps {
   canManage: boolean;
   /** `business_plan` de la membresía (visible para todo el equipo). */
   plan?: string | null;
-  /** La persona titular es la única que puede leer la revisión del negocio (`business_review`). */
+  /** Solo la persona titular gestiona la suscripción y los planes destacados. */
   isOwner?: boolean;
+  /** `business_review === "suspended"` de la membresía (visible para todo el equipo). */
+  suspended?: boolean;
 }
 
 /**
@@ -22,12 +23,11 @@ export interface NegocioActividadesProps {
  * **suspendido** por la plataforma no se ofrece publicar ni editar nada
  * (el backend responde 403 `business_suspended`).
  */
-export function NegocioActividades({ orgId, slug, canManage, plan, isOwner = false }: NegocioActividadesProps) {
-  const review = useBusinessReview(isOwner);
+export function NegocioActividades({ orgId, slug, canManage, plan, isOwner = false, suspended = false }: NegocioActividadesProps) {
   // Solo el plan básico bloquea las comunidades (con `none` y cobro apagado el servidor las deja).
   const knownWithoutCommunities = plan === "business";
   const audiences: readonly EventAudience[] = knownWithoutCommunities ? ["anyone"] : ["anyone", "community"];
   return (
-    <ActividadesTable orgId={orgId} slug={slug} canOpenAttendance canManage={canManage && !review.suspended} audiences={audiences} />
+    <ActividadesTable orgId={orgId} slug={slug} canOpenAttendance canManage={canManage && !suspended} audiences={audiences} />
   );
 }

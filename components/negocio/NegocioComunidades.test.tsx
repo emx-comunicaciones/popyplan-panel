@@ -1,17 +1,13 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { render, screen } from "@/test-utils/render";
 
 vi.mock("@/hooks/useMemberships", () => ({
   useMembershipPlans: () => ({ data: [] }),
 }));
-const reviewMock = vi.hoisted(() => vi.fn());
-vi.mock("@/hooks/useBusiness", () => ({ useBusinessReview: reviewMock }));
 vi.mock("@/components/entidad/ComunidadesPanel", () => ({
   ComunidadesPanel: ({ canManage }: { canManage: boolean }) => <p>{canManage ? "panel gestionable" : "panel de solo lectura"}</p>,
 }));
-
-beforeEach(() => reviewMock.mockReturnValue({ status: "approved", reason: null, suspended: false, loading: false }));
 
 import { NegocioComunidades } from "./NegocioComunidades";
 
@@ -48,15 +44,12 @@ describe("NegocioComunidades", () => {
   });
 
   it("con el negocio suspendido el panel pasa a solo lectura (sin crear ni editar)", () => {
-    reviewMock.mockReturnValue({ status: "suspended", reason: null, suspended: true, loading: false });
-    render(<NegocioComunidades orgId={1} slug="gym" canManage plan="business_plus" isOwner />);
+    render(<NegocioComunidades orgId={1} slug="gym" canManage plan="business_plus" suspended />);
     expect(screen.getByText("panel de solo lectura")).toBeInTheDocument();
-    expect(reviewMock).toHaveBeenCalledWith(true);
   });
 
-  it("solo la persona titular pide la revisión", () => {
+  it("negocio aprobado: el panel es gestionable", () => {
     render(<NegocioComunidades orgId={1} slug="gym" canManage plan="business_plus" />);
-    expect(reviewMock).toHaveBeenCalledWith(false);
     expect(screen.getByText("panel gestionable")).toBeInTheDocument();
   });
 });

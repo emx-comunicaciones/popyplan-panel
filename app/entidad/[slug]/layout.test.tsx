@@ -465,7 +465,7 @@ describe("EntidadLayout", () => {
 });
 
 describe("EntidadLayout de un negocio: avisos de la persona titular", () => {
-  async function renderNegocio(role: string, businessActive: boolean) {
+  async function renderNegocio(role: string, businessActive: boolean, businessReview: string | null = null) {
     getServerSessionMock.mockResolvedValue({
       token: "t",
       me: buildMe({
@@ -476,6 +476,7 @@ describe("EntidadLayout de un negocio: avisos de la persona titular", () => {
             organization_name: "Gym",
             organization_type: "negocio",
             business_active: businessActive,
+            business_review: businessReview,
           }),
         ],
       }),
@@ -502,10 +503,17 @@ describe("EntidadLayout de un negocio: avisos de la persona titular", () => {
     expect(apiFetchMock).not.toHaveBeenCalled();
   });
 
-  it("un negocio suspendido enseña el aviso de suspensión al titular, en vez del de suscripción", async () => {
-    apiFetchMock.mockResolvedValue({ id: 1, business_review: "suspended" });
-    await renderNegocio("titular", false);
+  it("un negocio suspendido enseña el aviso de suspensión al titular, con el motivo, en vez del de suscripción", async () => {
+    apiFetchMock.mockResolvedValue({ id: 1, business_review: "suspended", business_review_reason: "Marca falsa" });
+    await renderNegocio("titular", false, "suspended");
     expect(await screen.findByText("La plataforma ha suspendido tu negocio")).toBeInTheDocument();
+    expect(await screen.findByText("Motivo: Marca falsa")).toBeInTheDocument();
     expect(screen.queryByText("Tu negocio no tiene una suscripción activa")).not.toBeInTheDocument();
+  });
+
+  it("el aviso de suspensión llega también al resto del equipo, sin pedir la ficha", async () => {
+    await renderNegocio("dinamizador", false, "suspended");
+    expect(screen.getByText("La plataforma ha suspendido tu negocio")).toBeInTheDocument();
+    expect(apiFetchMock).not.toHaveBeenCalled();
   });
 });

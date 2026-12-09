@@ -12,7 +12,7 @@ vi.mock("@/lib/api/client", async () => {
 import { ApiError } from "@/lib/api/client";
 import { BUSINESSES } from "@/lib/api/endpoints";
 
-import { useBusinessMine, useBusinessReview, useCreateBusiness, useUpdateBusiness } from "./useBusiness";
+import { useBusinessMine, useBusinessSuspensionReason, useCreateBusiness, useUpdateBusiness } from "./useBusiness";
 
 afterEach(() => apiFetchMock.mockReset());
 
@@ -93,24 +93,22 @@ describe("useBusiness", () => {
     expect(result.current.error?.message).toBe("No se pudieron guardar los cambios.");
   });
 
-  it("useBusinessReview: suspendido con motivo", async () => {
+  it("useBusinessSuspensionReason: devuelve el motivo de la suspensión", async () => {
     apiFetchMock.mockResolvedValue({ id: 5, business_review: "suspended", business_review_reason: "Suplantación" });
-    const { result } = renderHook(() => useBusinessReview(true), { wrapper });
-    expect(result.current.loading).toBe(true);
-    await waitFor(() => expect(result.current.suspended).toBe(true));
-    expect(result.current).toMatchObject({ status: "suspended", reason: "Suplantación", loading: false });
+    const { result } = renderHook(() => useBusinessSuspensionReason(true), { wrapper });
+    await waitFor(() => expect(result.current).toBe("Suplantación"));
   });
 
-  it("useBusinessReview: aprobado y sin motivo vacío", async () => {
+  it("useBusinessSuspensionReason: motivo vacío es null", async () => {
     apiFetchMock.mockResolvedValue({ id: 5, business_review: "approved", business_review_reason: "" });
-    const { result } = renderHook(() => useBusinessReview(true), { wrapper });
-    await waitFor(() => expect(result.current.status).toBe("approved"));
-    expect(result.current).toMatchObject({ suspended: false, reason: null });
+    const { result } = renderHook(() => useBusinessSuspensionReason(true), { wrapper });
+    await waitFor(() => expect(apiFetchMock).toHaveBeenCalled());
+    expect(result.current).toBeNull();
   });
 
-  it("useBusinessReview: desactivado no pide nada y no está cargando", () => {
-    const { result } = renderHook(() => useBusinessReview(false), { wrapper });
+  it("useBusinessSuspensionReason: desactivado no pide nada", () => {
+    const { result } = renderHook(() => useBusinessSuspensionReason(false), { wrapper });
     expect(apiFetchMock).not.toHaveBeenCalled();
-    expect(result.current).toEqual({ status: null, reason: null, suspended: false, loading: false });
+    expect(result.current).toBeNull();
   });
 });

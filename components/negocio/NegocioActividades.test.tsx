@@ -1,15 +1,11 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { render } from "@/test-utils/render";
 
 const tableMock = vi.hoisted(() => vi.fn(() => null));
-const reviewMock = vi.hoisted(() => vi.fn());
-vi.mock("@/hooks/useBusiness", () => ({ useBusinessReview: reviewMock }));
 vi.mock("@/components/entidad/ActividadesTable", () => ({ ActividadesTable: tableMock }));
 
 import { NegocioActividades } from "./NegocioActividades";
-
-beforeEach(() => reviewMock.mockReturnValue({ status: "approved", reason: null, suspended: false, loading: false }));
 
 function audiencesFor(plan: string | null | undefined) {
   tableMock.mockClear();
@@ -26,18 +22,15 @@ describe("NegocioActividades", () => {
     expect(audiencesFor(plan)).toEqual(["anyone", "community"]);
   });
 
-  it("un negocio suspendido no ofrece publicar ni editar; la persona titular es quien lo comprueba", () => {
-    reviewMock.mockReturnValue({ status: "suspended", reason: null, suspended: true, loading: false });
+  it("un negocio suspendido (lo sabe todo el equipo) no ofrece publicar ni editar", () => {
     tableMock.mockClear();
-    render(<NegocioActividades orgId={1} slug="gym" canManage isOwner />);
+    render(<NegocioActividades orgId={1} slug="gym" canManage suspended />);
     expect((tableMock.mock.calls[0] as unknown as [{ canManage: boolean }])[0].canManage).toBe(false);
-    expect(reviewMock).toHaveBeenCalledWith(true);
   });
 
-  it("negocio aprobado: gestiona; el resto del equipo no pide la revisión", () => {
+  it("negocio aprobado: gestiona", () => {
     tableMock.mockClear();
     render(<NegocioActividades orgId={1} slug="gym" canManage />);
     expect((tableMock.mock.calls[0] as unknown as [{ canManage: boolean }])[0].canManage).toBe(true);
-    expect(reviewMock).toHaveBeenCalledWith(false);
   });
 });
