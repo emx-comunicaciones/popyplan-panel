@@ -15036,6 +15036,8 @@ export interface components {
             last_charge_failed: boolean;
             /** Format: date-time */
             trial_ends_at: string | null;
+            promotion_price_cents: number;
+            promotion_days: number;
             business: components["schemas"]["MembershipBusiness"] | null;
         };
         /** @description Serializer para mensajes */

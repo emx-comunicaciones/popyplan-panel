@@ -1,13 +1,14 @@
 "use client";
 
 import { useId, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
+import { useMembershipMe } from "@/hooks/useMemberships";
 import { useStartPromotionCheckout, type PromotionError, type PromotionErrorKind } from "@/hooks/usePromotions";
 import type { EntityEventRow } from "@/lib/api/types";
-import { TERMS_URL, promotionReturnUrls } from "@/lib/memberships/plans";
+import { TERMS_URL, formatPlanPrice, promotionReturnUrls } from "@/lib/memberships/plans";
 import { submitRedsysForm } from "@/lib/memberships/redsys";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -46,7 +47,12 @@ export interface DestacarDialogProps {
 export function DestacarDialog({ orgId, slug, event, onClose }: DestacarDialogProps) {
   const t = useTranslations("negocio.destacar");
   const tAll = useTranslations();
+  const locale = useLocale();
   const queryClient = useQueryClient();
+  const me = useMembershipMe();
+  // Precio y días los manda el backend; sin dato (versión anterior) se cae a textos sin cifra.
+  const days = me.data?.promotion_days;
+  const priceCents = me.data?.promotion_price_cents;
   const checkout = useStartPromotionCheckout(orgId);
   const [accepted, setAccepted] = useState(false);
   const [redirecting, setRedirecting] = useState(false);
@@ -84,14 +90,18 @@ export function DestacarDialog({ orgId, slug, event, onClose }: DestacarDialogPr
       {event ? (
         <div className="flex flex-col gap-3 text-[15px] text-text-base">
           <p className="font-medium">{t("forPlan", { title: event.title })}</p>
-          <p>{t("what")}</p>
+          <p>{days ? t("whatDays", { days }) : t("what")}</p>
           <ul className="list-disc pl-5 text-text-secondary">
-            <li>{t("pointDuration")}</li>
+            <li>{days ? t("pointDurationDays", { days }) : t("pointDuration")}</li>
             <li>{t("pointFirst")}</li>
             <li>{t("pointLimit")}</li>
             <li>{t("pointOnePayment")}</li>
           </ul>
-          <p>{t("price")}</p>
+          <p>
+            {priceCents !== undefined
+              ? t("priceKnown", { price: formatPlanPrice(priceCents, "eur", locale) })
+              : t("price")}
+          </p>
           <label className="flex items-start gap-2">
             <input
               type="checkbox"

@@ -44,6 +44,14 @@ describe("PlanesDestacados", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("la introducción cita los días que manda /memberships/me/", async () => {
+    apiFetchMock.mockImplementation(async (path: string) =>
+      path === "/api/memberships/me/" ? { promotion_days: 10 } : [],
+    );
+    render(<PlanesDestacados orgId={7} />);
+    expect(await screen.findByText(/durante 10 días/)).toBeInTheDocument();
+  });
+
   it("sin promociones, cargando y con error", async () => {
     apiFetchMock.mockResolvedValue([]);
     const first = render(<PlanesDestacados orgId={7} />);

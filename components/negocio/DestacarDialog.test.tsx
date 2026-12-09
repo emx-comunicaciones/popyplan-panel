@@ -48,12 +48,28 @@ describe("DestacarDialog", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("con el precio y los días de /memberships/me/ los enseña (IVA incluido) en lugar del texto de respaldo", async () => {
+    apiFetchMock.mockImplementation(async (path: string) =>
+      path === "/api/memberships/me/" ? { promotion_price_cents: 1000, promotion_days: 7 } : undefined,
+    );
+    renderDialog();
+    expect(await screen.findByText(/Precio: 10 €, IVA incluido, pago único/)).toBeInTheDocument();
+    expect(screen.getByText(/durante 7 días\./)).toBeInTheDocument();
+    expect(screen.getByText("Dura 7 días desde que el banco confirma el pago.")).toBeInTheDocument();
+    expect(screen.queryByText(/El importe te lo muestra el banco/)).not.toBeInTheDocument();
+  });
+
+  it("el consentimiento cita el derecho de desistimiento", () => {
+    renderDialog();
+    expect(screen.getByText(/pierdo el derecho de desistimiento de 14 días/)).toBeInTheDocument();
+  });
+
   it("no se puede pagar sin aceptar las condiciones", async () => {
     renderDialog();
     expect(screen.getByRole("button", { name: "Ir al pago" })).toBeDisabled();
     await userEvent.click(screen.getByRole("checkbox"));
     expect(screen.getByRole("button", { name: "Ir al pago" })).toBeEnabled();
-    expect(apiFetchMock).not.toHaveBeenCalled();
+    expect(apiFetchMock.mock.calls.some(([path]) => String(path).endsWith("/checkout/"))).toBe(false);
   });
 
   it("paga: pide el checkout con las URLs de retorno al panel y envía el formulario a Redsys", async () => {

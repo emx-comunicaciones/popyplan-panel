@@ -6666,7 +6666,7 @@
       "pointLimit": "Zerrenda bakoitzean gehienez 3 plan nabarmendu agertzen dira, egunero txandakatzen direnak.",
       "pointOnePayment": "Ordainketa bakarra da: ez da berritzen eta ez du zure harpidetza aldatzen.",
       "price": "Zenbatekoa bankuak erakusten dizu ordainketa-pantailan, berretsi aurretik. Ez da ezer kobratzen han berretsi arte.",
-      "consent": "Baldintzak onartzen ditut eta ordainketa berretsi bezain laster plana nabarmentzea eskatzen dut.",
+      "consent": "Baldintzak onartzen ditut eta ordainketa berretsi bezain laster plana nabarmentzea eskatzen dut; ulertzen dut aktibatzean 14 eguneko atzera-egite eskubidea galtzen dudala.",
       "cancel": "Utzi",
       "pay": "Joan ordainketara",
       "redirecting": "Bankura birbideratzen…",
@@ -6686,7 +6686,11 @@
         "scheduled": "Programatuta",
         "active": "Orain nabarmenduta",
         "ended": "Amaituta"
-      }
+      },
+      "whatDays": "Nabarmentzeak etorkizuneko plan ireki bat bere udalerriko agendaren goialdean jartzen du {days, plural, one {# egun} other {# egun}}z.",
+      "pointDurationDays": "{days, plural, one {# egun} other {# egun}} irauten du, bankuak ordainketa berretsi duenetik.",
+      "priceKnown": "Prezioa: {price}, BEZa barne, ordainketa bakarra. Bankuak berriz erakutsiko dizu berretsi aurretik; ez da ezer kobratzen han berretsi arte.",
+      "sectionIntroDays": "Plan nabarmendu bat lehenengo agertzen da bere udalerriko agendan {days, plural, one {# egun} other {# egun}}z. Aukeratu «Nabarmendu» goiko taulako plan ireki eta etorkizuneko batean; ordainketa bakarra da eta txartelaz egiten da Redsys-en TPV seguruan."
     }
   }
 }

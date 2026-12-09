@@ -6666,7 +6666,7 @@
       "pointLimit": "En cada listado salen como mucho 3 planes destacados, que rotan cada día.",
       "pointOnePayment": "Es un pago único: no se renueva ni cambia tu suscripción.",
       "price": "El importe te lo muestra el banco en la pantalla de pago, antes de confirmar. No se cobra nada hasta que lo confirmas allí.",
-      "consent": "Acepto las condiciones y solicito que el plan se destaque en cuanto se confirme el pago.",
+      "consent": "Acepto las condiciones y solicito que el plan se destaque en cuanto se confirme el pago; entiendo que al activarse pierdo el derecho de desistimiento de 14 días.",
       "cancel": "Cancelar",
       "pay": "Ir al pago",
       "redirecting": "Redirigiendo al banco…",
@@ -6686,7 +6686,11 @@
         "scheduled": "Programado",
         "active": "Destacado ahora",
         "ended": "Terminado"
-      }
+      },
+      "whatDays": "Destacar sube un plan futuro y abierto a lo más alto de la agenda de su municipio durante {days, plural, one {# día} other {# días}}.",
+      "pointDurationDays": "Dura {days, plural, one {# día} other {# días}} desde que el banco confirma el pago.",
+      "priceKnown": "Precio: {price}, IVA incluido, pago único. El banco te lo vuelve a mostrar antes de confirmar; no se cobra nada hasta que lo confirmas allí.",
+      "sectionIntroDays": "Un plan destacado sale primero en la agenda de su municipio durante {days, plural, one {# día} other {# días}}. Elige «Destacar» en un plan futuro y abierto de la tabla de arriba; el pago es único y se hace con tarjeta en el TPV seguro de Redsys."
     }
   }
 }

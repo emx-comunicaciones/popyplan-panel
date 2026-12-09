@@ -1676,6 +1676,10 @@ export interface MembershipMe {
    * no manda el campo.
    */
   trial_ends_at?: string | null;
+  /** Precio del plan destacado en céntimos, IVA incluido (`EVENT_PROMOTION_PRICE_CENTS`). Un backend anterior no lo manda. */
+  promotion_price_cents?: number;
+  /** Días que dura un plan destacado (`EVENT_PROMOTION_DAYS`). */
+  promotion_days?: number;
 }
 
 /** Cuerpo de `POST /checkout/`: formulario que hay que enviar por POST al TPV de Redsys. */

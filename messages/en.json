@@ -6666,7 +6666,7 @@
       "pointLimit": "Each listing shows at most 3 featured plans, which rotate every day.",
       "pointOnePayment": "It is a one-off payment: it does not renew and does not change your subscription.",
       "price": "The bank shows you the amount on the payment screen, before you confirm. Nothing is charged until you confirm it there.",
-      "consent": "I accept the terms and ask for the plan to be featured as soon as the payment is confirmed.",
+      "consent": "I accept the terms and ask for the plan to be featured as soon as the payment is confirmed; I understand that once it starts I lose the 14-day right of withdrawal.",
       "cancel": "Cancel",
       "pay": "Go to payment",
       "redirecting": "Redirecting to the bank…",
@@ -6686,7 +6686,11 @@
         "scheduled": "Scheduled",
         "active": "Featured now",
         "ended": "Ended"
-      }
+      },
+      "whatDays": "Featuring puts a future, open plan at the top of its municipality's agenda for {days, plural, one {# day} other {# days}}.",
+      "pointDurationDays": "It lasts {days, plural, one {# day} other {# days}} from when the bank confirms the payment.",
+      "priceKnown": "Price: {price}, VAT included, one-off payment. The bank shows it to you again before you confirm; nothing is charged until you confirm it there.",
+      "sectionIntroDays": "A featured plan appears first in its municipality's agenda for {days, plural, one {# day} other {# days}}. Choose “Feature” on a future, open plan in the table above; payment is one-off, by card on Redsys's secure terminal."
     }
   }
 }

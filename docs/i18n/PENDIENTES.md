@@ -263,5 +263,5 @@ español, y no se toca en esta ronda):
   `negocio.cobros.{kind.promotion,promotionFor}`, `negocio.stats.promotedViews*`,
   `errors.promotion.*`, `errors.agendaFeed.*` y `errors.negocioStats.sinAccesoAgenda`.
   **Pendientes de revisión nativa.** Texto legal por revisar con el propietario:
-  `negocio.destacar.consent` (sin derecho de desistimiento citado, a diferencia
-  del de la suscripción).
+  `negocio.destacar.consent` (copia la mención al desistimiento de 14 días del
+  consentimiento de la suscripción).

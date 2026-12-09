@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { useMembershipMe } from "@/hooks/useMemberships";
 import { usePromotions } from "@/hooks/usePromotions";
 import type { Promotion, PromotionStatus } from "@/lib/api/types";
 import { localeForUseLocale } from "@/lib/i18n/locale";
@@ -60,12 +61,13 @@ export function PlanesDestacados({ orgId, returnedOrder }: { orgId: number | str
   const t = useTranslations("negocio.destacar");
   const locale = useLocale();
   const promotions = usePromotions(orgId, true, Boolean(returnedOrder));
+  const days = useMembershipMe().data?.promotion_days;
   const returned = returnedOrder ? promotions.data?.find((promotion) => promotion.order === returnedOrder) : undefined;
 
   return (
     <Card title={t("sectionTitle")}>
       <div className="flex flex-col gap-3">
-        <p className="text-[15px] text-text-base">{t("sectionIntro")}</p>
+        <p className="text-[15px] text-text-base">{days ? t("sectionIntroDays", { days }) : t("sectionIntro")}</p>
         {returnedOrder ? (
           <p role="status" className="rounded-md bg-primary-100/50 p-3 text-[15px] text-text-base">
             {returned && (returned.status === "active" || returned.status === "scheduled")

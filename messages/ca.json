@@ -6666,7 +6666,7 @@
       "pointLimit": "A cada llistat surten com a màxim 3 plans destacats, que roten cada dia.",
       "pointOnePayment": "És un pagament únic: no es renova ni canvia la teva subscripció.",
       "price": "L'import te'l mostra el banc a la pantalla de pagament, abans de confirmar. No es cobra res fins que ho confirmes allà.",
-      "consent": "Accepto les condicions i sol·licito que el pla es destaqui tan bon punt es confirmi el pagament.",
+      "consent": "Accepto les condicions i sol·licito que el pla es destaqui tan bon punt es confirmi el pagament; entenc que en activar-se perdo el dret de desistiment de 14 dies.",
       "cancel": "Cancel·la",
       "pay": "Anar al pagament",
       "redirecting": "Redirigint al banc…",
@@ -6686,7 +6686,11 @@
         "scheduled": "Programat",
         "active": "Destacat ara",
         "ended": "Acabat"
-      }
+      },
+      "whatDays": "Destacar puja un pla futur i obert al capdamunt de l'agenda del seu municipi durant {days, plural, one {# dia} other {# dies}}.",
+      "pointDurationDays": "Dura {days, plural, one {# dia} other {# dies}} des que el banc confirma el pagament.",
+      "priceKnown": "Preu: {price}, IVA inclòs, pagament únic. El banc te'l torna a mostrar abans de confirmar; no es cobra res fins que ho confirmes allà.",
+      "sectionIntroDays": "Un pla destacat surt primer a l'agenda del seu municipi durant {days, plural, one {# dia} other {# dies}}. Tria «Destaca» en un pla futur i obert de la taula de dalt; el pagament és únic i es fa amb targeta al TPV segur de Redsys."
     }
   }
 }
