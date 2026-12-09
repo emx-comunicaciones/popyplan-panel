@@ -121,6 +121,8 @@ export const PAGE_HELP: readonly PageHelpEntry[] = [
   { route: "/plataforma/auditoria", key: "plataforma.auditoria" },
   { route: "/plataforma/metricas", key: "plataforma.metricas" },
   { route: "/plataforma/suscripciones", key: "plataforma.suscripciones" },
+  { route: "/plataforma/negocios", key: "plataforma.negocios" },
+  { route: "/plataforma/cobros", key: "plataforma.cobros" },
 ];
 
 /** Segmentos entre `[` y `]`, p. ej. `[slug]`, `[userId]`, `[eventId]`. */

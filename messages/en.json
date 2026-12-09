@@ -181,7 +181,9 @@
       "suscripciones": "Subscriptions",
       "nomencladores": "Catalogues",
       "buscaDelTesoro": "Treasure hunt",
-      "comercial": "Sales"
+      "comercial": "Sales",
+      "negocios": "Businesses",
+      "cobros": "Payments"
     },
     "negocio": {
       "navLabel": "Business area sections",
@@ -445,6 +447,12 @@
       },
       "comercialConfiguracion": {
         "title": "Settings"
+      },
+      "negocios": {
+        "title": "Businesses"
+      },
+      "cobros": {
+        "title": "Payments"
       }
     },
     "negocio": {
@@ -3082,6 +3090,44 @@
           "plataforma.comercialPipeline"
         ],
         "audience": "Sales management and administration only."
+      },
+      "negocios": {
+        "title": "Businesses",
+        "summary": "Review of registered businesses: approve or suspend.",
+        "details": "The paginated list of businesses, filtered by review status and searchable by name or tax ID. A new business works from the first moment (to review): the review happens afterwards. Approving leaves the business as it is; suspending removes its public page, its brand and the ability to publish, and requires a reason that is emailed to the owner and kept in the audit log.",
+        "actions": [
+          "Filter by review status and search by name or tax ID",
+          "Approve a business",
+          "Suspend a business with its reason"
+        ],
+        "tips": [
+          "Suspending always carries a reason: it is what the owner reads.",
+          "Approving a suspended business gives back everything it had."
+        ],
+        "related": [
+          "plataforma.entidades",
+          "plataforma.reportes"
+        ],
+        "audience": "Superadmin, moderation and verification."
+      },
+      "cobros": {
+        "title": "Payments",
+        "summary": "Subscription payments to invoice: tax details, CSV and invoices.",
+        "details": "Subscription payments already paid, with the business tax details and their base, VAT and total. Popyplan does not generate invoices: they are issued elsewhere, and here you attach the number and PDF of each one so the business can download it in its panel. The CSV exports the same filter for the accountant.",
+        "actions": [
+          "Filter by invoiced or not invoiced",
+          "Export the CSV for the accountant",
+          "Attach or replace the invoice of a payment"
+        ],
+        "tips": [
+          "Filter by \"Not invoiced\" to see what is still to be issued.",
+          "If you attach the wrong PDF, attach another: it replaces the previous one."
+        ],
+        "related": [
+          "plataforma.negocios",
+          "plataforma.suscripciones"
+        ],
+        "audience": "Superadmin only."
       }
     },
     "negocio": {
@@ -4382,6 +4428,91 @@
     },
     "userSearch": {
       "error": "Accounts could not be searched."
+    },
+    "negocios": {
+      "heading": "Businesses",
+      "intro": "A new business works from the first moment; the review happens afterwards. Approve or suspend here.",
+      "noAccessDescription": "Business review is for superadmin, moderation and verification.",
+      "reviewFilter": "Review",
+      "reviewAll": "All",
+      "searchLabel": "Search by name or tax ID",
+      "review": {
+        "pending": "To review",
+        "approved": "Approved",
+        "suspended": "Suspended"
+      },
+      "loading": "Loading businesses…",
+      "loadError": "The businesses could not be loaded",
+      "loadErrorDescription": "Please try again in a moment.",
+      "emptyTitle": "No businesses with that filter",
+      "tableCaption": "Businesses and their review status",
+      "nameHeader": "Business",
+      "cifHeader": "Tax ID",
+      "categoryHeader": "Category",
+      "placeHeader": "Municipality",
+      "titularHeader": "Owner",
+      "reviewHeader": "Review",
+      "planHeader": "Subscription",
+      "createdHeader": "Registered",
+      "planActive": "Active: {plan}",
+      "planNone": "No plan",
+      "inactive": "Inactive",
+      "previous": "Previous",
+      "next": "Next",
+      "count": "{count, plural, one {# business} other {# businesses}}",
+      "approve": "Approve",
+      "approveAria": "Approve the business {name}",
+      "suspend": "Suspend",
+      "suspendAria": "Suspend the business {name}",
+      "approveTitle": "Approve {name}?",
+      "approveDescription": "The business is approved. If it was suspended, it gets back its public page, its brand and the ability to publish.",
+      "suspendTitle": "Suspend {name}?",
+      "suspendDescription": "The business will no longer be active: its public page returns 404, it cannot publish with its brand and its plans lose the brand in listings. The owner is emailed the reason.",
+      "reasonLabel": "Reason (required)",
+      "reasonRequired": "Write the reason for the suspension.",
+      "reviewError": "The business review could not be changed."
+    },
+    "cobros": {
+      "heading": "Payments",
+      "intro": "Subscription payments already paid, with each business's tax details. Popyplan does not generate invoices: they are issued elsewhere and here you attach the number and the PDF.",
+      "noAccessDescription": "Payments with tax details are only visible to the superadmin.",
+      "invoicedFilter": "Invoice",
+      "invoicedAll": "All",
+      "invoicedFalse": "Not invoiced",
+      "invoicedTrue": "Invoiced",
+      "export": "Export CSV",
+      "exporting": "Exporting…",
+      "exportError": "The CSV could not be exported.",
+      "loading": "Loading payments…",
+      "loadError": "The payments could not be loaded",
+      "loadErrorDescription": "Please try again in a moment.",
+      "emptyTitle": "No payments with that filter",
+      "tableCaption": "Paid payments with tax details and invoice",
+      "dateHeader": "Date and order",
+      "businessHeader": "Business",
+      "fiscalHeader": "Tax details",
+      "conceptHeader": "Item",
+      "amountsHeader": "Amount",
+      "invoiceHeader": "Invoice",
+      "fiscalMissing": "No tax details",
+      "invoicedBadge": "Invoiced",
+      "notInvoicedBadge": "Not invoiced",
+      "attach": "Attach invoice",
+      "attachAria": "Attach the invoice for order {order}",
+      "replace": "Replace invoice",
+      "replaceAria": "Replace the invoice for order {order}",
+      "invoiceDialogTitle": "Invoice for order {order}",
+      "invoiceIntro": "Enter the number of the invoice you issued and attach the PDF (maximum 5 MB).",
+      "invoiceReplaceNote": "There is already an invoice: the new one replaces it.",
+      "invoiceNumber": "Invoice number",
+      "invoiceFile": "Invoice PDF",
+      "fileMissing": "Choose the invoice PDF.",
+      "fileNotPdf": "The file must be a PDF.",
+      "fileTooBig": "The PDF is larger than 5 MB.",
+      "invoiceSave": "Save invoice",
+      "invoiceSaving": "Saving…",
+      "invoiceError": "The invoice could not be attached.",
+      "cancel": "Cancel"
     }
   },
   "paraguas": {

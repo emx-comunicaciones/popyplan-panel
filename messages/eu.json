@@ -181,7 +181,9 @@
       "suscripciones": "Harpidetzak",
       "nomencladores": "Katalogoak",
       "buscaDelTesoro": "Altxorraren bila",
-      "comercial": "Merkataritza"
+      "comercial": "Merkataritza",
+      "negocios": "Negozioak",
+      "cobros": "Kobrantzak"
     },
     "negocio": {
       "navLabel": "Negozioaren eremuko atalak",
@@ -445,6 +447,12 @@
       },
       "comercialConfiguracion": {
         "title": "Konfigurazioa"
+      },
+      "negocios": {
+        "title": "Negozioak"
+      },
+      "cobros": {
+        "title": "Kobrantzak"
       }
     },
     "negocio": {
@@ -3082,6 +3090,44 @@
           "plataforma.comercial",
           "plataforma.comercialPipeline"
         ]
+      },
+      "negocios": {
+        "title": "Negozioak",
+        "summary": "Alta emandako negozioen berrikuspena: onartu edo eten.",
+        "details": "Negozioen zerrenda orrikatua, berrikuspen-egoeraren arabera iragazita eta izenez edo IFZz bilagarria. Negozio berriak lehen unetik funtzionatzen du (berrikusteke): berrikuspena geroago egiten da. Onartzeak negozioa dagoen bezala uzten du; eteteak bere fitxa publikoa, marka eta argitaratzeko aukera kentzen ditu, eta titularrari posta bidez bidaltzen zaion eta auditoretzan geratzen den arrazoia eskatzen du.",
+        "actions": [
+          "Iragazi berrikuspen-egoeraren arabera eta bilatu izenez edo IFZz",
+          "Negozio bat onartu",
+          "Negozio bat eten bere arrazoiarekin"
+        ],
+        "tips": [
+          "Eteteak beti darama arrazoia: titularrak hori irakurtzen du.",
+          "Etendako negozio bat onartzeak zuen guztia itzultzen dio."
+        ],
+        "related": [
+          "plataforma.entidades",
+          "plataforma.reportes"
+        ],
+        "audience": "Superadmina, moderazioa eta egiaztapena."
+      },
+      "cobros": {
+        "title": "Kobrantzak",
+        "summary": "Fakturatzeko dauden harpidetza-kobrantzak: datu fiskalak, CSVa eta fakturak.",
+        "details": "Jada ordaindutako harpidetza-kobrantzak, negozioaren datu fiskalekin eta oinarri, BEZ eta guztizkoarekin. Popyplanek ez ditu fakturak sortzen: kanpoan egiten dira, eta hemen bakoitzaren zenbakia eta PDFa erantsi, negozioak bere panelean deskarga dezan. CSVak iragazki bera esportatzen du kudeaketarako.",
+        "actions": [
+          "Iragazi fakturatuen edo fakturarik gabekoen arabera",
+          "Esportatu CSVa kudeaketarako",
+          "Kobrantza baten faktura erantsi edo ordezkatu"
+        ],
+        "tips": [
+          "Iragazi «Fakturarik gabe» egiteke dagoena ikusteko.",
+          "PDFa oker erantsi baduzu, erantsi beste bat: aurrekoa ordezkatzen du."
+        ],
+        "related": [
+          "plataforma.negocios",
+          "plataforma.suscripciones"
+        ],
+        "audience": "Superadmina bakarrik."
       }
     },
     "negocio": {
@@ -4382,6 +4428,91 @@
     },
     "userSearch": {
       "error": "Ezin izan dira kontuak bilatu."
+    },
+    "negocios": {
+      "heading": "Negozioak",
+      "intro": "Negozio berriak lehen unetik funtzionatzen du; berrikuspena geroago egiten da. Hemen onartu edo etetzen da.",
+      "noAccessDescription": "Negozioen berrikuspena superadminarena, moderazioarena eta egiaztapenarena da.",
+      "reviewFilter": "Berrikuspena",
+      "reviewAll": "Denak",
+      "searchLabel": "Bilatu izenez edo IFZz",
+      "review": {
+        "pending": "Berrikusteke",
+        "approved": "Onartuta",
+        "suspended": "Etenda"
+      },
+      "loading": "Negozioak kargatzen…",
+      "loadError": "Ezin izan dira negozioak kargatu",
+      "loadErrorDescription": "Saiatu berriro une batean.",
+      "emptyTitle": "Ez dago negoziorik iragazki horrekin",
+      "tableCaption": "Negozioak eta haien berrikuspen-egoera",
+      "nameHeader": "Negozioa",
+      "cifHeader": "IFZ",
+      "categoryHeader": "Kategoria",
+      "placeHeader": "Udalerria",
+      "titularHeader": "Titularra",
+      "reviewHeader": "Berrikuspena",
+      "planHeader": "Harpidetza",
+      "createdHeader": "Alta",
+      "planActive": "Aktiboa: {plan}",
+      "planNone": "Tarifarik gabe",
+      "inactive": "Inaktiboa",
+      "previous": "Aurrekoa",
+      "next": "Hurrengoa",
+      "count": "{count, plural, one {# negozio} other {# negozio}}",
+      "approve": "Onartu",
+      "approveAria": "Onartu {name} negozioa",
+      "suspend": "Eten",
+      "suspendAria": "Eten {name} negozioa",
+      "approveTitle": "{name} onartu?",
+      "approveDescription": "Negozioa onartuta geratzen da. Etenda bazegoen, bere fitxa publikoa, marka eta argitaratzeko aukera berreskuratzen ditu.",
+      "suspendTitle": "{name} eten?",
+      "suspendDescription": "Negozioa ez da aktibo egongo: bere fitxa publikoak 404 ematen du, ezin du bere markarekin argitaratu eta bere planek marka galtzen dute zerrendetan. Arrazoia posta bidez jakinaraziko zaio titularrari.",
+      "reasonLabel": "Arrazoia (derrigorrezkoa)",
+      "reasonRequired": "Idatzi etenaldiaren arrazoia.",
+      "reviewError": "Ezin izan da negozioaren berrikuspena aldatu."
+    },
+    "cobros": {
+      "heading": "Kobrantzak",
+      "intro": "Jada ordaindutako harpidetza-kobrantzak, negozio bakoitzaren datu fiskalekin. Popyplanek ez ditu fakturak sortzen: kanpoan egiten dira eta hemen zenbakia eta PDFa erantsi.",
+      "noAccessDescription": "Datu fiskalak dituzten kobrantzak superadminak bakarrik ikusten ditu.",
+      "invoicedFilter": "Faktura",
+      "invoicedAll": "Denak",
+      "invoicedFalse": "Fakturarik gabe",
+      "invoicedTrue": "Fakturatuak",
+      "export": "Esportatu CSVa",
+      "exporting": "Esportatzen…",
+      "exportError": "Ezin izan da CSVa esportatu.",
+      "loading": "Kobrantzak kargatzen…",
+      "loadError": "Ezin izan dira kobrantzak kargatu",
+      "loadErrorDescription": "Saiatu berriro une batean.",
+      "emptyTitle": "Ez dago kobrantzarik iragazki horrekin",
+      "tableCaption": "Ordaindutako kobrantzak, datu fiskalekin eta fakturarekin",
+      "dateHeader": "Data eta eskaera",
+      "businessHeader": "Negozioa",
+      "fiscalHeader": "Datu fiskalak",
+      "conceptHeader": "Kontzeptua",
+      "amountsHeader": "Zenbatekoa",
+      "invoiceHeader": "Faktura",
+      "fiscalMissing": "Datu fiskalik gabe",
+      "invoicedBadge": "Fakturatuta",
+      "notInvoicedBadge": "Fakturarik gabe",
+      "attach": "Erantsi faktura",
+      "attachAria": "Erantsi {order} eskaeraren faktura",
+      "replace": "Ordezkatu faktura",
+      "replaceAria": "Ordezkatu {order} eskaeraren faktura",
+      "invoiceDialogTitle": "{order} eskaeraren faktura",
+      "invoiceIntro": "Idatzi egin duzun fakturaren zenbakia eta erantsi PDFa (gehienez 5 MB).",
+      "invoiceReplaceNote": "Jada faktura bat dago: berriak ordezkatzen du.",
+      "invoiceNumber": "Fakturaren zenbakia",
+      "invoiceFile": "Faktura PDFan",
+      "fileMissing": "Aukeratu fakturaren PDFa.",
+      "fileNotPdf": "Fitxategiak PDF izan behar du.",
+      "fileTooBig": "PDFak 5 MB baino gehiago pisatzen ditu.",
+      "invoiceSave": "Gorde faktura",
+      "invoiceSaving": "Gordetzen…",
+      "invoiceError": "Ezin izan da faktura erantsi.",
+      "cancel": "Utzi"
     }
   },
   "paraguas": {

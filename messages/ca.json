@@ -181,7 +181,9 @@
       "suscripciones": "Subscripcions",
       "nomencladores": "Nomenclàtors",
       "buscaDelTesoro": "Caça del tresor",
-      "comercial": "Comercial"
+      "comercial": "Comercial",
+      "negocios": "Negocis",
+      "cobros": "Cobraments"
     },
     "negocio": {
       "navLabel": "Seccions de l'àrea de negoci",
@@ -445,6 +447,12 @@
       },
       "comercialConfiguracion": {
         "title": "Configuració"
+      },
+      "negocios": {
+        "title": "Negocis"
+      },
+      "cobros": {
+        "title": "Cobraments"
       }
     },
     "negocio": {
@@ -3082,6 +3090,44 @@
           "plataforma.comercial",
           "plataforma.comercialPipeline"
         ]
+      },
+      "negocios": {
+        "title": "Negocis",
+        "summary": "Revisió dels negocis donats d'alta: aprovar o suspendre.",
+        "details": "La llista paginada de negocis, filtrada per estat de revisió i amb cerca per nom o CIF. Un negoci nou funciona des del primer moment (per revisar): la revisió és a posteriori. Aprovar deixa el negoci com està; suspendre li treu la fitxa pública, la marca i la possibilitat de publicar, i exigeix un motiu que s'envia per correu a la persona titular i queda a l'auditoria.",
+        "actions": [
+          "Filtrar per estat de revisió i cercar per nom o CIF",
+          "Aprovar un negoci",
+          "Suspendre un negoci amb el seu motiu"
+        ],
+        "tips": [
+          "Suspendre sempre porta motiu: és el que llegeix la persona titular.",
+          "Aprovar un negoci suspès li torna tot el que tenia."
+        ],
+        "related": [
+          "plataforma.entidades",
+          "plataforma.reportes"
+        ],
+        "audience": "Superadmin, moderació i verificació."
+      },
+      "cobros": {
+        "title": "Cobraments",
+        "summary": "Cobraments de subscripcions per facturar: dades fiscals, CSV i factures.",
+        "details": "Cobraments de subscripcions ja pagats, amb les dades fiscals del negoci i la seva base, IVA i total. Popyplan no genera les factures: s'emeten fora, i aquí s'adjunta el número i el PDF de cadascuna perquè el negoci la descarregui al seu tauler. El CSV exporta el mateix filtre per a la gestoria.",
+        "actions": [
+          "Filtrar per facturats o sense factura",
+          "Exportar el CSV per a la gestoria",
+          "Adjuntar o substituir la factura d'un cobrament"
+        ],
+        "tips": [
+          "Filtra per «Sense factura» per veure què falta per emetre.",
+          "Si t'equivoques de PDF, adjunta'n un altre: substitueix l'anterior."
+        ],
+        "related": [
+          "plataforma.negocios",
+          "plataforma.suscripciones"
+        ],
+        "audience": "Només el superadmin."
       }
     },
     "negocio": {
@@ -4382,6 +4428,91 @@
     },
     "userSearch": {
       "error": "No s'han pogut cercar comptes."
+    },
+    "negocios": {
+      "heading": "Negocis",
+      "intro": "Un negoci nou funciona des del primer moment; la revisió és a posteriori. Aquí s'aprova o se suspèn.",
+      "noAccessDescription": "La revisió de negocis és de superadmin, moderació i verificació.",
+      "reviewFilter": "Revisió",
+      "reviewAll": "Totes",
+      "searchLabel": "Cerca per nom o CIF",
+      "review": {
+        "pending": "Per revisar",
+        "approved": "Aprovat",
+        "suspended": "Suspès"
+      },
+      "loading": "Carregant negocis…",
+      "loadError": "No s'han pogut carregar els negocis",
+      "loadErrorDescription": "Torna-ho a provar d'aquí a un moment.",
+      "emptyTitle": "No hi ha negocis amb aquest filtre",
+      "tableCaption": "Negocis i el seu estat de revisió",
+      "nameHeader": "Negoci",
+      "cifHeader": "CIF",
+      "categoryHeader": "Categoria",
+      "placeHeader": "Municipi",
+      "titularHeader": "Persona titular",
+      "reviewHeader": "Revisió",
+      "planHeader": "Subscripció",
+      "createdHeader": "Alta",
+      "planActive": "Activa: {plan}",
+      "planNone": "Sense tarifa",
+      "inactive": "Inactiva",
+      "previous": "Anterior",
+      "next": "Següent",
+      "count": "{count, plural, one {# negoci} other {# negocis}}",
+      "approve": "Aprova",
+      "approveAria": "Aprova el negoci {name}",
+      "suspend": "Suspèn",
+      "suspendAria": "Suspèn el negoci {name}",
+      "approveTitle": "Aprovar {name}?",
+      "approveDescription": "El negoci queda aprovat. Si estava suspès, recupera la fitxa pública, la marca i la possibilitat de publicar.",
+      "suspendTitle": "Suspendre {name}?",
+      "suspendDescription": "El negoci deixarà d'estar actiu: la seva fitxa pública dona 404, no pot publicar amb la seva marca i els seus plans perden la marca als llistats. S'avisa per correu la persona titular amb el motiu.",
+      "reasonLabel": "Motiu (obligatori)",
+      "reasonRequired": "Escriu el motiu de la suspensió.",
+      "reviewError": "No s'ha pogut canviar la revisió del negoci."
+    },
+    "cobros": {
+      "heading": "Cobraments",
+      "intro": "Cobraments de subscripcions ja pagats, amb les dades fiscals de cada negoci. Popyplan no genera les factures: s'emeten fora i aquí s'adjunta el número i el PDF.",
+      "noAccessDescription": "Els cobraments amb dades fiscals només els veu el superadmin.",
+      "invoicedFilter": "Factura",
+      "invoicedAll": "Tots",
+      "invoicedFalse": "Sense factura",
+      "invoicedTrue": "Facturats",
+      "export": "Exporta el CSV",
+      "exporting": "Exportant…",
+      "exportError": "No s'ha pogut exportar el CSV.",
+      "loading": "Carregant cobraments…",
+      "loadError": "No s'han pogut carregar els cobraments",
+      "loadErrorDescription": "Torna-ho a provar d'aquí a un moment.",
+      "emptyTitle": "No hi ha cobraments amb aquest filtre",
+      "tableCaption": "Cobraments pagats amb dades fiscals i factura",
+      "dateHeader": "Data i comanda",
+      "businessHeader": "Negoci",
+      "fiscalHeader": "Dades fiscals",
+      "conceptHeader": "Concepte",
+      "amountsHeader": "Import",
+      "invoiceHeader": "Factura",
+      "fiscalMissing": "Sense dades fiscals",
+      "invoicedBadge": "Facturat",
+      "notInvoicedBadge": "Sense factura",
+      "attach": "Adjunta la factura",
+      "attachAria": "Adjunta la factura de la comanda {order}",
+      "replace": "Substitueix la factura",
+      "replaceAria": "Substitueix la factura de la comanda {order}",
+      "invoiceDialogTitle": "Factura de la comanda {order}",
+      "invoiceIntro": "Escriu el número de la factura que has emès i adjunta el PDF (màxim 5 MB).",
+      "invoiceReplaceNote": "Ja hi ha una factura: la nova la substitueix.",
+      "invoiceNumber": "Número de factura",
+      "invoiceFile": "Factura en PDF",
+      "fileMissing": "Tria el PDF de la factura.",
+      "fileNotPdf": "El fitxer ha de ser un PDF.",
+      "fileTooBig": "El PDF pesa més de 5 MB.",
+      "invoiceSave": "Desa la factura",
+      "invoiceSaving": "Desant…",
+      "invoiceError": "No s'ha pogut adjuntar la factura.",
+      "cancel": "Cancel·la"
     }
   },
   "paraguas": {

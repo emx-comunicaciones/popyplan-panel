@@ -905,6 +905,27 @@ export const BUSINESSES = {
 } as const;
 
 /**
+ * Plataforma, negocios y cobros (`NEGOCIOS.md` §6.5 y `SUSCRIPCIONES.md`).
+ * `NEGOCIOS` (`superadmin`/`moderator`/`verifier`): `GET ?review=&q=&page=`
+ * **paginado** (50 por página, aunque el esquema diga array) y `POST
+ * {id}/review/ {status, reason?}` (`reason` obligatorio al suspender, 400 si
+ * falta). `COBROS` (solo `superadmin`): `GET ?invoiced=true|false` lista
+ * **plana** de cobros pagados con los datos fiscales del negocio; `export/`
+ * el mismo filtro en CSV (`;`, BOM) para la gestoría; `POST {id}/invoice/`
+ * multipart `number` + `file` (PDF, máx. 5 MB) adjunta la factura.
+ */
+export const PLATAFORMA_NEGOCIOS = {
+  LIST: "/api/panel/plataforma/negocios/",
+  REVIEW: (orgId: number | string) => `/api/panel/plataforma/negocios/${orgId}/review/`,
+} as const;
+
+export const PLATAFORMA_COBROS = {
+  LIST: "/api/panel/plataforma/cobros/",
+  EXPORT: "/api/panel/plataforma/cobros/export/",
+  INVOICE: (chargeId: number | string) => `/api/panel/plataforma/cobros/${chargeId}/invoice/`,
+} as const;
+
+/**
  * `GET /api/panel/negocio/{org_id}/stats/?from&to&group_by=day|week|month`
  * y su `export/` (CSV). Solo negocios; las cifras, agregadas.
  */

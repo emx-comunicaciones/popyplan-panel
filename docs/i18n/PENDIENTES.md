@@ -240,3 +240,15 @@ español, y no se toca en esta ronda):
 - `entidad.reporteDetalle.confirmIrreversible*` (confirmar una resolución
   irreversible de un reporte): eu/ca de borrador, pendientes de revisión
   nativa.
+
+## Negocios, tanda 2 (2026-12-09)
+
+- Claves nuevas escritas en `es`/`en` y traducidas a `eu`/`ca` de forma
+  asistida: `auth.register.*`, `auth.login.register*`, `pages.registro`,
+  `enums.businessRole.*`, `negocio.{transfer,trial,suspended,fiscal,cobros}.*`,
+  `negocio.alta.{trial*,chooseNow}`, `cuenta.suscripcion.status.trial*`,
+  `plataforma.{negocios,cobros}.*`, `menu.plataforma.{negocios,cobros}` y
+  `help.plataforma.{negocios,cobros}`. **Pendientes de revisión nativa.** Dudas:
+  los plurales de `eu` repiten «# egun» en `one` y `other` (el test exige la
+  misma palabra tras el numeral), y las etiquetas de rol «Argitaratzailea» /
+  «Publicador» conviene alinearlas con las de la app.

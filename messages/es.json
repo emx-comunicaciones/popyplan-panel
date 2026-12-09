@@ -181,7 +181,9 @@
       "suscripciones": "Suscripciones",
       "nomencladores": "Nomencladores",
       "buscaDelTesoro": "Búsqueda del tesoro",
-      "comercial": "Comercial"
+      "comercial": "Comercial",
+      "negocios": "Negocios",
+      "cobros": "Cobros"
     },
     "negocio": {
       "navLabel": "Secciones del área de negocio",
@@ -445,6 +447,12 @@
       },
       "comercialConfiguracion": {
         "title": "Configuración"
+      },
+      "negocios": {
+        "title": "Negocios"
+      },
+      "cobros": {
+        "title": "Cobros"
       }
     },
     "negocio": {
@@ -3082,6 +3090,44 @@
           "plataforma.comercialPipeline"
         ],
         "audience": "Solo dirección comercial y administración."
+      },
+      "negocios": {
+        "title": "Negocios",
+        "summary": "Revisión de los negocios dados de alta: aprobar o suspender.",
+        "details": "La lista paginada de negocios, con filtro por estado de revisión y búsqueda por nombre o CIF. Un negocio nuevo funciona desde el primer momento (por revisar): la revisión es a posteriori. Aprobar deja el negocio como está; suspender le quita la ficha pública, la marca y la posibilidad de publicar, y exige un motivo que se envía por correo a la persona titular y queda en la auditoría.",
+        "actions": [
+          "Filtrar por estado de revisión y buscar por nombre o CIF",
+          "Aprobar un negocio",
+          "Suspender un negocio con su motivo"
+        ],
+        "tips": [
+          "Suspender siempre lleva motivo: es lo que lee la persona titular.",
+          "Aprobar a un negocio suspendido le devuelve todo lo que tenía."
+        ],
+        "related": [
+          "plataforma.entidades",
+          "plataforma.reportes"
+        ],
+        "audience": "Superadmin, moderación y verificación."
+      },
+      "cobros": {
+        "title": "Cobros",
+        "summary": "Cobros de suscripciones por facturar: datos fiscales, CSV y facturas.",
+        "details": "Cobros de suscripciones ya pagados, con los datos fiscales del negocio y su base, IVA y total. Popyplan no genera las facturas: se emiten fuera, y aquí se adjunta el número y el PDF de cada una para que el negocio la descargue en su panel. El CSV exporta el mismo filtro para la gestoría.",
+        "actions": [
+          "Filtrar por facturados o sin factura",
+          "Exportar el CSV para la gestoría",
+          "Adjuntar o sustituir la factura de un cobro"
+        ],
+        "tips": [
+          "Filtra por «Sin factura» para ver lo que falta por emitir.",
+          "Si te equivocas de PDF, adjunta otro: sustituye al anterior."
+        ],
+        "related": [
+          "plataforma.negocios",
+          "plataforma.suscripciones"
+        ],
+        "audience": "Solo el superadmin."
       }
     },
     "negocio": {
@@ -4382,6 +4428,91 @@
     },
     "userSearch": {
       "error": "No se pudo buscar cuentas."
+    },
+    "negocios": {
+      "heading": "Negocios",
+      "intro": "Un negocio nuevo funciona desde el primer momento; la revisión es a posteriori. Aquí se aprueba o se suspende.",
+      "noAccessDescription": "La revisión de negocios es de superadmin, moderación y verificación.",
+      "reviewFilter": "Revisión",
+      "reviewAll": "Todas",
+      "searchLabel": "Buscar por nombre o CIF",
+      "review": {
+        "pending": "Por revisar",
+        "approved": "Aprobado",
+        "suspended": "Suspendido"
+      },
+      "loading": "Cargando negocios…",
+      "loadError": "No se pudieron cargar los negocios",
+      "loadErrorDescription": "Inténtalo de nuevo en un momento.",
+      "emptyTitle": "No hay negocios con ese filtro",
+      "tableCaption": "Negocios y su estado de revisión",
+      "nameHeader": "Negocio",
+      "cifHeader": "CIF",
+      "categoryHeader": "Categoría",
+      "placeHeader": "Municipio",
+      "titularHeader": "Persona titular",
+      "reviewHeader": "Revisión",
+      "planHeader": "Suscripción",
+      "createdHeader": "Alta",
+      "planActive": "Activa: {plan}",
+      "planNone": "Sin tarifa",
+      "inactive": "Inactiva",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "count": "{count, plural, one {# negocio} other {# negocios}}",
+      "approve": "Aprobar",
+      "approveAria": "Aprobar el negocio {name}",
+      "suspend": "Suspender",
+      "suspendAria": "Suspender el negocio {name}",
+      "approveTitle": "¿Aprobar {name}?",
+      "approveDescription": "El negocio queda aprobado. Si estaba suspendido, recupera su ficha pública, su marca y la posibilidad de publicar.",
+      "suspendTitle": "¿Suspender {name}?",
+      "suspendDescription": "El negocio dejará de estar activo: su ficha pública da 404, no puede publicar con su marca y sus planes pierden la marca en los listados. Se avisa por correo a la persona titular con el motivo.",
+      "reasonLabel": "Motivo (obligatorio)",
+      "reasonRequired": "Escribe el motivo de la suspensión.",
+      "reviewError": "No se pudo cambiar la revisión del negocio."
+    },
+    "cobros": {
+      "heading": "Cobros",
+      "intro": "Cobros de suscripciones ya pagados, con los datos fiscales de cada negocio. Popyplan no genera las facturas: se emiten fuera y aquí se adjunta el número y el PDF.",
+      "noAccessDescription": "Los cobros con datos fiscales solo los ve el superadmin.",
+      "invoicedFilter": "Factura",
+      "invoicedAll": "Todos",
+      "invoicedFalse": "Sin factura",
+      "invoicedTrue": "Facturados",
+      "export": "Exportar CSV",
+      "exporting": "Exportando…",
+      "exportError": "No se pudo exportar el CSV.",
+      "loading": "Cargando cobros…",
+      "loadError": "No se pudieron cargar los cobros",
+      "loadErrorDescription": "Inténtalo de nuevo en un momento.",
+      "emptyTitle": "No hay cobros con ese filtro",
+      "tableCaption": "Cobros pagados con datos fiscales y factura",
+      "dateHeader": "Fecha y pedido",
+      "businessHeader": "Negocio",
+      "fiscalHeader": "Datos fiscales",
+      "conceptHeader": "Concepto",
+      "amountsHeader": "Importe",
+      "invoiceHeader": "Factura",
+      "fiscalMissing": "Sin datos fiscales",
+      "invoicedBadge": "Facturado",
+      "notInvoicedBadge": "Sin factura",
+      "attach": "Adjuntar factura",
+      "attachAria": "Adjuntar la factura del pedido {order}",
+      "replace": "Sustituir factura",
+      "replaceAria": "Sustituir la factura del pedido {order}",
+      "invoiceDialogTitle": "Factura del pedido {order}",
+      "invoiceIntro": "Escribe el número de la factura que has emitido y adjunta el PDF (máximo 5 MB).",
+      "invoiceReplaceNote": "Ya hay una factura: la nueva la sustituye.",
+      "invoiceNumber": "Número de factura",
+      "invoiceFile": "Factura en PDF",
+      "fileMissing": "Elige el PDF de la factura.",
+      "fileNotPdf": "El fichero tiene que ser un PDF.",
+      "fileTooBig": "El PDF pesa más de 5 MB.",
+      "invoiceSave": "Guardar factura",
+      "invoiceSaving": "Guardando…",
+      "invoiceError": "No se pudo adjuntar la factura.",
+      "cancel": "Cancelar"
     }
   },
   "paraguas": {

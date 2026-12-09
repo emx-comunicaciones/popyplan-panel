@@ -356,6 +356,33 @@ entidades normales, `/elegir-entidad`.
   desglose del dashboard, nunca lo combina. `Content-Disposition` llega
   porque el backend declara `CORS_EXPOSE_HEADERS`.
 
+- **Negocios (tanda 2, `docs/NEGOCIOS.md` §5-§6 del backend)**: el área
+  `/entidad/[slug]` de un negocio usa `negocioMenuFor`. Roles del equipo:
+  solo `moderador` («Administrador»), `dinamizador` («Publicador») y
+  `analista` («Solo estadísticas») con `BUSINESS_ROLE_LABEL_KEYS`
+  (`lib/i18n/enumLabels.ts`); `referente`/`voluntario`/`titular` los rechaza
+  el backend (400). `Equipo` con `business` no usa el buscador de personas
+  (cerrado a negocios: 403) y no deja quitar a la persona titular. La
+  titularidad solo cambia por el traspaso
+  (`hooks/useBusinessTransfer.ts`, `TransferirTitularidad`: casilla +
+  diálogo con las consecuencias; el traspaso `team_role: 'titular'` no sale
+  en «Invitaciones pendientes»). Suscripción: `trial_ends_at` de
+  `/memberships/me/` da la cuenta atrás (`lib/memberships/trial.ts`; el
+  panel nunca fija los días de prueba, que son del backend); en prueba no se
+  gestiona nada pero se puede suscribir. Datos fiscales
+  (`PATCH businesses/mine`) y cobros con factura (`/memberships/charges/`,
+  lista plana; sin factura, «La factura estará disponible aquí»). Un negocio
+  `suspended` (`business_review`, solo lo lee la persona titular por
+  `businesses/mine`) enseña su aviso en vez del de suscripción y no ofrece
+  publicar. Plataforma: `/plataforma/negocios` (superadmin/moderator/
+  verifier, lista **paginada** aunque el esquema diga array; suspender
+  exige motivo) y `/plataforma/cobros` (solo superadmin, CSV + número y PDF
+  de factura). Registro público en `/registro` (`hooks/useRegistration.ts`):
+  la verificación del correo es un **código de 6 dígitos**, no un enlace.
+- `npm run gen:types` resuelve `../popyplan/docs/schema.yaml` desde la raíz
+  del checkout principal; desde un worktree pasa la ruta del esquema a
+  `openapi-typescript` a mano.
+
 ## Deuda conocida (no son bugs)
 
 - Refresco sin caché compartida entre runtimes/instancias (ver sesión);

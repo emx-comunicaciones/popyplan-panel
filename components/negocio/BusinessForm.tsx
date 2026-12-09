@@ -27,7 +27,7 @@ export const BUSINESS_CATEGORIES: readonly BusinessCategory[] = [
   "other",
 ];
 
-const CATEGORY_KEYS: Record<BusinessCategory, string> = {
+export const CATEGORY_KEYS: Record<BusinessCategory, string> = {
   sports: "negocio.categories.sports",
   leisure: "negocio.categories.leisure",
   culture: "negocio.categories.culture",
