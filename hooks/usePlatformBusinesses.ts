@@ -5,7 +5,8 @@
  * `GET /api/panel/plataforma/negocios/?review=&q=&page=` y
  * `POST .../negocios/{id}/review/ {status, reason?}` (`superadmin`,
  * `moderator`, `verifier`). El esquema declara la lista como array, pero la
- * vista **pagina** (50 por página): se acepta cualquiera de las dos formas.
+ * vista **pagina** de verdad (50 por página, `{count, next, previous,
+ * results}`): el esquema generado ya lo declara así.
  * Suspender exige `reason` (400 del backend si falta); aprobar no.
  */
 import { useMutation, useQuery, useQueryClient, type UseMutationResult, type UseQueryResult } from "@tanstack/react-query";
@@ -47,11 +48,6 @@ export interface PlatformBusinessesFilters {
 
 const KEY = "platform-businesses";
 
-function normalize(data: PlatformBusinessPage | PlatformBusiness[]): PlatformBusinessPage {
-  if (Array.isArray(data)) return { count: data.length, next: null, previous: null, results: data };
-  return { ...data, results: data.results ?? [] };
-}
-
 export function usePlatformBusinesses(
   filters: PlatformBusinessesFilters = {},
 ): UseQueryResult<PlatformBusinessPage, PlatformBusinessesError> {
@@ -65,10 +61,7 @@ export function usePlatformBusinesses(
     queryKey: [KEY, query],
     queryFn: async () => {
       try {
-        const data = await apiFetch<PlatformBusinessPage | PlatformBusiness[]>(
-          query ? `${PLATAFORMA_NEGOCIOS.LIST}?${query}` : PLATAFORMA_NEGOCIOS.LIST,
-        );
-        return normalize(data);
+        return await apiFetch<PlatformBusinessPage>(query ? `${PLATAFORMA_NEGOCIOS.LIST}?${query}` : PLATAFORMA_NEGOCIOS.LIST);
       } catch (error) {
         throw toError(error, "No se pudieron cargar los negocios.");
       }

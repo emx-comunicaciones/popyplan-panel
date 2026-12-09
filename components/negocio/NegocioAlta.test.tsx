@@ -45,6 +45,30 @@ describe("NegocioAlta", () => {
     expect(screen.queryByText(/30 días|un mes de prueba/i)).not.toBeInTheDocument();
   });
 
+  it("con trial_days en los planes, el aviso cita los días que manda el backend", async () => {
+    apiFetchMock.mockImplementation(async (path: string) => {
+      if (path === "/api/memberships/plans/") return PLANS.map((plan) => ({ ...plan, trial_days: 14 }));
+      if (path === "/api/memberships/me/")
+        return { plan: "none", status: "none", current_period_end: null, cancel_at_period_end: false, exempt: false, enforced: true, can_create_events: false, can_own_community: true, business: null };
+      return { count: 0, next: null, previous: null, results: [] };
+    });
+    render(<NegocioAlta />);
+    expect(await screen.findByText("Empiezas con 14 días de prueba gratuita")).toBeInTheDocument();
+    expect(screen.getByText(/durante 14 días y sin tarjeta/)).toBeInTheDocument();
+  });
+
+  it("con trial_days 0 no promete prueba y pide elegir tarifa", async () => {
+    apiFetchMock.mockImplementation(async (path: string) => {
+      if (path === "/api/memberships/plans/") return PLANS.map((plan) => ({ ...plan, trial_days: 0 }));
+      if (path === "/api/memberships/me/")
+        return { plan: "none", status: "none", current_period_end: null, cancel_at_period_end: false, exempt: false, enforced: true, can_create_events: false, can_own_community: true, business: null };
+      return { count: 0, next: null, previous: null, results: [] };
+    });
+    render(<NegocioAlta />);
+    expect(await screen.findByText("Elige una tarifa para publicar")).toBeInTheDocument();
+    expect(screen.queryByText(/prueba gratuita/i)).not.toBeInTheDocument();
+  });
+
   it("si /plans/ falla, el precio de «desde» sale del respaldo", async () => {
     apiFetchMock.mockImplementation(async (path: string) => {
       if (path === "/api/memberships/plans/") throw new Error("caído");

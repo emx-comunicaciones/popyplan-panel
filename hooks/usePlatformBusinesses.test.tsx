@@ -34,21 +34,13 @@ describe("usePlatformBusinesses", () => {
     expect(result.current.data?.count).toBe(1);
   });
 
-  it("sin filtros no manda query; un array plano (como declara el esquema) se normaliza a página", async () => {
-    apiFetchMock.mockResolvedValue([{ id: 1 }, { id: 2 }]);
+  it("sin filtros no manda query", async () => {
+    apiFetchMock.mockResolvedValue({ count: 2, next: null, previous: null, results: [{ id: 1 }, { id: 2 }] });
     const { wrapper } = setup();
     const { result } = renderHook(() => usePlatformBusinesses(), { wrapper });
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(apiFetchMock).toHaveBeenCalledWith(PLATAFORMA_NEGOCIOS.LIST);
     expect(result.current.data).toEqual({ count: 2, next: null, previous: null, results: [{ id: 1 }, { id: 2 }] });
-  });
-
-  it("una página sin results se normaliza a vacía", async () => {
-    apiFetchMock.mockResolvedValue({ count: 0, next: null, previous: null });
-    const { wrapper } = setup();
-    const { result } = renderHook(() => usePlatformBusinesses({ page: 1 }), { wrapper });
-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    expect(result.current.data?.results).toEqual([]);
   });
 
   it("traduce 403, 400 y un fallo cualquiera", async () => {

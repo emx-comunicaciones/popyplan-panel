@@ -6277,7 +6277,11 @@
       "trialPrice": "After that, plans start at {price} a month, VAT included.",
       "trialRemaining": "{count, plural, one {# day left} other {# days left}} of free trial, until {date}. No card needed.",
       "trialLastDay": "Your free trial ends today ({date}).",
-      "chooseNow": "Choose a plan now"
+      "chooseNow": "Choose a plan now",
+      "trialTitleDays": "You start with a free trial of {days, plural, one {# day} other {# days}}",
+      "trialBodyDays": "Once your business is registered you can use it right away, {days, plural, one {for # day} other {for # days}} and with no card. The trial is granted only once per tax ID and per person; if you have already had it, you will need to choose a plan to start publishing.",
+      "noTrialTitle": "Choose a plan to publish",
+      "noTrialBody": "There is no trial period right now: once your business is registered you will choose a plan and pay by card to start publishing."
     },
     "form": {
       "name": "Business name",

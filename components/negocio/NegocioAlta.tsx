@@ -10,7 +10,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { useCreateBusiness } from "@/hooks/useBusiness";
 import { useMembershipMe, useMembershipPlans } from "@/hooks/useMemberships";
-import { FALLBACK_PLANS, formatPlanPrice } from "@/lib/memberships/plans";
+import { FALLBACK_PLANS, formatPlanPrice, trialDaysOf } from "@/lib/memberships/plans";
 import { isTrialing, trialDaysLeft } from "@/lib/memberships/trial";
 
 /**
@@ -55,12 +55,27 @@ export function NegocioAlta() {
 
   if (!business) {
     const priced = plans.data && plans.data.length > 0 ? plans.data : FALLBACK_PLANS;
+    // Los días de prueba los manda el backend; sin dato (backend anterior) el texto no cita cifra.
+    const trialAnnounced = trialDaysOf(plans.data);
     const cheapest = priced.reduce((min, plan) => (plan.price_cents < min.price_cents ? plan : min), priced[0]);
     return (
       <Card title={t("step1Title")}>
         <div className="mb-3 rounded-md bg-primary-100/50 p-3">
-          <p className="text-[15px] font-medium text-text-base">{t("trialTitle")}</p>
-          <p className="mt-1 text-[15px] text-text-base">{t("trialBody")}</p>
+          {trialAnnounced === 0 ? (
+            <>
+              <p className="text-[15px] font-medium text-text-base">{t("noTrialTitle")}</p>
+              <p className="mt-1 text-[15px] text-text-base">{t("noTrialBody")}</p>
+            </>
+          ) : (
+            <>
+              <p className="text-[15px] font-medium text-text-base">
+                {trialAnnounced === null ? t("trialTitle") : t("trialTitleDays", { days: trialAnnounced })}
+              </p>
+              <p className="mt-1 text-[15px] text-text-base">
+                {trialAnnounced === null ? t("trialBody") : t("trialBodyDays", { days: trialAnnounced })}
+              </p>
+            </>
+          )}
           <p className="mt-1 text-sm text-text-secondary">
             {t("trialPrice", { price: formatPlanPrice(cheapest.price_cents, cheapest.currency, locale) })}
           </p>

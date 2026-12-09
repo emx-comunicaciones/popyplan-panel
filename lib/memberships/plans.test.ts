@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { MembershipMe } from "@/lib/api/types";
+import type { MembershipMe, MembershipPlan } from "@/lib/api/types";
 
 import {
   checkoutReturnUrls,
@@ -8,6 +8,7 @@ import {
   hasActiveSubscription,
   parsePlanParam,
   planIncludesCommunities,
+  trialDaysOf,
 } from "./plans";
 
 const me = (over: Partial<MembershipMe>): MembershipMe => ({
@@ -55,5 +56,20 @@ describe("plans", () => {
     expect(planIncludesCommunities("business_plus")).toBe(true);
     expect(planIncludesCommunities("business")).toBe(false);
     expect(planIncludesCommunities(null)).toBe(false);
+  });
+});
+
+describe("trialDaysOf", () => {
+  const plan = (trial_days?: number): MembershipPlan => ({ code: "business", price_cents: 1, currency: "eur", interval: "month", tax_included: true, includes: [], trial_days });
+
+  it("lee los días que anuncia el backend", () => {
+    expect(trialDaysOf([plan(30), plan(30)])).toBe(30);
+    expect(trialDaysOf([plan(0)])).toBe(0);
+  });
+
+  it("sin dato (backend anterior, sin planes o lista ausente) es null", () => {
+    expect(trialDaysOf([plan()])).toBeNull();
+    expect(trialDaysOf([])).toBeNull();
+    expect(trialDaysOf(undefined)).toBeNull();
   });
 });

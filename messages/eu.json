@@ -6277,7 +6277,11 @@
       "trialPrice": "Ondoren, tarifak {price} hilean hasten dira, BEZ barne.",
       "trialRemaining": "{count, plural, one {# egun} other {# egun}} geratzen zaizkizu doako probaldian, {date} arte. Ez da txartelik behar.",
       "trialLastDay": "Zure doako proba gaur amaitzen da ({date}).",
-      "chooseNow": "Aukeratu tarifa orain"
+      "chooseNow": "Aukeratu tarifa orain",
+      "trialTitleDays": "{days, plural, one {# egun} other {# egun}}-ko doako probarekin hasten zara",
+      "trialBodyDays": "Negozioa alta ematen duzunean, lehen unetik erabili ahal izango duzu, {days, plural, one {# egun} other {# egun}}-z eta txartelik gabe. Proba IFZ bakoitzeko eta pertsona bakoitzeko behin bakarrik ematen da; lehendik baliatu baduzu, tarifa bat aukeratu beharko duzu argitaratzen hasteko.",
+      "noTrialTitle": "Aukeratu tarifa bat argitaratzeko",
+      "noTrialBody": "Une honetan ez dago proba-aldirik: negozioa alta eman ondoren tarifa bat aukeratu eta txartelez ordainduko duzu argitaratzen hasteko."
     },
     "form": {
       "name": "Negozioaren izena",

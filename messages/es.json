@@ -6277,7 +6277,11 @@
       "trialPrice": "Después, las tarifas empiezan en {price} al mes, IVA incluido.",
       "trialRemaining": "{count, plural, one {Te queda # día} other {Te quedan # días}} de prueba gratuita, hasta el {date}. No hace falta tarjeta.",
       "trialLastDay": "Tu prueba gratuita termina hoy ({date}).",
-      "chooseNow": "Elegir tarifa ahora"
+      "chooseNow": "Elegir tarifa ahora",
+      "trialTitleDays": "Empiezas con {days, plural, one {# día} other {# días}} de prueba gratuita",
+      "trialBodyDays": "Al dar de alta tu negocio podrás usarlo desde el primer momento, {days, plural, one {durante # día} other {durante # días}} y sin tarjeta. La prueba se concede una sola vez por CIF y por persona; si ya la disfrutaste, tendrás que elegir tarifa para empezar a publicar.",
+      "noTrialTitle": "Elige una tarifa para publicar",
+      "noTrialBody": "Ahora mismo no hay periodo de prueba: tras dar de alta tu negocio elegirás tarifa y pagarás con tarjeta para empezar a publicar."
     },
     "form": {
       "name": "Nombre del negocio",

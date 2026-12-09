@@ -6277,7 +6277,11 @@
       "trialPrice": "Després, les tarifes comencen en {price} al mes, IVA inclòs.",
       "trialRemaining": "{count, plural, one {Et queda # dia} other {Et queden # dies}} de prova gratuïta, fins al {date}. No cal targeta.",
       "trialLastDay": "La teva prova gratuïta acaba avui ({date}).",
-      "chooseNow": "Triar tarifa ara"
+      "chooseNow": "Triar tarifa ara",
+      "trialTitleDays": "Comences amb {days, plural, one {# dia} other {# dies}} de prova gratuïta",
+      "trialBodyDays": "Quan hagis donat d'alta el negoci podràs fer-lo servir des del primer moment, {days, plural, one {durant # dia} other {durant # dies}} i sense targeta. La prova es concedeix una sola vegada per CIF i per persona; si ja l'has gaudit, hauràs de triar tarifa per començar a publicar.",
+      "noTrialTitle": "Tria una tarifa per publicar",
+      "noTrialBody": "Ara mateix no hi ha període de prova: després de donar d'alta el negoci triaràs tarifa i pagaràs amb targeta per començar a publicar."
     },
     "form": {
       "name": "Nom del negoci",

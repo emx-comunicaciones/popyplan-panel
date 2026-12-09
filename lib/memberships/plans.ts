@@ -62,3 +62,14 @@ export function checkoutReturnUrls(origin: string) {
     cancel_url: `${origin}/cuenta/suscripcion`,
   };
 }
+
+/**
+ * Días de prueba que anuncia el backend (`trial_days` de cada plan de
+ * `GET /memberships/plans/`, `MEMBERSHIP_TRIAL_DAYS`): el panel nunca los fija.
+ * `null` si el backend no los manda (versión anterior) o la llamada falló; `0`
+ * si la prueba está apagada.
+ */
+export function trialDaysOf(plans: readonly MembershipPlan[] | undefined): number | null {
+  const values = (plans ?? []).map((plan) => plan.trial_days).filter((days): days is number => typeof days === "number");
+  return values.length > 0 ? Math.max(...values) : null;
+}
