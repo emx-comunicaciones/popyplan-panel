@@ -1662,6 +1662,12 @@ export interface MembershipMe {
   last_charge_failed?: boolean;
   /** `null` si la persona no es titular de ningún negocio. */
   business?: MembershipBusiness | null;
+  /**
+   * Fin del mes de prueba (`status: 'trialing'`, `MEMBERSHIP_TRIAL_DAYS`
+   * del backend), o `null` si no hay prueba en curso. Un backend anterior
+   * no manda el campo.
+   */
+  trial_ends_at?: string | null;
 }
 
 /** Cuerpo de `POST /checkout/`: formulario que hay que enviar por POST al TPV de Redsys. */
@@ -1700,7 +1706,53 @@ export interface BusinessWriteFields {
   logo?: File | null;
   primary_color?: string;
   secondary_color?: string;
+  /** Datos fiscales (`NEGOCIOS.md` §6.7): para la factura que emite la plataforma. */
+  legal_name?: string;
+  billing_address?: string;
+  billing_postal_code?: string;
+  billing_city?: string;
+  billing_email?: string;
 }
+
+export type BusinessReview = components["schemas"]["BusinessReviewEnum"];
+
+/** Un cobro pagado de la suscripción (`GET /api/memberships/charges/`, lista plana). */
+export type MembershipCharge = components["schemas"]["MembershipCharge"];
+
+/** Datos fiscales del negocio cobrado (`PlatformCharge.business`). */
+export type PlatformChargeBusiness = components["schemas"]["PlatformChargeBusiness"];
+
+/** `GET /api/panel/plataforma/cobros/` (lista plana, solo `superadmin`). */
+export type PlatformCharge = components["schemas"]["PlatformCharge"];
+
+/**
+ * Fila de `GET /api/panel/plataforma/negocios/`. `titular` sale como objeto
+ * libre en el esquema; el backend manda `{id, public_name}` o `null`.
+ */
+export type PlatformBusiness = Omit<components["schemas"]["PlatformBusiness"], "titular"> & {
+  titular: { id: number; public_name: string } | null;
+};
+
+/**
+ * El esquema declara la lista de negocios como array, pero la vista pagina
+ * (`PageNumberPagination`, 50 por página): se trata como paginada.
+ */
+export interface PlatformBusinessPage {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: PlatformBusiness[];
+}
+
+/** Traspaso de titularidad pendiente: una invitación con `team_role: 'titular'`. */
+export type BusinessTransfer = EntityInvitation;
+
+/**
+ * Registro de una cuenta (`POST /api/auth/registration/`, público). La
+ * respuesta lleva `key` (token heredado) y `user`; el panel no la usa para
+ * entrar: tras verificar el correo la persona inicia sesión como siempre.
+ */
+export type RegisterRequest = components["schemas"]["CustomRegisterRequest"];
 
 /** `GET /api/panel/negocio/{org_id}/stats/` (`panel/services/negocio.py`). */
 export type NegocioStats = components["schemas"]["NegocioStats"];

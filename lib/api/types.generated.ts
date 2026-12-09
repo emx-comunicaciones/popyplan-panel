@@ -582,6 +582,34 @@ export interface paths {
         patch: operations["businesses_mine_partial_update"];
         trace?: never;
     };
+    "/api/businesses/mine/transfer/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `GET/POST/DELETE /api/businesses/mine/transfer/` — traspaso de la
+         *     titularidad (2026-12-09, A4): ver, pedir o revocar el traspaso pendiente.
+         */
+        get: operations["businesses_mine_transfer_retrieve"];
+        put?: never;
+        /**
+         * @description `GET/POST/DELETE /api/businesses/mine/transfer/` — traspaso de la
+         *     titularidad (2026-12-09, A4): ver, pedir o revocar el traspaso pendiente.
+         */
+        post: operations["businesses_mine_transfer_create"];
+        /**
+         * @description `GET/POST/DELETE /api/businesses/mine/transfer/` — traspaso de la
+         *     titularidad (2026-12-09, A4): ver, pedir o revocar el traspaso pendiente.
+         */
+        delete: operations["businesses_mine_transfer_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/catalogs/hobbies/": {
         parameters: {
             query?: never;
@@ -4232,6 +4260,44 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/memberships/charges/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET /api/memberships/charges/` — mis cobros pagados. */
+        get: operations["memberships_charges_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/memberships/charges/{charge_id}/invoice/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `GET /api/memberships/charges/{id}/invoice/` — el PDF de la factura,
+         *     solo para quien pagó el cobro; 404 para cualquier otra cuenta o si aún no
+         *     tiene factura. Nunca por `/media/memberships/` (nginx `internal`).
+         */
+        get: operations["memberships_charges_invoice_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/memberships/checkout/": {
         parameters: {
             query?: never;
@@ -5163,17 +5229,20 @@ export interface paths {
         /**
          * @description Referencias persona-referente: `titular`/`moderador`.
          *     `POST {user, referent_user}` asigna; `DELETE ?user_id=` la quita.
+         *     Un negocio no tiene personas atendidas ni referentes: 403.
          */
         get: operations["organizations_references_list"];
         put?: never;
         /**
          * @description Referencias persona-referente: `titular`/`moderador`.
          *     `POST {user, referent_user}` asigna; `DELETE ?user_id=` la quita.
+         *     Un negocio no tiene personas atendidas ni referentes: 403.
          */
         post: operations["organizations_references_create"];
         /**
          * @description Referencias persona-referente: `titular`/`moderador`.
          *     `POST {user, referent_user}` asigna; `DELETE ?user_id=` la quita.
+         *     Un negocio no tiene personas atendidas ni referentes: 403.
          */
         delete: operations["organizations_references_destroy"];
         options?: never;
@@ -5937,6 +6006,66 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/panel/plataforma/cobros/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `GET /api/panel/plataforma/cobros/?invoiced=true|false` — cobros pagados
+         *     con los datos fiscales del negocio, base, IVA y total.
+         */
+        get: operations["panel_plataforma_cobros_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panel/plataforma/cobros/{charge_id}/invoice/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description `POST /api/panel/plataforma/cobros/{id}/invoice/` — multipart con
+         *     `number` y `file` (PDF, máx. 5 MB): adjunta la factura emitida fuera.
+         */
+        post: operations["panel_plataforma_cobros_invoice_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panel/plataforma/cobros/export/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `GET /api/panel/plataforma/cobros/export/?invoiced=` — CSV para la
+         *     gestoría (`;`, UTF-8 con BOM).
+         */
+        get: operations["panel_plataforma_cobros_export_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/panel/plataforma/compare/": {
         parameters: {
             query?: never;
@@ -5995,6 +6124,40 @@ export interface paths {
         get: operations["panel_plataforma_metrics_retrieve"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panel/plataforma/negocios/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET /api/panel/plataforma/negocios/`. */
+        get: operations["panel_plataforma_negocios_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panel/plataforma/negocios/{org_id}/review/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST /api/panel/plataforma/negocios/{id}/review/`. */
+        post: operations["panel_plataforma_negocios_review_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -10191,6 +10354,21 @@ export interface components {
             readonly secondary_color: string;
             readonly active: boolean;
             readonly plan: string;
+            /** Revisión del negocio */
+            readonly business_review: components["schemas"]["BusinessReviewEnum"];
+            /** Razón social */
+            readonly legal_name: string;
+            /** Dirección de facturación */
+            readonly billing_address: string;
+            /** Código postal de facturación */
+            readonly billing_postal_code: string;
+            /** Población de facturación */
+            readonly billing_city: string;
+            /**
+             * Correo de facturación
+             * Format: email
+             */
+            readonly billing_email: string;
             /** Format: date-time */
             readonly created_at: string;
         };
@@ -10236,6 +10414,18 @@ export interface components {
             readonly secondary_color: string;
             readonly upcoming_events: unknown[];
         };
+        /**
+         * @description * `pending` - Pendiente de revisión
+         *     * `approved` - Aprobada
+         *     * `suspended` - Suspendido
+         * @enum {string}
+         */
+        BusinessReviewEnum: "pending" | "approved" | "suspended";
+        BusinessReviewInputRequest: {
+            status: components["schemas"]["StatusCbcEnum"];
+            /** @default  */
+            reason: string;
+        };
         /** @description Cuerpo de alta y de edición (en la edición, todo opcional y sin `cif`). */
         BusinessWriteRequest: {
             name: string;
@@ -10254,6 +10444,12 @@ export interface components {
             logo?: string | null;
             primary_color?: string;
             secondary_color?: string;
+            legal_name?: string;
+            billing_address?: string;
+            billing_postal_code?: string;
+            billing_city?: string;
+            /** Format: email */
+            billing_email?: string;
         };
         ByPlaceRow: {
             key: string;
@@ -10315,6 +10511,11 @@ export interface components {
          * @enum {string}
          */
         ChallengeTypeEnum: "answer" | "photo" | "location" | "social";
+        ChargeInvoiceInputRequest: {
+            number: string;
+            /** Format: binary */
+            file: string;
+        };
         /** @description Serializer para respuestas de error de chat */
         ChatErrorResponse: {
             /** @description Mensaje de error */
@@ -14548,6 +14749,22 @@ export interface components {
         MembershipChangePlanInputRequest: {
             plan: components["schemas"]["PendingPlanEnum"];
         };
+        /** @description Un cobro pagado, tal y como lo ve su titular (y la plataforma). */
+        MembershipCharge: {
+            id: number;
+            order: string;
+            plan: string;
+            kind: string;
+            amount_cents: number;
+            base_cents: number;
+            vat_cents: number;
+            /** Format: date-time */
+            processed_at: string | null;
+            invoice_number: string;
+            /** Format: date-time */
+            invoiced_at: string | null;
+            has_invoice: boolean;
+        };
         MembershipCheckout: {
             redsys: components["schemas"]["RedsysForm"];
             order: string;
@@ -14579,6 +14796,8 @@ export interface components {
             can_own_community: boolean;
             pending_plan: (components["schemas"]["PendingPlanEnum"] | components["schemas"]["NullEnum"]) | null;
             last_charge_failed: boolean;
+            /** Format: date-time */
+            trial_ends_at: string | null;
             business: components["schemas"]["MembershipBusiness"] | null;
         };
         /** @description Serializer para mensajes */
@@ -16366,6 +16585,12 @@ export interface components {
             logo?: string | null;
             primary_color?: string;
             secondary_color?: string;
+            legal_name?: string;
+            billing_address?: string;
+            billing_postal_code?: string;
+            billing_city?: string;
+            /** Format: email */
+            billing_email?: string;
         };
         /** @description Serializer para salas de chat - Solo campos seguros */
         PatchedChatRoomRequest: {
@@ -17849,6 +18074,53 @@ export interface components {
             category: number;
             is_active?: boolean;
         };
+        PlatformBusiness: {
+            readonly id: number;
+            readonly slug: string;
+            /** Nombre */
+            readonly name: string;
+            readonly cif: string;
+            /** Categoría del negocio */
+            readonly business_category: components["schemas"]["BusinessCategoryEnum"];
+            readonly place: string | null;
+            /** Revisión del negocio */
+            readonly business_review: components["schemas"]["BusinessReviewEnum"];
+            readonly active: boolean;
+            readonly plan: string;
+            readonly titular: {
+                [key: string]: unknown;
+            } | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /** @description Un cobro pagado, tal y como lo ve su titular (y la plataforma). */
+        PlatformCharge: {
+            id: number;
+            order: string;
+            plan: string;
+            kind: string;
+            amount_cents: number;
+            base_cents: number;
+            vat_cents: number;
+            /** Format: date-time */
+            processed_at: string | null;
+            invoice_number: string;
+            /** Format: date-time */
+            invoiced_at: string | null;
+            has_invoice: boolean;
+            business: components["schemas"]["PlatformChargeBusiness"] | null;
+        };
+        /** @description Datos fiscales del negocio al que se cobra. */
+        PlatformChargeBusiness: {
+            id: number;
+            name: string;
+            cif: string;
+            legal_name: string;
+            billing_address: string;
+            billing_postal_code: string;
+            billing_city: string;
+            billing_email: string;
+        };
         /**
          * @description * `ios` - iOS
          *     * `android` - Android
@@ -18289,10 +18561,12 @@ export interface components {
          *     * `underage` - Menor de edad
          *     * `self_harm_risk` - Riesgo de autolesión
          *     * `drugs_sale` - Venta de drogas
+         *     * `impersonation` - Suplantación
+         *     * `commercial_use` - Uso comercial
          *     * `other` - Otro
          * @enum {string}
          */
-        ReasonEnum: "harassment" | "hate" | "spam" | "scam" | "underage" | "self_harm_risk" | "drugs_sale" | "other";
+        ReasonEnum: "harassment" | "hate" | "spam" | "scam" | "underage" | "self_harm_risk" | "drugs_sale" | "impersonation" | "commercial_use" | "other";
         /**
          * @description * `backup_code` - Código de Respaldo
          *     * `sms` - SMS
@@ -18799,6 +19073,13 @@ export interface components {
          * @enum {string}
          */
         StatusA0fEnum: "pending" | "in_review" | "resolved";
+        /**
+         * @description * `pending` - Pendiente de revisión
+         *     * `approved` - Aprobada
+         *     * `suspended` - Suspendido
+         * @enum {string}
+         */
+        StatusCbcEnum: "pending" | "approved" | "suspended";
         StepCompletion: {
             /** Format: uuid */
             readonly id: string;
@@ -19382,6 +19663,12 @@ export interface components {
         TrainingStreak: {
             days: number;
             weeks: number;
+        };
+        TransferInputRequest: {
+            /** Format: email */
+            email: string;
+            /** @default  */
+            display_name: string;
         };
         TreasureHuntTeam: {
             /** Format: uuid */
@@ -21415,6 +21702,103 @@ export interface operations {
             };
             /** @description No response body */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    businesses_mine_transfer_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityInvitation"];
+                };
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    businesses_mine_transfer_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TransferInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TransferInputRequest"];
+                "multipart/form-data": components["schemas"]["TransferInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EntityInvitation"];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    businesses_mine_transfer_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -28754,6 +29138,53 @@ export interface operations {
             };
         };
     };
+    memberships_charges_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MembershipCharge"][];
+                };
+            };
+        };
+    };
+    memberships_charges_invoice_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                charge_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     memberships_checkout_create: {
         parameters: {
             query?: never;
@@ -33006,6 +33437,125 @@ export interface operations {
             };
         };
     };
+    panel_plataforma_cobros_list: {
+        parameters: {
+            query?: {
+                /** @description Con o sin factura. */
+                invoiced?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformCharge"][];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_plataforma_cobros_invoice_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                charge_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ChargeInvoiceInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ChargeInvoiceInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformCharge"];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_plataforma_cobros_export_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Con o sin factura. */
+                invoiced?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     panel_plataforma_compare_retrieve: {
         parameters: {
             query: {
@@ -33127,6 +33677,92 @@ export interface operations {
             };
             /** @description No response body */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_plataforma_negocios_list: {
+        parameters: {
+            query?: {
+                /** @description Texto en el nombre o el CIF. */
+                q?: string;
+                /** @description pending | approved | suspended */
+                review?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformBusiness"][];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_plataforma_negocios_review_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BusinessReviewInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["BusinessReviewInputRequest"];
+                "multipart/form-data": components["schemas"]["BusinessReviewInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlatformBusiness"];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
