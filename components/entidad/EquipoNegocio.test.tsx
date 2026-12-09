@@ -48,4 +48,14 @@ describe("Equipo de un negocio", () => {
     expect(within(screen.getByRole("table")).getByText("Moderador/a")).toBeInTheDocument();
     expect(screen.getAllByRole("button", { name: "Quitar" })).toHaveLength(4);
   });
+
+  it("el equipo de un ayuntamiento (inviteOnly) entra solo por invitación, con las etiquetas de rol del negocio", () => {
+    useOrgMembersMock.mockReturnValue({ data: MEMBERS, isError: false });
+    render(<Equipo orgId={7} currentUserId={42} inviteOnly />);
+
+    expect(screen.queryByText("buscador-de-personas")).not.toBeInTheDocument();
+    const rows = within(screen.getByRole("table")).getAllByRole("row").slice(1);
+    expect(within(rows[1]).getByText("Administrador")).toBeInTheDocument();
+    expect(within(rows[0]).queryByRole("button", { name: "Quitar" })).not.toBeInTheDocument();
+  });
 });

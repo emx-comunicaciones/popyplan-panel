@@ -342,17 +342,21 @@ function DatosEntidad({ orgId }: { orgId: number | string }) {
  * y a su equipo se entra por invitación (`InvitarEquipo`)—, los roles
  * llevan las etiquetas del negocio («Administrador», «Publicador», «Solo
  * estadísticas») y la persona titular no se puede quitar (solo cambia por
- * el traspaso).
+ * el traspaso). `inviteOnly` da lo mismo para el equipo de un ayuntamiento
+ * (`/paraguas/[slug]/equipo`): se entra por invitación con rol.
  */
 export function Equipo({
   orgId,
   currentUserId,
-  business = false,
+  business: isBusiness = false,
+  inviteOnly = false,
 }: {
   orgId: number | string;
   currentUserId: number;
   business?: boolean;
+  inviteOnly?: boolean;
 }) {
+  const business = isBusiness || inviteOnly;
   const t = useTranslations();
   const members = useOrgMembers(orgId);
   const addMember = useAddOrgMember(orgId);

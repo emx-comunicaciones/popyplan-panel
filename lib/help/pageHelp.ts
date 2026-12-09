@@ -79,6 +79,8 @@ export const PAGE_HELP: readonly PageHelpEntry[] = [
   { route: "/paraguas/[slug]/actividades/importar", key: "paraguas.importar" },
   { route: "/paraguas/[slug]/actividades/cifras", key: "paraguas.cifras" },
   { route: "/paraguas/[slug]/informes", key: "paraguas.informes" },
+  { route: "/paraguas/[slug]/perfil", key: "paraguas.perfil" },
+  { route: "/paraguas/[slug]/equipo", key: "paraguas.equipo" },
 
   // Plataforma (`/plataforma/…`)
   { route: "/plataforma", key: "plataforma.inicio" },

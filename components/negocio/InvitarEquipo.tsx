@@ -18,23 +18,38 @@ type TeamRole = NonNullable<InviteInput["teamRole"]>;
 /** Los tres roles de un negocio; `referente`/`voluntario`/`titular` los rechaza el backend (400). */
 const TEAM_ROLES: readonly TeamRole[] = ["moderador", "dinamizador", "analista"];
 
-const ROLE_HELP_KEYS: Record<TeamRole, string> = {
-  moderador: "negocio.equipo.roleHelp.moderador",
-  dinamizador: "negocio.equipo.roleHelp.dinamizador",
-  analista: "negocio.equipo.roleHelp.analista",
+/** Quién invita: un negocio o un ayuntamiento (administración); cambian la introducción y la ayuda de cada rol. */
+export type InvitarEquipoVariant = "negocio" | "administracion";
+
+const ROLE_HELP_KEYS: Record<InvitarEquipoVariant, Record<TeamRole, string>> = {
+  negocio: {
+    moderador: "negocio.equipo.roleHelp.moderador",
+    dinamizador: "negocio.equipo.roleHelp.dinamizador",
+    analista: "negocio.equipo.roleHelp.analista",
+  },
+  administracion: {
+    moderador: "paraguas.equipo.roleHelp.moderador",
+    dinamizador: "paraguas.equipo.roleHelp.dinamizador",
+    analista: "paraguas.equipo.roleHelp.analista",
+  },
+};
+
+const INTRO_KEYS: Record<InvitarEquipoVariant, string> = {
+  negocio: "negocio.equipo.inviteIntro",
+  administracion: "paraguas.equipo.inviteIntro",
 };
 
 const FIELD = "w-full rounded-md border border-border px-3 py-1.5 text-[15px] focus-visible:outline-primary-700";
 const LABEL = "mb-1 block text-sm font-medium text-text-form";
 
 /**
- * «Invitar al equipo» de un negocio (solo la persona titular): email, nombre
+ * «Invitar al equipo» de un negocio o de un ayuntamiento (solo la persona titular): email, nombre
  * opcional y rol (`team_role`), más las invitaciones de equipo pendientes con
  * reenviar y revocar. La persona invitada tiene que aceptar en la app; el rol
  * se aplica al aceptar. Los mensajes de error del backend (ya tiene ese rol,
  * ya hay otra invitación pendiente…) salen literales.
  */
-export function InvitarEquipo({ orgId }: { orgId: number | string }) {
+export function InvitarEquipo({ orgId, variant = "negocio" }: { orgId: number | string; variant?: InvitarEquipoVariant }) {
   const t = useTranslations();
   const invite = useInvite(orgId);
   const pending = useInvitations(orgId, "pending");
@@ -71,7 +86,7 @@ export function InvitarEquipo({ orgId }: { orgId: number | string }) {
   return (
     <Card title={t("negocio.equipo.inviteTitle")}>
       <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-        <p className="text-[15px] text-text-base">{t("negocio.equipo.inviteIntro")}</p>
+        <p className="text-[15px] text-text-base">{t(INTRO_KEYS[variant])}</p>
         <div className="grid gap-3 sm:grid-cols-2">
           <div>
             <label htmlFor="equipo-invite-email" className={LABEL}>
@@ -98,7 +113,7 @@ export function InvitarEquipo({ orgId }: { orgId: number | string }) {
             ))}
           </select>
           <p id="equipo-invite-role-help" className="mt-1 text-xs text-text-secondary">
-            {t(ROLE_HELP_KEYS[role])}
+            {t(ROLE_HELP_KEYS[variant][role])}
           </p>
         </div>
         <div>

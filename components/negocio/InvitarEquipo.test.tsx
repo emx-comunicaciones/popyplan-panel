@@ -90,4 +90,16 @@ describe("InvitarEquipo", () => {
     await userEvent.click(screen.getAllByRole("button", { name: "Revocar" }).at(-1) as HTMLElement);
     await waitFor(() => expect(apiFetchMock).toHaveBeenCalledWith("/api/organizations/5/invitations/11/", { method: "DELETE" }));
   });
+
+  it("para un ayuntamiento cambia la introducción y la ayuda de cada rol, con los mismos tres roles", async () => {
+    mockApi();
+    render(<InvitarEquipo orgId={5} variant="administracion" />);
+    await screen.findByText("Ana");
+    expect(screen.getByText(/ayude con la agenda y el área del ayuntamiento/)).toBeInTheDocument();
+    expect(screen.getByText(/Publica actividades en la agenda, las importa y sincroniza el calendario/)).toBeInTheDocument();
+    const options = within(screen.getByLabelText("Rol")).getAllByRole("option");
+    expect(options.map((option) => option.textContent)).toEqual(["Administrador", "Publicador", "Solo estadísticas"]);
+    await userEvent.selectOptions(screen.getByLabelText("Rol"), "analista");
+    expect(screen.getByText("Solo ve las cifras y los informes del área.")).toBeInTheDocument();
+  });
 });
