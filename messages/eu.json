@@ -87,6 +87,44 @@
         "tooManyAttempts": "Saiakera gehiegi; itxaron minutu bat.",
         "generic": "Ezin izan da saioa hasi. Saiatu berriro.",
         "sessionExpired": "Zure saioa iraungi da."
+      },
+      "registerPrompt": "Oraindik ez duzu konturik?",
+      "registerLink": "Sortu kontu bat"
+    },
+    "register": {
+      "brand": "Popyplan · Sortu kontua",
+      "subtitle": "Sortu zure Popyplan kontua zure negozioa alta emateko. Doakoa da; negozioek bakarrik ordaintzen dute.",
+      "usernameLabel": "Erabiltzaile-izena",
+      "emailLabel": "Helbide elektronikoa",
+      "birthDateLabel": "Jaiotza-data",
+      "birthDateHelp": "Popyplan 18 urtetik gorako pertsonentzat bakarrik da.",
+      "passwordLabel": "Pasahitza",
+      "passwordRepeatLabel": "Errepikatu pasahitza",
+      "submit": "Sortu kontua",
+      "submitting": "Kontua sortzen…",
+      "haveAccount": "Badaukazu konturik?",
+      "loginLink": "Hasi saioa",
+      "haveCode": "Egiaztatze-kodea badut",
+      "verifyTitle": "Egiaztatu zure posta elektronikoa",
+      "verifyIntro": "6 digituko kode bat bidali dugu {email} helbidera. Idatzi hemen zure posta baieztatzeko; egiaztatu gabe ezin duzu negoziorik alta eman.",
+      "verifyIntroExisting": "Idatzi zure posta eta izena ematean bidali genizun 6 digituko kodea.",
+      "codeLabel": "Egiaztatze-kodea",
+      "verify": "Egiaztatu posta",
+      "verifying": "Egiaztatzen…",
+      "resend": "Berbidali kodea",
+      "resending": "Berbidaltzen…",
+      "resent": "Posta erregistratuta badago, kode berri bat bidaliko dizugu.",
+      "doneTitle": "Posta egiaztatuta",
+      "doneBody": "Zure kontua prest dago. Hasi saioa negozioaren alta jarraitzeko.",
+      "doneCta": "Hasi saioa",
+      "errors": {
+        "underage": "18 urtetik gorakoa izan behar duzu.",
+        "passwordMismatch": "Pasahitzak ez datoz bat.",
+        "invalid": "Berrikusi datuak: batek ez du balio.",
+        "tooManyAttempts": "Saiakera gehiegi; itxaron minutu bat.",
+        "generic": "Ezin izan da kontua sortu. Saiatu berriro.",
+        "invalidCode": "Kodeak ez du balio edo iraungi da.",
+        "resend": "Ezin izan da kodea berbidali. Saiatu berriro."
       }
     }
   },
@@ -414,6 +452,9 @@
       "suscripcion": {
         "title": "Negozioaren harpidetza"
       }
+    },
+    "registro": {
+      "title": "Sortu kontua"
     }
   },
   "accessibility": {

@@ -44,6 +44,26 @@ export const AUTH = {
    * de peticiones del login (clave `ip:<ip>:auth`, 5/min).
    */
   PASSWORD_RESET: "/api/auth/password/reset/",
+  /**
+   * `POST /api/auth/registration/` (público, 3/min/IP): alta de una cuenta
+   * (`CustomRegisterSerializer`: `username`, `email`, `password1`,
+   * `password2`, `birth_date` obligatorios —mayor de 18—; `first_name`,
+   * `last_name`, `phone` y los avisos, opcionales). 201 `{key, user}`; 400
+   * con errores por campo. La cuenta nace sin correo verificado.
+   */
+  REGISTRATION: "/api/auth/registration/",
+  /**
+   * `POST /api/auth/verify-email/ {email, code}`: confirma el correo con el
+   * código de 6 dígitos que llega por email (no es un enlace). 200
+   * `{success, user}`; 400 `{success: false, message}` con código malo o
+   * caducado (3 días).
+   */
+  VERIFY_EMAIL: "/api/auth/verify-email/",
+  /**
+   * `POST /api/auth/resend-verification-email/ {email}`: reenvía el código.
+   * Siempre 200 con el mismo mensaje exista o no la cuenta (no revela nada).
+   */
+  RESEND_VERIFICATION: "/api/auth/resend-verification-email/",
 } as const;
 
 export const USERS = {

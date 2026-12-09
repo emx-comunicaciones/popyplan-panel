@@ -87,6 +87,44 @@
         "tooManyAttempts": "Too many attempts; wait a minute.",
         "generic": "Could not log in. Please try again.",
         "sessionExpired": "Your session has expired."
+      },
+      "registerPrompt": "Don't have an account yet?",
+      "registerLink": "Create an account"
+    },
+    "register": {
+      "brand": "Popyplan · Create account",
+      "subtitle": "Create your Popyplan account to register your business. It is free; only businesses pay.",
+      "usernameLabel": "Username",
+      "emailLabel": "Email address",
+      "birthDateLabel": "Date of birth",
+      "birthDateHelp": "Popyplan is only for people over 18.",
+      "passwordLabel": "Password",
+      "passwordRepeatLabel": "Repeat the password",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Log in",
+      "haveCode": "I already have a verification code",
+      "verifyTitle": "Verify your email",
+      "verifyIntro": "We have sent a 6-digit code to {email}. Enter it here to confirm your email; without it you cannot register a business.",
+      "verifyIntroExisting": "Enter your email and the 6-digit code we sent you when you signed up.",
+      "codeLabel": "Verification code",
+      "verify": "Verify email",
+      "verifying": "Verifying…",
+      "resend": "Resend the code",
+      "resending": "Resending…",
+      "resent": "If the email is registered, we will send you a new code.",
+      "doneTitle": "Email verified",
+      "doneBody": "Your account is ready. Log in to continue registering your business.",
+      "doneCta": "Log in",
+      "errors": {
+        "underage": "You must be over 18.",
+        "passwordMismatch": "The passwords do not match.",
+        "invalid": "Check the data: something is not valid.",
+        "tooManyAttempts": "Too many attempts; wait a minute.",
+        "generic": "The account could not be created. Please try again.",
+        "invalidCode": "The code is not valid or has expired.",
+        "resend": "The code could not be resent. Please try again."
       }
     }
   },
@@ -414,6 +452,9 @@
       "suscripcion": {
         "title": "Business subscription"
       }
+    },
+    "registro": {
+      "title": "Create account"
     }
   },
   "accessibility": {

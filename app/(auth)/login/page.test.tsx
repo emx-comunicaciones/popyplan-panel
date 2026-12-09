@@ -58,6 +58,22 @@ describe("LoginPage", () => {
     expect(screen.getByLabelText("Idioma").tagName).toBe("SELECT");
   });
 
+  it("enlaza a crear una cuenta, sin destino si no lo hay", () => {
+    render(<LoginPage />);
+
+    expect(screen.getByRole("link", { name: "Crea una cuenta" })).toHaveAttribute("href", "/registro");
+  });
+
+  it("el enlace de crear cuenta recuerda el destino guardado (p. ej. el alta de negocio)", () => {
+    setSearchParams({ returnTo: "/negocio/alta" });
+    render(<LoginPage />);
+
+    expect(screen.getByRole("link", { name: "Crea una cuenta" })).toHaveAttribute(
+      "href",
+      "/registro?returnTo=%2Fnegocio%2Falta",
+    );
+  });
+
   it("envía usuario y contraseña y redirige según el área tras el éxito", async () => {
     const user = userEvent.setup();
     loginMock.mockResolvedValue({

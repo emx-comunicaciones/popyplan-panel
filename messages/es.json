@@ -87,6 +87,44 @@
         "tooManyAttempts": "Demasiados intentos; espera un minuto.",
         "generic": "No se pudo iniciar sesión. Inténtalo de nuevo.",
         "sessionExpired": "Tu sesión ha caducado."
+      },
+      "registerPrompt": "¿Aún no tienes cuenta?",
+      "registerLink": "Crea una cuenta"
+    },
+    "register": {
+      "brand": "Popyplan · Crear cuenta",
+      "subtitle": "Crea tu cuenta de Popyplan para dar de alta tu negocio. Es gratis; solo pagan los negocios.",
+      "usernameLabel": "Nombre de usuario",
+      "emailLabel": "Correo electrónico",
+      "birthDateLabel": "Fecha de nacimiento",
+      "birthDateHelp": "Popyplan es solo para personas mayores de 18 años.",
+      "passwordLabel": "Contraseña",
+      "passwordRepeatLabel": "Repite la contraseña",
+      "submit": "Crear cuenta",
+      "submitting": "Creando cuenta…",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "loginLink": "Inicia sesión",
+      "haveCode": "Ya tengo un código de verificación",
+      "verifyTitle": "Verifica tu correo",
+      "verifyIntro": "Te hemos enviado un código de 6 dígitos a {email}. Escríbelo aquí para confirmar tu correo; sin verificarlo no podrás dar de alta un negocio.",
+      "verifyIntroExisting": "Escribe tu correo y el código de 6 dígitos que te enviamos al registrarte.",
+      "codeLabel": "Código de verificación",
+      "verify": "Verificar correo",
+      "verifying": "Verificando…",
+      "resend": "Reenviar el código",
+      "resending": "Reenviando…",
+      "resent": "Si el correo está registrado, te enviaremos un código nuevo.",
+      "doneTitle": "Correo verificado",
+      "doneBody": "Tu cuenta está lista. Inicia sesión para continuar con el alta de tu negocio.",
+      "doneCta": "Iniciar sesión",
+      "errors": {
+        "underage": "Tienes que ser mayor de 18 años.",
+        "passwordMismatch": "Las contraseñas no coinciden.",
+        "invalid": "Revisa los datos: alguno no es válido.",
+        "tooManyAttempts": "Demasiados intentos; espera un minuto.",
+        "generic": "No se pudo crear la cuenta. Inténtalo de nuevo.",
+        "invalidCode": "El código no es válido o ha caducado.",
+        "resend": "No se pudo reenviar el código. Inténtalo de nuevo."
       }
     }
   },
@@ -414,6 +452,9 @@
       "suscripcion": {
         "title": "Suscripción del negocio"
       }
+    },
+    "registro": {
+      "title": "Crear cuenta"
     }
   },
   "accessibility": {

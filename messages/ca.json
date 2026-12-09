@@ -87,6 +87,44 @@
         "tooManyAttempts": "Massa intents; espera un minut.",
         "generic": "No s'ha pogut iniciar sessió. Torna-ho a provar.",
         "sessionExpired": "La teva sessió ha caducat."
+      },
+      "registerPrompt": "Encara no tens compte?",
+      "registerLink": "Crea un compte"
+    },
+    "register": {
+      "brand": "Popyplan · Crea un compte",
+      "subtitle": "Crea el teu compte de Popyplan per donar d'alta el teu negoci. És gratis; només paguen els negocis.",
+      "usernameLabel": "Nom d'usuari",
+      "emailLabel": "Correu electrònic",
+      "birthDateLabel": "Data de naixement",
+      "birthDateHelp": "Popyplan és només per a persones majors de 18 anys.",
+      "passwordLabel": "Contrasenya",
+      "passwordRepeatLabel": "Repeteix la contrasenya",
+      "submit": "Crea el compte",
+      "submitting": "Creant el compte…",
+      "haveAccount": "Ja tens compte?",
+      "loginLink": "Inicia la sessió",
+      "haveCode": "Ja tinc un codi de verificació",
+      "verifyTitle": "Verifica el teu correu",
+      "verifyIntro": "T'hem enviat un codi de 6 dígits a {email}. Escriu-lo aquí per confirmar el correu; sense verificar-lo no podràs donar d'alta un negoci.",
+      "verifyIntroExisting": "Escriu el teu correu i el codi de 6 dígits que et vam enviar en registrar-te.",
+      "codeLabel": "Codi de verificació",
+      "verify": "Verifica el correu",
+      "verifying": "Verificant…",
+      "resend": "Reenvia el codi",
+      "resending": "Reenviant…",
+      "resent": "Si el correu està registrat, t'enviarem un codi nou.",
+      "doneTitle": "Correu verificat",
+      "doneBody": "El teu compte està a punt. Inicia la sessió per continuar amb l'alta del negoci.",
+      "doneCta": "Inicia la sessió",
+      "errors": {
+        "underage": "Has de ser major de 18 anys.",
+        "passwordMismatch": "Les contrasenyes no coincideixen.",
+        "invalid": "Revisa les dades: alguna no és vàlida.",
+        "tooManyAttempts": "Massa intents; espera un minut.",
+        "generic": "No s'ha pogut crear el compte. Torna-ho a provar.",
+        "invalidCode": "El codi no és vàlid o ha caducat.",
+        "resend": "No s'ha pogut reenviar el codi. Torna-ho a provar."
       }
     }
   },
@@ -414,6 +452,9 @@
       "suscripcion": {
         "title": "Subscripció del negoci"
       }
+    },
+    "registro": {
+      "title": "Crea un compte"
     }
   },
   "accessibility": {
