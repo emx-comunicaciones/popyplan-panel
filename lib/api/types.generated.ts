@@ -3905,7 +3905,8 @@ export interface paths {
         delete: operations["favorites_organizations_destroy"];
         options?: never;
         head?: never;
-        patch?: never;
+        /** @description Apaga o enciende el aviso de planes nuevos de esta entidad. */
+        patch: operations["favorites_organizations_partial_update"];
         trace?: never;
     };
     "/api/favorites/places/{ine_code}/": {
@@ -5801,6 +5802,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/panel/negocio/{org_id}/promotions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `GET /api/panel/negocio/{org_id}/promotions/` — los planes destacados
+         *     del negocio (rol `facturacion`), los más recientes primero.
+         */
+        get: operations["panel_negocio_promotions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panel/negocio/{org_id}/promotions/checkout/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description `POST /api/panel/negocio/{org_id}/promotions/checkout/ {event,
+         *     success_url, cancel_url}` → formulario firmado para el TPV (como
+         *     `memberships/checkout/`).
+         */
+        post: operations["panel_negocio_promotions_checkout_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/panel/negocio/{org_id}/stats/": {
         parameters: {
             query?: never;
@@ -5875,6 +5917,54 @@ export interface paths {
         patch: operations["panel_paraguas_actividades_partial_update"];
         trace?: never;
     };
+    "/api/panel/paraguas/{org_id}/actividades/feed/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `GET/PUT/DELETE .../actividades/feed/` — el calendario iCal que el
+         *     ayuntamiento sincroniza cada día (una por entidad; 404 si no hay).
+         */
+        get: operations["panel_paraguas_actividades_feed_retrieve"];
+        /**
+         * @description `GET/PUT/DELETE .../actividades/feed/` — el calendario iCal que el
+         *     ayuntamiento sincroniza cada día (una por entidad; 404 si no hay).
+         */
+        put: operations["panel_paraguas_actividades_feed_update"];
+        post?: never;
+        /**
+         * @description `GET/PUT/DELETE .../actividades/feed/` — el calendario iCal que el
+         *     ayuntamiento sincroniza cada día (una por entidad; 404 si no hay).
+         */
+        delete: operations["panel_paraguas_actividades_feed_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panel/paraguas/{org_id}/actividades/feed/sync/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description `POST .../actividades/feed/sync/` — sincroniza ahora. 200 con el
+         *     resultado aunque el calendario falle (`status: error`); 404 si no hay.
+         */
+        post: operations["panel_paraguas_actividades_feed_sync_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/panel/paraguas/{org_id}/actividades/import/commit/": {
         parameters: {
             query?: never;
@@ -5921,6 +6011,47 @@ export interface paths {
         };
         /** @description `GET .../actividades/import/template.csv` — plantilla descargable. */
         get: operations["panel_paraguas_actividades_import_template.csv_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panel/paraguas/{org_id}/actividades/stats/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `GET .../actividades/stats/?from&to&group_by` — las cifras de la agenda
+         *     municipal, con la misma forma y servicio que `negocio/stats`
+         *     (`panel.services.actividades_stats`). Rol con `ver_panel`.
+         */
+        get: operations["panel_paraguas_actividades_stats_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/panel/paraguas/{org_id}/actividades/stats/export/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `GET .../actividades/stats/export/` — las mismas cifras en CSV
+         *     (`exportar_informes`); audita `export`.
+         */
+        get: operations["panel_paraguas_actividades_stats_export_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -6004,6 +6135,24 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/panel/paraguas/{org_id}/perfil/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET/PATCH /api/panel/paraguas/{org_id}/perfil/` (rol `titular`). */
+        get: operations["panel_paraguas_perfil_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description `GET/PATCH /api/panel/paraguas/{org_id}/perfil/` (rol `titular`). */
+        patch: operations["panel_paraguas_perfil_partial_update"];
         trace?: never;
     };
     "/api/panel/plataforma/cobros/": {
@@ -6138,7 +6287,7 @@ export interface paths {
             cookie?: never;
         };
         /** @description `GET /api/panel/plataforma/negocios/`. */
-        get: operations["panel_plataforma_negocios_list"];
+        get: operations["panel_plataforma_negocios_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -10133,6 +10282,45 @@ export interface components {
              */
             external_url?: string;
         };
+        AgendaFeed: {
+            /**
+             * Dirección del calendario
+             * Format: uri
+             */
+            readonly url: string;
+            /** Activo */
+            readonly active: boolean;
+            /**
+             * Última ejecución
+             * Format: date-time
+             */
+            readonly last_run_at: string | null;
+            /** Último estado */
+            readonly last_status: components["schemas"]["LastStatusEnum"] | components["schemas"]["BlankEnum"];
+            /** Último resumen */
+            readonly last_summary: unknown;
+            /** Fallos seguidos */
+            readonly consecutive_failures: number;
+        };
+        AgendaFeedInputRequest: {
+            /** Format: uri */
+            url: string;
+            /** @default true */
+            active: boolean;
+        };
+        AgendaFeedSync: {
+            status: components["schemas"]["AgendaFeedSyncStatusEnum"];
+            summary: {
+                [key: string]: unknown;
+            };
+            feed: components["schemas"]["AgendaFeed"];
+        };
+        /**
+         * @description * `ok` - ok
+         *     * `error` - error
+         * @enum {string}
+         */
+        AgendaFeedSyncStatusEnum: "ok" | "error";
         /** @description Salida: una comunicación oficial ya enviada. */
         Announcement: {
             readonly id: number;
@@ -10356,6 +10544,8 @@ export interface components {
             readonly plan: string;
             /** Revisión del negocio */
             readonly business_review: components["schemas"]["BusinessReviewEnum"];
+            /** Motivo de la revisión del negocio */
+            readonly business_review_reason: string;
             /** Razón social */
             readonly legal_name: string;
             /** Dirección de facturación */
@@ -10511,6 +10701,12 @@ export interface components {
          * @enum {string}
          */
         ChallengeTypeEnum: "answer" | "photo" | "location" | "social";
+        /** @description La actividad de un cobro de plan destacado. */
+        ChargeEvent: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+        };
         ChargeInvoiceInputRequest: {
             number: string;
             /** Format: binary */
@@ -11087,6 +11283,12 @@ export interface components {
          * @enum {string}
          */
         ConfidenceEnum: "low" | "medium" | "high";
+        /** @description Cuerpo de aceptar una invitación (solo esquema). */
+        ConfirmTransferRequest: {
+            token?: string;
+            code?: string;
+            confirm_transfer?: boolean;
+        };
         Consent: {
             checkins?: boolean;
             urges?: boolean;
@@ -13245,6 +13447,7 @@ export interface components {
              */
             readonly external_url: string;
             readonly is_favorite: boolean;
+            readonly is_promoted: boolean;
             readonly address: string | null;
             readonly chat_room_id: string | null;
             readonly waitlist_count: number;
@@ -13376,6 +13579,7 @@ export interface components {
              */
             readonly external_url: string;
             readonly is_favorite: boolean;
+            readonly is_promoted: boolean;
         };
         /** @description La actividad del aviso, con lo justo para pintar la lista. */
         EventRef: {
@@ -13828,6 +14032,31 @@ export interface components {
             starts_at: string;
             community: components["schemas"]["EntityEventCommunityRef"];
         };
+        /**
+         * @description Tarjeta de entidad favorita: la del directorio más `notify` (si me avisa
+         *     de sus planes nuevos). El mapa `notify_map` lo monta la vista.
+         */
+        FavoriteOrganizationCard: {
+            readonly id: number;
+            readonly slug: string;
+            /** Nombre */
+            readonly name: string;
+            /** Tipo */
+            readonly org_type: components["schemas"]["OrgTypeEnum"];
+            /** Categoría del negocio */
+            readonly business_category: components["schemas"]["BusinessCategoryEnum"];
+            /** Format: uri */
+            readonly logo: string | null;
+            /** Color primario */
+            readonly primary_color: string;
+            readonly place: components["schemas"]["DirectoryPlaceRef"];
+            readonly public_description: string;
+            readonly notify: boolean;
+        };
+        /** @description Cuerpo y respuesta de `PATCH /api/favorites/organizations/{id}/`. */
+        FavoriteOrganizationNotify: {
+            notify: boolean;
+        };
         /** @description Municipio favorito con su aviso diario. */
         FavoritePlace: {
             readonly ine_code: string;
@@ -13845,7 +14074,7 @@ export interface components {
         /** @description Respuesta de `GET /api/favorites/` (solo esquema: la vista la monta). */
         Favorites: {
             events: components["schemas"]["EventList"][];
-            organizations: components["schemas"]["OrgCard"][];
+            organizations: components["schemas"]["FavoriteOrganizationCard"][];
             places: components["schemas"]["FavoritePlace"][];
         };
         Game: {
@@ -14643,6 +14872,13 @@ export interface components {
             is_active?: boolean;
         };
         /**
+         * @description * `` - Nunca ejecutada
+         *     * `ok` - Sincronizada
+         *     * `error` - Fallida
+         * @enum {string}
+         */
+        LastStatusEnum: "ok" | "error";
+        /**
          * @description * `beginner` - Principiante
          *     * `intermediate` - Intermedio
          *     * `advanced` - Avanzado
@@ -14764,6 +15000,7 @@ export interface components {
             /** Format: date-time */
             invoiced_at: string | null;
             has_invoice: boolean;
+            event: components["schemas"]["ChargeEvent"] | null;
         };
         MembershipCheckout: {
             redsys: components["schemas"]["RedsysForm"];
@@ -14783,6 +15020,7 @@ export interface components {
             interval: string;
             tax_included: boolean;
             includes: string[];
+            trial_days: number;
         };
         MembershipStatus: {
             plan: components["schemas"]["Plan2afEnum"];
@@ -14963,6 +15201,7 @@ export interface components {
             followers: number | null;
             followers_suppressed: boolean;
             views: number;
+            promoted_views: number;
         };
         NegocioStatsTopEvent: {
             /** Format: uuid */
@@ -15666,6 +15905,7 @@ export interface components {
             readonly is_on_call: boolean;
             readonly business_active: boolean | null;
             readonly business_plan: string | null;
+            readonly business_review: string | null;
         };
         /**
          * @description `GET`/`POST`/`DELETE /api/organizations/{id}/members/`.
@@ -17235,6 +17475,10 @@ export interface components {
             stop?: string | null;
             split_between?: number[];
         };
+        /** @description Cuerpo y respuesta de `PATCH /api/favorites/organizations/{id}/`. */
+        PatchedFavoriteOrganizationNotifyRequest: {
+            notify?: boolean;
+        };
         /**
          * @description Alta y edición de un juego (admin).
          *
@@ -17583,6 +17827,56 @@ export interface components {
             public_phone?: string;
         };
         /**
+         * @description Los campos de `CAMPOS_EDITABLES` con las validaciones de la ficha de
+         *     entidad (colores, https, teléfono…), más `id`, `name` y `slug` de solo
+         *     lectura.
+         */
+        PatchedPerfilAdministracionRequest: {
+            /** Descripción */
+            description?: string;
+            /** Format: binary */
+            logo?: string | null;
+            /** Color primario */
+            primary_color?: string;
+            /** Color secundario */
+            secondary_color?: string;
+            /**
+             * Web
+             * Format: uri
+             */
+            website?: string;
+            /**
+             * Email de contacto
+             * Format: email
+             */
+            contact_email?: string;
+            /**
+             * Aparecer en el directorio del municipio
+             * @description Por defecto: sí en las administraciones públicas, no en el resto.
+             */
+            listed_in_directory?: boolean;
+            /**
+             * Descripción pública
+             * @description Se muestra en el directorio público.
+             */
+            public_description?: string;
+            /**
+             * Web pública
+             * Format: uri
+             */
+            public_website?: string;
+            /**
+             * Correo público
+             * Format: email
+             */
+            public_email?: string;
+            /**
+             * Teléfono público
+             * @description El teléfono de la entidad, nunca el de una persona.
+             */
+            public_phone?: string;
+        };
+        /**
          * @description Categoría de actividad, con sus subcategorías activas anidadas.
          *
          *     Anidarlas evita un round-trip extra al pintar la jerarquía categoría →
@@ -17696,6 +17990,7 @@ export interface components {
             review_notifications?: boolean;
             warning_notifications?: boolean;
             system_notifications?: boolean;
+            followed_notifications?: boolean;
             /** Format: time */
             quiet_hours_start?: string | null;
             /** Format: time */
@@ -17831,6 +18126,60 @@ export interface components {
             new: number | null;
             repeating: number | null;
             suppressed: boolean;
+        };
+        /**
+         * @description Los campos de `CAMPOS_EDITABLES` con las validaciones de la ficha de
+         *     entidad (colores, https, teléfono…), más `id`, `name` y `slug` de solo
+         *     lectura.
+         */
+        PerfilAdministracion: {
+            readonly id: number;
+            /** Nombre */
+            readonly name: string;
+            readonly slug: string;
+            /** Descripción */
+            description?: string;
+            /** Format: uri */
+            logo?: string | null;
+            /** Color primario */
+            primary_color?: string;
+            /** Color secundario */
+            secondary_color?: string;
+            /**
+             * Web
+             * Format: uri
+             */
+            website?: string;
+            /**
+             * Email de contacto
+             * Format: email
+             */
+            contact_email?: string;
+            /**
+             * Aparecer en el directorio del municipio
+             * @description Por defecto: sí en las administraciones públicas, no en el resto.
+             */
+            listed_in_directory?: boolean;
+            /**
+             * Descripción pública
+             * @description Se muestra en el directorio público.
+             */
+            public_description?: string;
+            /**
+             * Web pública
+             * Format: uri
+             */
+            public_website?: string;
+            /**
+             * Correo público
+             * Format: email
+             */
+            public_email?: string;
+            /**
+             * Teléfono público
+             * @description El teléfono de la entidad, nunca el de una persona.
+             */
+            public_phone?: string;
         };
         PersonCommunityRow: {
             id: string;
@@ -18093,6 +18442,15 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
         };
+        /** @description Respuesta paginada real de `GET /api/panel/plataforma/negocios/`. */
+        PlatformBusinessPage: {
+            count: number;
+            /** Format: uri */
+            next: string | null;
+            /** Format: uri */
+            previous: string | null;
+            results: components["schemas"]["PlatformBusiness"][];
+        };
         /** @description Un cobro pagado, tal y como lo ve su titular (y la plataforma). */
         PlatformCharge: {
             id: number;
@@ -18108,6 +18466,7 @@ export interface components {
             /** Format: date-time */
             invoiced_at: string | null;
             has_invoice: boolean;
+            event: components["schemas"]["ChargeEvent"] | null;
             business: components["schemas"]["PlatformChargeBusiness"] | null;
         };
         /** @description Datos fiscales del negocio al que se cobra. */
@@ -18457,6 +18816,42 @@ export interface components {
          * @enum {string}
          */
         ProgramStatusEnum: "draft" | "active" | "closed";
+        /**
+         * @description Un plan destacado del negocio. `status`: `pending` (pago sin
+         *     confirmar), `scheduled` (pagado, aún no empieza), `active` o `ended`.
+         */
+        Promotion: {
+            id: number;
+            /** Format: uuid */
+            event: string;
+            event_title: string;
+            status: components["schemas"]["PromotionStatusEnum"];
+            /** Format: date-time */
+            starts_at: string | null;
+            /** Format: date-time */
+            ends_at: string | null;
+            amount_cents: number;
+            order: string;
+            charge_status: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        PromotionCheckoutInputRequest: {
+            /** Format: uuid */
+            event: string;
+            /** Format: uri */
+            success_url: string;
+            /** Format: uri */
+            cancel_url: string;
+        };
+        /**
+         * @description * `pending` - pending
+         *     * `scheduled` - scheduled
+         *     * `active` - active
+         *     * `ended` - ended
+         * @enum {string}
+         */
+        PromotionStatusEnum: "pending" | "scheduled" | "active" | "ended";
         ProposeGoalRequest: {
             title: string;
             /** @description YYYY-Www; default: this week. */
@@ -19664,6 +20059,13 @@ export interface components {
             days: number;
             weeks: number;
         };
+        /** @description 409 de un traspaso sin confirmar (solo esquema). */
+        TransferConfirmation: {
+            code: string;
+            detail: string;
+            organization_name: string;
+            team_role: string;
+        };
         TransferInputRequest: {
             /** Format: email */
             email: string;
@@ -19916,6 +20318,7 @@ export interface components {
             review_notifications?: boolean;
             warning_notifications?: boolean;
             system_notifications?: boolean;
+            followed_notifications?: boolean;
             /** Format: time */
             quiet_hours_start?: string | null;
             /** Format: time */
@@ -28442,6 +28845,47 @@ export interface operations {
             };
         };
     };
+    favorites_organizations_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedFavoriteOrganizationNotifyRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedFavoriteOrganizationNotifyRequest"];
+                "multipart/form-data": components["schemas"]["PatchedFavoriteOrganizationNotifyRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FavoriteOrganizationNotify"];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     favorites_places_update: {
         parameters: {
             query?: never;
@@ -29009,7 +29453,13 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ConfirmTransferRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConfirmTransferRequest"];
+                "multipart/form-data": components["schemas"]["ConfirmTransferRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -29026,12 +29476,13 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description No response body */
             409: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["TransferConfirmation"];
+                };
             };
         };
     };
@@ -29042,7 +29493,13 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ConfirmTransferRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ConfirmTransferRequest"];
+                "multipart/form-data": components["schemas"]["ConfirmTransferRequest"];
+            };
+        };
         responses: {
             200: {
                 headers: {
@@ -29072,6 +29529,14 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TransferConfirmation"];
+                };
             };
         };
     };
@@ -32918,6 +33383,96 @@ export interface operations {
             };
         };
     };
+    panel_negocio_promotions_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Promotion"][];
+                };
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_negocio_promotions_checkout_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromotionCheckoutInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PromotionCheckoutInputRequest"];
+                "multipart/form-data": components["schemas"]["PromotionCheckoutInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MembershipCheckout"];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     panel_negocio_stats_retrieve: {
         parameters: {
             query?: {
@@ -33186,6 +33741,137 @@ export interface operations {
             };
         };
     };
+    panel_paraguas_actividades_feed_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgendaFeed"];
+                };
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_paraguas_actividades_feed_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AgendaFeedInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AgendaFeedInputRequest"];
+                "multipart/form-data": components["schemas"]["AgendaFeedInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgendaFeed"];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_paraguas_actividades_feed_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_paraguas_actividades_feed_sync_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AgendaFeedSync"];
+                };
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     panel_paraguas_actividades_import_commit_create: {
         parameters: {
             query?: never;
@@ -33293,6 +33979,90 @@ export interface operations {
                 content: {
                     "text/csv": string;
                 };
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_paraguas_actividades_stats_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Fecha ISO de inicio (por defecto, hace 30 días). */
+                from?: string;
+                /** @description day (por defecto) | week | month */
+                group_by?: string;
+                /** @description Fecha ISO de fin (por defecto, hoy). */
+                to?: string;
+            };
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["NegocioStats"];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_paraguas_actividades_stats_export_retrieve: {
+        parameters: {
+            query?: {
+                /** @description Fecha ISO de inicio (por defecto, hace 30 días). */
+                from?: string;
+                /** @description day (por defecto) | week | month */
+                group_by?: string;
+                /** @description Fecha ISO de fin (por defecto, hoy). */
+                to?: string;
+            };
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description No response body */
             403: {
@@ -33419,6 +34189,75 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MetricsResponse"];
+                };
+            };
+            /** @description No response body */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_paraguas_perfil_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfilAdministracion"];
+                };
+            };
+            /** @description No response body */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    panel_paraguas_perfil_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedPerfilAdministracionRequest"];
+                "multipart/form-data": components["schemas"]["PatchedPerfilAdministracionRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedPerfilAdministracionRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfilAdministracion"];
                 };
             };
             /** @description No response body */
@@ -33684,7 +34523,7 @@ export interface operations {
             };
         };
     };
-    panel_plataforma_negocios_list: {
+    panel_plataforma_negocios_retrieve: {
         parameters: {
             query?: {
                 /** @description Texto en el nombre o el CIF. */
@@ -33703,7 +34542,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PlatformBusiness"][];
+                    "application/json": components["schemas"]["PlatformBusinessPage"];
                 };
             };
             /** @description No response body */

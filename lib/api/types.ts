@@ -92,13 +92,19 @@ export type OrgMembershipRef = components["schemas"]["OrgMembershipRef"];
  * documentado en su día para la tarea W1: el nombre que esa nota daba
  * por bueno y que el backend nunca ha usado.
  */
-export type OrgMembershipForArea = Omit<OrgMembershipRef, "is_administration" | "business_active" | "business_plan"> & {
+export type OrgMembershipForArea = Omit<OrgMembershipRef, "is_administration" | "business_active" | "business_plan" | "business_review"> & {
   /**
    * Solo en un negocio (`null` en el resto): estado y plan de su suscripción,
    * visibles para todo el equipo. Opcionales: un backend anterior no los manda.
    */
   business_active?: boolean | null;
   business_plan?: string | null;
+  /**
+   * `pending | approved | suspended` en un negocio (`null` en el resto):
+   * lo ve todo el equipo, así que el aviso de suspensión llega a todos
+   * (`NEGOCIOS.md` §6.5).
+   */
+  business_review?: string | null;
   org_type?: components["schemas"]["OrgTypeEnum"];
   is_administration?: boolean;
 };
@@ -1636,6 +1642,8 @@ export interface MembershipPlan {
   interval: string;
   tax_included: boolean;
   includes: string[];
+  /** Días de prueba sin tarjeta al crear el negocio (`MEMBERSHIP_TRIAL_DAYS`); 0 = sin prueba. */
+  trial_days?: number;
 }
 
 /** El negocio del que la persona es titular (`MembershipMe.business`). */
@@ -1734,8 +1742,9 @@ export type PlatformBusiness = Omit<components["schemas"]["PlatformBusiness"], "
 };
 
 /**
- * El esquema declara la lista de negocios como array, pero la vista pagina
- * (`PageNumberPagination`, 50 por página): se trata como paginada.
+ * La lista de negocios es paginada de verdad (`PageNumberPagination`, 50 por
+ * página) y el esquema ya la declara así; solo se reajusta `results` para que
+ * lleve el `titular` tipado.
  */
 export interface PlatformBusinessPage {
   count: number;

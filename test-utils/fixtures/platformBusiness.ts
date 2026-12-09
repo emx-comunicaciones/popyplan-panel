@@ -30,6 +30,7 @@ export function buildPlatformCharge(overrides: Partial<PlatformCharge> = {}): Pl
     invoice_number: "",
     invoiced_at: null,
     has_invoice: false,
+    event: null,
     business: {
       id: 11,
       name: "Gym Norte",
