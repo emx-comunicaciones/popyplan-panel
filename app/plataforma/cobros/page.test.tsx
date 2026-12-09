@@ -93,6 +93,18 @@ describe("PlataformaCobrosPage", () => {
     expect(within(rows[3]).getAllByText("—").length).toBeGreaterThan(0);
   });
 
+  it("distingue los cobros de plan destacado con su actividad, y sin ella", async () => {
+    const PROMO = buildPlatformCharge({ id: 31, order: "2612PPPP0031", plan: "", kind: "promotion", event: { id: "e1", title: "Yoga al aire libre" } });
+    const PROMO_NO_EVENT = buildPlatformCharge({ id: 32, order: "2612PPPP0032", plan: "", kind: "promotion", event: null });
+    mockApi([PROMO, PROMO_NO_EVENT]);
+    await renderPage();
+    const rows = (await screen.findAllByRole("row")).slice(1);
+    expect(within(rows[0]).getByText("Actividad «Yoga al aire libre»")).toBeInTheDocument();
+    expect(within(rows[0]).getByText("Plan destacado")).toBeInTheDocument();
+    expect(within(rows[1]).getByText("Plan destacado")).toBeInTheDocument();
+    expect(within(rows[1]).queryByText(/Actividad «/)).not.toBeInTheDocument();
+  });
+
   it("el filtro de facturados cambia la consulta", async () => {
     mockApi();
     await renderPage();

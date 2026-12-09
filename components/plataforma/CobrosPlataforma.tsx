@@ -19,6 +19,7 @@ const KIND_KEYS: Record<string, string> = {
   initial: "negocio.cobros.kind.initial",
   renewal: "negocio.cobros.kind.renewal",
   upgrade: "negocio.cobros.kind.upgrade",
+  promotion: "negocio.cobros.kind.promotion",
 };
 
 const PLAN_KEYS: Record<string, string> = {
@@ -208,7 +209,13 @@ export function CobrosPlataforma() {
               header: t("plataforma.cobros.conceptHeader"),
               render: (row) => (
                 <>
-                  {PLAN_KEYS[row.plan] ? t(PLAN_KEYS[row.plan]) : row.plan}
+                  {row.kind === "promotion"
+                    ? row.event
+                      ? t("negocio.cobros.promotionFor", { title: row.event.title })
+                      : null
+                    : PLAN_KEYS[row.plan]
+                      ? t(PLAN_KEYS[row.plan])
+                      : row.plan}
                   <span className="block text-xs text-text-secondary">
                     {KIND_KEYS[row.kind] ? t(KIND_KEYS[row.kind]) : t("negocio.cobros.kind.other")}
                   </span>

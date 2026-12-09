@@ -8,11 +8,12 @@ import { useDownloadChargeInvoice, useMyCharges } from "@/hooks/useMemberships";
 import type { MembershipCharge } from "@/lib/api/types";
 import { formatPlanPrice } from "@/lib/memberships/plans";
 
-/** Tipos de cobro del contrato (`initial|renewal|upgrade`), con reserva a un texto neutro. */
+/** Tipos de cobro del contrato (`initial|renewal|upgrade|promotion`), con reserva a un texto neutro. */
 const KIND_KEYS: Record<string, string> = {
   initial: "negocio.cobros.kind.initial",
   renewal: "negocio.cobros.kind.renewal",
   upgrade: "negocio.cobros.kind.upgrade",
+  promotion: "negocio.cobros.kind.promotion",
 };
 
 const PLAN_KEYS: Record<string, string> = {
@@ -27,7 +28,15 @@ function ChargeRow({ charge, locale }: { charge: MembershipCharge; locale: strin
     ? new Intl.DateTimeFormat(locale, { dateStyle: "long" }).format(new Date(charge.processed_at))
     : "—";
   const total = formatPlanPrice(charge.amount_cents, "eur", locale);
-  const planLabel = PLAN_KEYS[charge.plan] ? t(PLAN_KEYS[charge.plan]) : charge.plan;
+  // Un cobro de «plan destacado» no lleva tarifa (`plan` vacío): se distingue por su tipo y dice qué actividad destacó.
+  const planLabel =
+    charge.kind === "promotion"
+      ? charge.event
+        ? t("negocio.cobros.promotionFor", { title: charge.event.title })
+        : null
+      : PLAN_KEYS[charge.plan]
+        ? t(PLAN_KEYS[charge.plan])
+        : charge.plan;
 
   return (
     <li className="flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -35,7 +44,7 @@ function ChargeRow({ charge, locale }: { charge: MembershipCharge; locale: strin
         <p className="font-medium">
           {date} · {KIND_KEYS[charge.kind] ? t(KIND_KEYS[charge.kind]) : t("negocio.cobros.kind.other")}
         </p>
-        <p className="text-text-secondary">{planLabel}</p>
+        {planLabel ? <p className="text-text-secondary">{planLabel}</p> : null}
         <p className="text-sm text-text-secondary">
           {t("negocio.cobros.breakdown", {
             base: formatPlanPrice(charge.base_cents, "eur", locale),

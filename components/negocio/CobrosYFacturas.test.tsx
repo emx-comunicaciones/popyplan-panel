@@ -28,7 +28,7 @@ const CHARGES = [
     processed_at: "2026-12-09T10:00:00Z", invoice_number: "F-2026-014", invoiced_at: "2026-12-10T10:00:00Z", has_invoice: true },
   { id: 2, order: "2701BBBB0002", plan: "business", kind: "renewal", amount_cents: 2420, base_cents: 2000, vat_cents: 420,
     processed_at: "2027-01-09T10:00:00Z", invoice_number: "", invoiced_at: null, has_invoice: false },
-  { id: 3, order: "2702CCCC0003", plan: "otro_plan", kind: "promotion", amount_cents: 1210, base_cents: 1000, vat_cents: 210,
+  { id: 3, order: "2702CCCC0003", plan: "otro_plan", kind: "otra", amount_cents: 1210, base_cents: 1000, vat_cents: 210,
     processed_at: null, invoice_number: "", invoiced_at: null, has_invoice: false },
 ];
 
@@ -47,6 +47,20 @@ describe("CobrosYFacturas", () => {
     expect(screen.getByText(/Cobro$/)).toBeInTheDocument();
     expect(screen.getByText("otro_plan")).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("distingue los cobros de plan destacado y dice qué actividad destacaron, sin tarifa", async () => {
+    apiFetchMock.mockResolvedValue([
+      { id: 4, order: "2703DDDD0004", plan: "", kind: "promotion", amount_cents: 1210, base_cents: 1000, vat_cents: 210,
+        processed_at: "2027-03-01T10:00:00Z", invoice_number: "", invoiced_at: null, has_invoice: false,
+        event: { id: "e1", title: "Yoga al aire libre" } },
+      { id: 5, order: "2703EEEE0005", plan: "", kind: "promotion", amount_cents: 1210, base_cents: 1000, vat_cents: 210,
+        processed_at: "2027-03-02T10:00:00Z", invoice_number: "", invoiced_at: null, has_invoice: false, event: null },
+    ]);
+    render(<CobrosYFacturas />);
+    expect(await screen.findByText("Actividad «Yoga al aire libre»")).toBeInTheDocument();
+    expect(screen.getAllByText(/Plan destacado/)).toHaveLength(2);
+    expect(screen.queryByText(/Alta de la suscripción/)).not.toBeInTheDocument();
   });
 
   it("descarga la factura del cobro pagado", async () => {
