@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
+import { AgendaCalendarioSync } from "@/components/paraguas/AgendaCalendarioSync";
 import { AgendaImport } from "@/components/paraguas/AgendaImport";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { isEntidadPanelRole } from "@/lib/auth/area";
@@ -32,6 +33,7 @@ export default async function ParaguasImportarPage({ params }: { params: Promise
     <div className="flex flex-col gap-4">
       <h1 className="text-xl font-semibold text-text-base">{t("paraguas.agendaImport.heading")}</h1>
       <AgendaImport orgId={membership.organization_id} slug={slug} />
+      <AgendaCalendarioSync orgId={membership.organization_id} />
     </div>
   );
 }
