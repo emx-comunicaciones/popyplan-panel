@@ -5,6 +5,9 @@
  */
 import type { MembershipMe, MembershipPlan, MembershipPlanCode } from "@/lib/api/types";
 
+/** Condiciones de contratación (suscripción y plan destacado). */
+export const TERMS_URL = "https://popyplan.com/terms";
+
 export const PLAN_CODES: readonly MembershipPlanCode[] = ["business", "business_plus"];
 
 export const FALLBACK_PLANS: MembershipPlan[] = [
@@ -72,4 +75,14 @@ export function checkoutReturnUrls(origin: string) {
 export function trialDaysOf(plans: readonly MembershipPlan[] | undefined): number | null {
   const values = (plans ?? []).map((plan) => plan.trial_days).filter((days): days is number => typeof days === "number");
   return values.length > 0 ? Math.max(...values) : null;
+}
+
+/**
+ * URLs de vuelta del TPV para un plan destacado: la lista de actividades del
+ * negocio. El backend añade `?order=` a `success_url`; la promoción solo se
+ * activa con la notificación firmada, nunca por esta página.
+ */
+export function promotionReturnUrls(origin: string, slug: string) {
+  const back = `${origin}/entidad/${slug}/actividades`;
+  return { successUrl: back, cancelUrl: back };
 }

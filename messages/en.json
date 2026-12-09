@@ -1840,6 +1840,17 @@
     "agendaFeed": {
       "sinAcceso": "You cannot manage the agenda calendar.",
       "desconocido": "The calendar could not be loaded. Try again."
+    },
+    "promotion": {
+      "negocioSinAprobar": "Your business is not yet approved by the platform: you will be able to feature plans once it is.",
+      "negocioInactivo": "Your business has no active subscription. Choose a plan to be able to feature plans.",
+      "planNoDestacable": "This plan cannot be featured: it must be scheduled, in the future, open to any user and carry your business's brand.",
+      "yaDestacado": "This plan is already featured. You will be able to feature it again when it ends.",
+      "noConfigurado": "Card payment is not available right now. Try again later.",
+      "sinPermiso": "Only the business owner can feature plans.",
+      "noEncontrado": "That plan no longer exists or does not belong to your business.",
+      "invalido": "We could not prepare the payment. Reload the page and try again.",
+      "desconocido": "We could not start the payment. Try again in a moment."
     }
   },
   "reports": {
@@ -1959,7 +1970,7 @@
       "actividades": {
         "title": "Activities",
         "summary": "The period's activities with their sign-ups, attendees and organiser. Includes upcoming activities when the period reaches the future.",
-        "details": "The list covers the period you choose, including upcoming activities. The organiser column is only filled if your role can see the nominal list; otherwise it shows '—' rather than a guessed name. Opening the attendance sheet is only offered when the Attendance section is in your menu — a referent sees the activities but no attendance link. Counters per row are sign-ups, attended and not attended for the period. When creating or editing an activity you can set an optional level (beginner, intermediate or advanced); without it, the activity is for all levels. Each activity can be “Sign-up” or “Information only” (no sign-up, capacity or attendance) and can carry an optional https external link. An activity with people signed up cannot become information-only; the server's message is shown in that case.",
+        "details": "The list covers the period you choose, including upcoming activities. The organiser column is only filled if your role can see the nominal list; otherwise it shows '—' rather than a guessed name. Opening the attendance sheet is only offered when the Attendance section is in your menu — a referent sees the activities but no attendance link. Counters per row are sign-ups, attended and not attended for the period. When creating or editing an activity you can set an optional level (beginner, intermediate or advanced); without it, the activity is for all levels. Each activity can be “Sign-up” or “Information only” (no sign-up, capacity or attendance) and can carry an optional https external link. An activity with people signed up cannot become information-only; the server's message is shown in that case. In an active, approved business, the owner can “Feature” a future, open plan: for 7 days it appears first in its municipality's agenda, with a one-off Redsys payment; the featured plans are listed below the table.",
         "actions": [
           "Change the period (includes upcoming activities)",
           "Filter by status",
@@ -1967,7 +1978,8 @@
           "See who is responsible for each one"
         ],
         "tips": [
-          "Extend the period to see upcoming activities, not just past ones."
+          "Extend the period to see upcoming activities, not just past ones.",
+          "In a business, “Feature” only appears on future plans open to any user."
         ],
         "related": [
           "entidad.asistencia",
@@ -6630,7 +6642,8 @@
         "initial": "Subscription start",
         "renewal": "Renewal",
         "upgrade": "Plan change",
-        "other": "Payment"
+        "other": "Payment",
+        "promotion": "Featured plan"
       },
       "breakdown": "Base {base} + VAT {vat} = {total}",
       "download": "Download invoice",
@@ -6638,7 +6651,42 @@
       "downloading": "Downloading…",
       "downloadError": "We could not download the invoice. Please try again.",
       "invoiceNumber": "Invoice {number}",
-      "invoiceSoon": "The invoice will be available here."
+      "invoiceSoon": "The invoice will be available here.",
+      "promotionFor": "Activity “{title}”"
+    },
+    "destacar": {
+      "action": "Feature",
+      "actionAria": "Feature the plan “{title}”",
+      "highlighted": "Featured",
+      "title": "Feature a plan",
+      "forPlan": "Plan: “{title}”",
+      "what": "Featuring puts a future, open plan at the top of its municipality's agenda for a week.",
+      "pointDuration": "It lasts 7 days from when the bank confirms the payment.",
+      "pointFirst": "It appears first in its municipality's agenda, with the “Featured” label.",
+      "pointLimit": "Each listing shows at most 3 featured plans, which rotate every day.",
+      "pointOnePayment": "It is a one-off payment: it does not renew and does not change your subscription.",
+      "price": "The bank shows you the amount on the payment screen, before you confirm. Nothing is charged until you confirm it there.",
+      "consent": "I accept the terms and ask for the plan to be featured as soon as the payment is confirmed.",
+      "cancel": "Cancel",
+      "pay": "Go to payment",
+      "redirecting": "Redirecting to the bank…",
+      "awaitingApproval": "You will be able to feature plans once the platform approves your business.",
+      "sectionTitle": "Featured plans",
+      "sectionIntro": "A featured plan appears first in its municipality's agenda for 7 days. Choose “Feature” on a future, open plan in the table above; payment is one-off, by card on Redsys's secure terminal.",
+      "returnedPending": "You are back from the bank. The plan will be featured as soon as the bank confirms the payment; it usually takes a few seconds.",
+      "returnedConfirmed": "Payment confirmed: your plan is now featured.",
+      "loading": "Loading your featured plans…",
+      "loadError": "We could not load your featured plans.",
+      "empty": "You have not featured any plan yet.",
+      "period": "From {from} to {to}",
+      "pendingHint": "Payment not confirmed: it will start once the bank confirms it.",
+      "amount": "{amount} · order {order}",
+      "status": {
+        "pending": "Payment pending",
+        "scheduled": "Scheduled",
+        "active": "Featured now",
+        "ended": "Ended"
+      }
     }
   }
 }

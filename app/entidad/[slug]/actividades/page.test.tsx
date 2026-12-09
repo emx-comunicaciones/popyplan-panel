@@ -241,9 +241,66 @@ describe("EntidadActividadesPage", () => {
       slug: "gym",
       canManage: true,
       plan: "business",
-      isOwner: true,
       suspended: false,
+      // Titular, pero sin `business_review` aprobado en la membresía: aún no puede destacar.
+      canPromote: false,
+      awaitingApproval: false,
+      returnedOrder: null,
     });
+  });
+
+  function mockBusiness(overrides: Record<string, unknown>) {
+    getServerSessionMock.mockResolvedValue({
+      token: "t",
+      me: buildMe({
+        org_memberships: [
+          buildOrgMembership({
+            role: "titular",
+            organization_slug: "gym",
+            organization_id: 7,
+            organization_type: "negocio",
+            business_plan: "business",
+            ...overrides,
+          }),
+        ],
+      }),
+      platformRole: { role: null },
+    });
+  }
+
+  it("la persona titular de un negocio activo y aprobado puede destacar, y recibe el pedido de vuelta del banco", async () => {
+    mockBusiness({ business_active: true, business_review: "approved" });
+    render(
+      await EntidadActividadesPage({
+        params: Promise.resolve({ slug: "gym" }),
+        searchParams: Promise.resolve({ order: "2612AAAA0001" }),
+      }),
+    );
+    expect(negocioActividadesMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ canPromote: true, awaitingApproval: false, returnedOrder: "2612AAAA0001" }),
+    );
+  });
+
+  it("un negocio inactivo o suspendido no puede destacar; uno pendiente de aprobar lo explica", async () => {
+    mockBusiness({ business_active: false, business_review: "approved" });
+    render(await EntidadActividadesPage({ params: Promise.resolve({ slug: "gym" }), searchParams: Promise.resolve({ order: ["a", "b"] }) }));
+    expect(negocioActividadesMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ canPromote: false, returnedOrder: null }),
+    );
+
+    mockBusiness({ business_active: true, business_review: "pending" });
+    render(await EntidadActividadesPage({ params: Promise.resolve({ slug: "gym" }), searchParams: Promise.resolve({}) }));
+    expect(negocioActividadesMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ canPromote: false, awaitingApproval: true }),
+    );
+  });
+
+  it("quien no es titular nunca puede destacar", async () => {
+    mockBusiness({ role: "moderador", business_active: true, business_review: "approved" });
+    render(await EntidadActividadesPage({ params: Promise.resolve({ slug: "gym" }), searchParams: Promise.resolve({ order: "" }) }));
+    expect(negocioActividadesMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ canPromote: false, awaitingApproval: false, returnedOrder: null }),
+    );
   });
 
   it("un negocio suspendido pasa el aviso al componente, también para quien no es titular", async () => {
@@ -264,6 +321,6 @@ describe("EntidadActividadesPage", () => {
       platformRole: { role: null },
     });
     render(await EntidadActividadesPage({ params: Promise.resolve({ slug: "gym" }) }));
-    expect(negocioActividadesMock).toHaveBeenLastCalledWith(expect.objectContaining({ isOwner: false, suspended: true }));
+    expect(negocioActividadesMock).toHaveBeenLastCalledWith(expect.objectContaining({ suspended: true, canPromote: false }));
   });
 });

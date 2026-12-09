@@ -252,3 +252,16 @@ español, y no se toca en esta ronda):
   los plurales de `eu` repiten «# egun» en `one` y `other` (el test exige la
   misma palabra tras el numeral), y las etiquetas de rol «Argitaratzailea» /
   «Publicador» conviene alinearlas con las de la app.
+
+## Ayuntamiento y plan destacado, tanda 2 (2026-12-09)
+
+- Claves nuevas escritas en `es`/`en` y traducidas a `eu`/`ca` de forma
+  asistida: `paraguas.{cifras,feed,perfil,equipo}.*`, `paraguas.inicio.agenda*`,
+  `paraguas.agenda.stats`, `menu.paraguas.{perfil,equipo}`,
+  `pages.paraguas.{perfil,equipo,cifras}`, `help.paraguas.{cifras,perfil,equipo}`,
+  `negocio.destacar.*`, `negocio.alta.{trialTitleDays,trialBodyDays,noTrial*}`,
+  `negocio.cobros.{kind.promotion,promotionFor}`, `negocio.stats.promotedViews*`,
+  `errors.promotion.*`, `errors.agendaFeed.*` y `errors.negocioStats.sinAccesoAgenda`.
+  **Pendientes de revisión nativa.** Texto legal por revisar con el propietario:
+  `negocio.destacar.consent` (sin derecho de desistimiento citado, a diferencia
+  del de la suscripción).

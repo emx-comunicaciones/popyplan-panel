@@ -18,7 +18,7 @@ import {
   useResumeSubscription,
   useStartCheckout,
 } from "@/hooks/useMemberships";
-import { FALLBACK_PLANS, formatPlanPrice, hasActiveSubscription } from "@/lib/memberships/plans";
+import { FALLBACK_PLANS, TERMS_URL, formatPlanPrice, hasActiveSubscription } from "@/lib/memberships/plans";
 import { isTrialing, trialDaysLeft } from "@/lib/memberships/trial";
 import { submitRedsysForm } from "@/lib/memberships/redsys";
 
@@ -29,8 +29,6 @@ function bodyCode(error: unknown): string | undefined {
   }
   return undefined;
 }
-
-const TERMS_URL = "https://popyplan.com/terms";
 
 type Notice =
   | "alreadySubscribed"

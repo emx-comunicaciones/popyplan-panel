@@ -1840,6 +1840,17 @@
     "agendaFeed": {
       "sinAcceso": "Ezin duzu agendaren egutegia kudeatu.",
       "desconocido": "Ezin izan da egutegia kargatu. Saiatu berriro."
+    },
+    "promotion": {
+      "negocioSinAprobar": "Zure negozioa ez dago oraindik plataformak onartuta: planak nabarmendu ahal izango dituzu onartzen duenean.",
+      "negocioInactivo": "Zure negozioak ez du harpidetza aktiborik. Aukeratu tarifa bat planak nabarmentzeko.",
+      "planNoDestacable": "Plan hau ezin da nabarmendu: programatuta, etorkizunekoa, edozein erabiltzailerentzat irekia eta zure negozioaren markarekin egon behar du.",
+      "yaDestacado": "Plan hau nabarmenduta dago jada. Berriz nabarmendu ahal izango duzu amaitzen denean.",
+      "noConfigurado": "Txartelaz ordaintzea ez dago eskuragarri une honetan. Saiatu geroago.",
+      "sinPermiso": "Negozioaren titularrak soilik nabarmendu ditzake planak.",
+      "noEncontrado": "Plan hori ez da existitzen edo ez da zure negozioarena.",
+      "invalido": "Ezin izan dugu ordainketa prestatu. Birkargatu orria eta saiatu berriro.",
+      "desconocido": "Ezin izan dugu ordainketa hasi. Saiatu berriro une batean."
     }
   },
   "reports": {
@@ -1959,7 +1970,7 @@
       "actividades": {
         "title": "Jarduerak",
         "summary": "Aldiko jarduerak, izena emandakoekin, bertaratutakoekin eta arduradunarekin. Aldiak etorkizunera iristen denean datozen jarduerak ere barne hartzen ditu.",
-        "details": "Zerrendak aukeratzen duzun aldia hartzen du, datozen jarduerak barne. Arduradunaren zutabea soilik betetzen da zure rola zerrenda nominala ikusi dezakeenean; bestela '—' erakusten du, asmatutako izen baten ordez. Bertaratze-orria irekitzeko aukera soilik eskaintzen da Bertaratzea atala zure menuan dagoenean — erreferenteak jarduerak ikusten ditu, baina bertaratzerako estekarik ez. Lerro bakoitzeko kontagailuak aldiko izena-emateak, joan direnak eta ez joan direnak dira. Jarduera bat sortzean edo editatzean aukerako maila bat adieraz dezakezu (hasiberria, ertaina edo aurreratua); hori gabe, jarduera maila guztietarako da. Jarduera bakoitza «Izena emateko» edo «Informazioa soilik» izan daiteke (izen-ematerik, edukierarik edo bertaratzerik gabe), eta aukerako https kanpo-esteka eraman dezake. Jendea apuntatuta duen jarduera ezin da informatibo bihurtu; kasu horretan zerbitzariaren mezua erakusten da.",
+        "details": "Zerrendak aukeratzen duzun aldia hartzen du, datozen jarduerak barne. Arduradunaren zutabea soilik betetzen da zure rola zerrenda nominala ikusi dezakeenean; bestela '—' erakusten du, asmatutako izen baten ordez. Bertaratze-orria irekitzeko aukera soilik eskaintzen da Bertaratzea atala zure menuan dagoenean — erreferenteak jarduerak ikusten ditu, baina bertaratzerako estekarik ez. Lerro bakoitzeko kontagailuak aldiko izena-emateak, joan direnak eta ez joan direnak dira. Jarduera bat sortzean edo editatzean aukerako maila bat adieraz dezakezu (hasiberria, ertaina edo aurreratua); hori gabe, jarduera maila guztietarako da. Jarduera bakoitza «Izena emateko» edo «Informazioa soilik» izan daiteke (izen-ematerik, edukierarik edo bertaratzerik gabe), eta aukerako https kanpo-esteka eraman dezake. Jendea apuntatuta duen jarduera ezin da informatibo bihurtu; kasu horretan zerbitzariaren mezua erakusten da. Negozio aktibo eta onartu batean, titularrak etorkizuneko plan ireki bat «Nabarmendu» dezake: 7 egunez lehenengo agertzen da bere udalerriko agendan, Redsys bidezko ordainketa bakarrarekin; plan nabarmenduak taularen azpian zerrendatzen dira.",
         "actions": [
           "Aldatu aldia (datozen jarduerak barne)",
           "Egoeraren arabera iragazi",
@@ -1967,7 +1978,8 @@
           "Bakoitzaren arduraduna nor den ikusi"
         ],
         "tips": [
-          "Luzatu aldia datozen jarduerak ikusteko, iraganak ez ezik."
+          "Luzatu aldia datozen jarduerak ikusteko, iraganak ez ezik.",
+          "Negozio batean, «Nabarmendu» edozein erabiltzailerentzat irekiak diren etorkizuneko planetan soilik agertzen da."
         ],
         "related": [
           "entidad.asistencia",
@@ -6630,7 +6642,8 @@
         "initial": "Harpidetzaren alta",
         "renewal": "Berritzea",
         "upgrade": "Tarifa-aldaketa",
-        "other": "Kobrantza"
+        "other": "Kobrantza",
+        "promotion": "Plan nabarmendua"
       },
       "breakdown": "Oinarria {base} + BEZ {vat} = {total}",
       "download": "Deskargatu faktura",
@@ -6638,7 +6651,42 @@
       "downloading": "Deskargatzen…",
       "downloadError": "Ezin izan dugu faktura deskargatu. Saiatu berriro.",
       "invoiceNumber": "{number} faktura",
-      "invoiceSoon": "Faktura hemen egongo da eskuragarri."
+      "invoiceSoon": "Faktura hemen egongo da eskuragarri.",
+      "promotionFor": "«{title}» jarduera"
+    },
+    "destacar": {
+      "action": "Nabarmendu",
+      "actionAria": "Nabarmendu «{title}» plana",
+      "highlighted": "Nabarmendua",
+      "title": "Plan bat nabarmendu",
+      "forPlan": "Plana: «{title}»",
+      "what": "Nabarmentzeak etorkizuneko plan ireki bat bere udalerriko agendaren goialdean jartzen du aste batez.",
+      "pointDuration": "7 egun irauten du, bankuak ordainketa berretsi duenetik.",
+      "pointFirst": "Lehenengo agertzen da bere udalerriko agendan, «Nabarmendua» etiketarekin.",
+      "pointLimit": "Zerrenda bakoitzean gehienez 3 plan nabarmendu agertzen dira, egunero txandakatzen direnak.",
+      "pointOnePayment": "Ordainketa bakarra da: ez da berritzen eta ez du zure harpidetza aldatzen.",
+      "price": "Zenbatekoa bankuak erakusten dizu ordainketa-pantailan, berretsi aurretik. Ez da ezer kobratzen han berretsi arte.",
+      "consent": "Baldintzak onartzen ditut eta ordainketa berretsi bezain laster plana nabarmentzea eskatzen dut.",
+      "cancel": "Utzi",
+      "pay": "Joan ordainketara",
+      "redirecting": "Bankura birbideratzen…",
+      "awaitingApproval": "Planak nabarmendu ahal izango dituzu plataformak zure negozioa onartzen duenean.",
+      "sectionTitle": "Plan nabarmenduak",
+      "sectionIntro": "Plan nabarmendu bat lehenengo agertzen da bere udalerriko agendan 7 egunez. Aukeratu «Nabarmendu» goiko taulako plan ireki eta etorkizuneko batean; ordainketa bakarra da eta txartelaz egiten da Redsys-en TPV seguruan.",
+      "returnedPending": "Bankutik itzuli zara. Plana nabarmenduko da bankuak ordainketa berretsi bezain laster; normalean segundo batzuk behar ditu.",
+      "returnedConfirmed": "Ordainketa berretsita: zure plana nabarmenduta dago.",
+      "loading": "Zure plan nabarmenduak kargatzen…",
+      "loadError": "Ezin izan ditugu zure plan nabarmenduak kargatu.",
+      "empty": "Oraindik ez duzu planik nabarmendu.",
+      "period": "{from} eta {to} artean",
+      "pendingHint": "Ordainketa berretsi gabe: bankuak berretsi bezain laster aktibatuko da.",
+      "amount": "{amount} · eskaera {order}",
+      "status": {
+        "pending": "Ordainketa berretsi gabe",
+        "scheduled": "Programatuta",
+        "active": "Orain nabarmenduta",
+        "ended": "Amaituta"
+      }
     }
   }
 }

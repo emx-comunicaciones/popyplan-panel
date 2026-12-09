@@ -1840,6 +1840,17 @@
     "agendaFeed": {
       "sinAcceso": "No puedes gestionar el calendario de la agenda.",
       "desconocido": "No se pudo cargar el calendario. Inténtalo de nuevo."
+    },
+    "promotion": {
+      "negocioSinAprobar": "Tu negocio aún no está aprobado por la plataforma: podrás destacar planes cuando lo esté.",
+      "negocioInactivo": "Tu negocio no tiene una suscripción activa. Elige una tarifa para poder destacar planes.",
+      "planNoDestacable": "Este plan no se puede destacar: tiene que estar programado, ser futuro, estar abierto a cualquier usuario y llevar la marca de tu negocio.",
+      "yaDestacado": "Este plan ya está destacado. Podrás volver a destacarlo cuando termine.",
+      "noConfigurado": "El pago con tarjeta no está disponible ahora mismo. Inténtalo más tarde.",
+      "sinPermiso": "Solo la persona titular del negocio puede destacar planes.",
+      "noEncontrado": "Ese plan ya no existe o no es de tu negocio.",
+      "invalido": "No hemos podido preparar el pago. Recarga la página e inténtalo de nuevo.",
+      "desconocido": "No hemos podido iniciar el pago. Inténtalo de nuevo en un momento."
     }
   },
   "reports": {
@@ -1959,7 +1970,7 @@
       "actividades": {
         "title": "Actividades",
         "summary": "Las actividades del periodo con sus inscritos, asistentes y responsable. Incluye las actividades que vienen cuando el periodo alcanza el futuro.",
-        "details": "La lista cubre el periodo que elijas, incluidas las actividades que aún no han empezado. La columna de responsable solo se rellena si tu rol puede ver la lista nominal; si no, muestra «—» en lugar de un nombre inventado. La entrada a la lista de asistencia solo se ofrece cuando la sección Asistencia está en tu menú: un referente ve las actividades pero sin enlace a asistencia. Los contadores de cada fila son inscritos, asistió y no asistió del periodo. Al crear o editar una actividad puedes indicar un nivel opcional (principiante, intermedio o avanzado); sin él, la actividad es para todos los niveles. Cada actividad puede ser «Para apuntarse» o «Solo informativa» (sin inscripción, aforo ni asistencia), y llevar un enlace externo https opcional. Una actividad con gente apuntada no puede pasar a informativa; en ese caso se muestra el aviso del servidor.",
+        "details": "La lista cubre el periodo que elijas, incluidas las actividades que aún no han empezado. La columna de responsable solo se rellena si tu rol puede ver la lista nominal; si no, muestra «—» en lugar de un nombre inventado. La entrada a la lista de asistencia solo se ofrece cuando la sección Asistencia está en tu menú: un referente ve las actividades pero sin enlace a asistencia. Los contadores de cada fila son inscritos, asistió y no asistió del periodo. Al crear o editar una actividad puedes indicar un nivel opcional (principiante, intermedio o avanzado); sin él, la actividad es para todos los niveles. Cada actividad puede ser «Para apuntarse» o «Solo informativa» (sin inscripción, aforo ni asistencia), y llevar un enlace externo https opcional. Una actividad con gente apuntada no puede pasar a informativa; en ese caso se muestra el aviso del servidor. En un negocio activo y aprobado, la persona titular puede «Destacar» un plan futuro y abierto: durante 7 días sale primero en la agenda de su municipio, con pago único por Redsys; sus planes destacados se listan debajo de la tabla.",
         "actions": [
           "Cambiar el periodo (incluye las actividades que vienen)",
           "Filtrar por estado",
@@ -1967,7 +1978,8 @@
           "Ver quién es responsable de cada una"
         ],
         "tips": [
-          "Amplía el periodo para ver las actividades que vienen, no solo las pasadas."
+          "Amplía el periodo para ver las actividades que vienen, no solo las pasadas.",
+          "En un negocio, «Destacar» solo aparece en planes futuros y abiertos a cualquier usuario."
         ],
         "related": [
           "entidad.asistencia",
@@ -6630,7 +6642,8 @@
         "initial": "Alta de la suscripción",
         "renewal": "Renovación",
         "upgrade": "Cambio de tarifa",
-        "other": "Cobro"
+        "other": "Cobro",
+        "promotion": "Plan destacado"
       },
       "breakdown": "Base {base} + IVA {vat} = {total}",
       "download": "Descargar factura",
@@ -6638,7 +6651,42 @@
       "downloading": "Descargando…",
       "downloadError": "No hemos podido descargar la factura. Inténtalo de nuevo.",
       "invoiceNumber": "Factura {number}",
-      "invoiceSoon": "La factura estará disponible aquí."
+      "invoiceSoon": "La factura estará disponible aquí.",
+      "promotionFor": "Actividad «{title}»"
+    },
+    "destacar": {
+      "action": "Destacar",
+      "actionAria": "Destacar el plan «{title}»",
+      "highlighted": "Destacado",
+      "title": "Destacar un plan",
+      "forPlan": "Plan: «{title}»",
+      "what": "Destacar sube un plan futuro y abierto a lo más alto de la agenda de su municipio durante una semana.",
+      "pointDuration": "Dura 7 días desde que el banco confirma el pago.",
+      "pointFirst": "Sale primero en la agenda de su municipio, con la etiqueta «Destacado».",
+      "pointLimit": "En cada listado salen como mucho 3 planes destacados, que rotan cada día.",
+      "pointOnePayment": "Es un pago único: no se renueva ni cambia tu suscripción.",
+      "price": "El importe te lo muestra el banco en la pantalla de pago, antes de confirmar. No se cobra nada hasta que lo confirmas allí.",
+      "consent": "Acepto las condiciones y solicito que el plan se destaque en cuanto se confirme el pago.",
+      "cancel": "Cancelar",
+      "pay": "Ir al pago",
+      "redirecting": "Redirigiendo al banco…",
+      "awaitingApproval": "Podrás destacar planes cuando la plataforma apruebe tu negocio.",
+      "sectionTitle": "Planes destacados",
+      "sectionIntro": "Un plan destacado sale primero en la agenda de su municipio durante 7 días. Elige «Destacar» en un plan futuro y abierto de la tabla de arriba; el pago es único y se hace con tarjeta en el TPV seguro de Redsys.",
+      "returnedPending": "Hemos recibido tu vuelta del banco. El plan se destacará en cuanto el banco confirme el pago; suele tardar unos segundos.",
+      "returnedConfirmed": "Pago confirmado: tu plan ya está destacado.",
+      "loading": "Cargando tus planes destacados…",
+      "loadError": "No hemos podido cargar tus planes destacados.",
+      "empty": "Todavía no has destacado ningún plan.",
+      "period": "Del {from} al {to}",
+      "pendingHint": "Pago sin confirmar: se activará cuando el banco lo confirme.",
+      "amount": "{amount} · pedido {order}",
+      "status": {
+        "pending": "Pago sin confirmar",
+        "scheduled": "Programado",
+        "active": "Destacado ahora",
+        "ended": "Terminado"
+      }
     }
   }
 }

@@ -1840,6 +1840,17 @@
     "agendaFeed": {
       "sinAcceso": "No pots gestionar el calendari de l'agenda.",
       "desconocido": "No s'ha pogut carregar el calendari. Torna-ho a provar."
+    },
+    "promotion": {
+      "negocioSinAprobar": "El teu negoci encara no està aprovat per la plataforma: podràs destacar plans quan ho estigui.",
+      "negocioInactivo": "El teu negoci no té una subscripció activa. Tria una tarifa per poder destacar plans.",
+      "planNoDestacable": "Aquest pla no es pot destacar: ha d'estar programat, ser futur, estar obert a qualsevol usuari i portar la marca del teu negoci.",
+      "yaDestacado": "Aquest pla ja està destacat. Podràs tornar a destacar-lo quan acabi.",
+      "noConfigurado": "El pagament amb targeta no està disponible ara mateix. Torna-ho a provar més tard.",
+      "sinPermiso": "Només la persona titular del negoci pot destacar plans.",
+      "noEncontrado": "Aquest pla ja no existeix o no és del teu negoci.",
+      "invalido": "No hem pogut preparar el pagament. Recarrega la pàgina i torna-ho a provar.",
+      "desconocido": "No hem pogut iniciar el pagament. Torna-ho a provar d'aquí a un moment."
     }
   },
   "reports": {
@@ -1959,7 +1970,7 @@
       "actividades": {
         "title": "Activitats",
         "summary": "Les activitats del període amb els seus inscrits, assistents i responsable. Inclou les activitats que vénen quan el període arriba al futur.",
-        "details": "La llista cobreix el període que tries, incloses les activitats que vénen. La columna de responsable només s'omple si el teu rol pot veure la llista nominal; si no, mostra «—» en lloc d'un nom inventat. Obrir la llista d'assistència només s'ofereix quan la secció d'Assistència és al teu menú: un referent veu les activitats però cap enllaç d'assistència. Els comptadors de cada fila són inscrits, ha assistit i no ha assistit del període. En crear o editar una activitat pots indicar un nivell opcional (principiant, intermedi o avançat); sense ell, l'activitat és per a tots els nivells. Cada activitat pot ser «Per apuntar-s'hi» o «Només informativa» (sense inscripció, aforament ni assistència) i pot portar un enllaç extern https opcional. Una activitat amb gent apuntada no pot passar a informativa; en aquest cas es mostra l'avís del servidor.",
+        "details": "La llista cobreix el període que tries, incloses les activitats que vénen. La columna de responsable només s'omple si el teu rol pot veure la llista nominal; si no, mostra «—» en lloc d'un nom inventat. Obrir la llista d'assistència només s'ofereix quan la secció d'Assistència és al teu menú: un referent veu les activitats però cap enllaç d'assistència. Els comptadors de cada fila són inscrits, ha assistit i no ha assistit del període. En crear o editar una activitat pots indicar un nivell opcional (principiant, intermedi o avançat); sense ell, l'activitat és per a tots els nivells. Cada activitat pot ser «Per apuntar-s'hi» o «Només informativa» (sense inscripció, aforament ni assistència) i pot portar un enllaç extern https opcional. Una activitat amb gent apuntada no pot passar a informativa; en aquest cas es mostra l'avís del servidor. En un negoci actiu i aprovat, la persona titular pot «Destacar» un pla futur i obert: durant 7 dies surt primer a l'agenda del seu municipi, amb pagament únic per Redsys; els plans destacats es llisten sota la taula.",
         "actions": [
           "Canviar el període (inclou les activitats que vénen)",
           "Filtrar per estat",
@@ -1967,7 +1978,8 @@
           "Veure qui n'és el responsable"
         ],
         "tips": [
-          "Amplia el període per veure també les activitats que vénen, no només les passades."
+          "Amplia el període per veure també les activitats que vénen, no només les passades.",
+          "En un negoci, «Destacar» només apareix en plans futurs i oberts a qualsevol usuari."
         ],
         "related": [
           "entidad.asistencia",
@@ -6630,7 +6642,8 @@
         "initial": "Alta de la subscripció",
         "renewal": "Renovació",
         "upgrade": "Canvi de tarifa",
-        "other": "Cobrament"
+        "other": "Cobrament",
+        "promotion": "Pla destacat"
       },
       "breakdown": "Base {base} + IVA {vat} = {total}",
       "download": "Descarrega la factura",
@@ -6638,7 +6651,42 @@
       "downloading": "Descarregant…",
       "downloadError": "No hem pogut descarregar la factura. Torna-ho a provar.",
       "invoiceNumber": "Factura {number}",
-      "invoiceSoon": "La factura estarà disponible aquí."
+      "invoiceSoon": "La factura estarà disponible aquí.",
+      "promotionFor": "Activitat «{title}»"
+    },
+    "destacar": {
+      "action": "Destaca",
+      "actionAria": "Destaca el pla «{title}»",
+      "highlighted": "Destacat",
+      "title": "Destacar un pla",
+      "forPlan": "Pla: «{title}»",
+      "what": "Destacar puja un pla futur i obert al capdamunt de l'agenda del seu municipi durant una setmana.",
+      "pointDuration": "Dura 7 dies des que el banc confirma el pagament.",
+      "pointFirst": "Surt primer a l'agenda del seu municipi, amb l'etiqueta «Destacat».",
+      "pointLimit": "A cada llistat surten com a màxim 3 plans destacats, que roten cada dia.",
+      "pointOnePayment": "És un pagament únic: no es renova ni canvia la teva subscripció.",
+      "price": "L'import te'l mostra el banc a la pantalla de pagament, abans de confirmar. No es cobra res fins que ho confirmes allà.",
+      "consent": "Accepto les condicions i sol·licito que el pla es destaqui tan bon punt es confirmi el pagament.",
+      "cancel": "Cancel·la",
+      "pay": "Anar al pagament",
+      "redirecting": "Redirigint al banc…",
+      "awaitingApproval": "Podràs destacar plans quan la plataforma aprovi el teu negoci.",
+      "sectionTitle": "Plans destacats",
+      "sectionIntro": "Un pla destacat surt primer a l'agenda del seu municipi durant 7 dies. Tria «Destaca» en un pla futur i obert de la taula de dalt; el pagament és únic i es fa amb targeta al TPV segur de Redsys.",
+      "returnedPending": "Has tornat del banc. El pla es destacarà tan bon punt el banc confirmi el pagament; sol tardar uns segons.",
+      "returnedConfirmed": "Pagament confirmat: el teu pla ja està destacat.",
+      "loading": "Carregant els teus plans destacats…",
+      "loadError": "No hem pogut carregar els teus plans destacats.",
+      "empty": "Encara no has destacat cap pla.",
+      "period": "Del {from} al {to}",
+      "pendingHint": "Pagament sense confirmar: s'activarà quan el banc el confirmi.",
+      "amount": "{amount} · comanda {order}",
+      "status": {
+        "pending": "Pagament pendent",
+        "scheduled": "Programat",
+        "active": "Destacat ara",
+        "ended": "Acabat"
+      }
     }
   }
 }

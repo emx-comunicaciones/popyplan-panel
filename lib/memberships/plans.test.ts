@@ -8,6 +8,7 @@ import {
   hasActiveSubscription,
   parsePlanParam,
   planIncludesCommunities,
+  promotionReturnUrls,
   trialDaysOf,
 } from "./plans";
 
@@ -71,5 +72,14 @@ describe("trialDaysOf", () => {
     expect(trialDaysOf([plan()])).toBeNull();
     expect(trialDaysOf([])).toBeNull();
     expect(trialDaysOf(undefined)).toBeNull();
+  });
+});
+
+describe("promotionReturnUrls", () => {
+  it("vuelve a las actividades del negocio, con el origen del panel", () => {
+    expect(promotionReturnUrls("https://panel.popyplan.com", "gym")).toEqual({
+      successUrl: "https://panel.popyplan.com/entidad/gym/actividades",
+      cancelUrl: "https://panel.popyplan.com/entidad/gym/actividades",
+    });
   });
 });

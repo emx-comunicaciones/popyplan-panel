@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { ActividadForm } from "@/components/entidad/ActividadForm";
@@ -48,6 +48,11 @@ export interface ActividadesTableProps {
   canManage: boolean;
   /** Espacios que ofrece el formulario al crear (por defecto, los tres; un negocio no ofrece «solo la entidad»). */
   audiences?: readonly EventAudience[];
+  /**
+   * Acción extra de cada fila (junto a «Editar» y «Cancelar»; solo con
+   * `canManage`): el negocio la usa para «Destacar» un plan.
+   */
+  renderRowAction?: (event: EntityEventRow) => ReactNode;
 }
 
 const ENTITY_EVENTS_ERROR_KEYS = {
@@ -97,7 +102,7 @@ const CANCEL_EVENT_ERROR_KEYS: Record<EventMutationErrorKind, string> = {
   desconocido: "errors.eventMutation.desconocidoCancelar",
 };
 
-export function ActividadesTable({ orgId, slug, canOpenAttendance, canManage, audiences }: ActividadesTableProps) {
+export function ActividadesTable({ orgId, slug, canOpenAttendance, canManage, audiences, renderRowAction }: ActividadesTableProps) {
   const [status, setStatus] = useState<EntityEventStatus | "">("");
   const [preset, setPreset] = useState<PeriodPreset>("proximos");
   // El periodo inicial se calcula una vez (no en cada render): `useQuery`
@@ -232,10 +237,11 @@ export function ActividadesTable({ orgId, slug, canOpenAttendance, canManage, au
                   <td className="px-3 py-1.5 text-text-base">{formatCount(event.no_show, event.suppressed)}</td>
                   {canManage ? (
                     <td className="px-3 py-1.5 text-text-base">
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-2">
                         <Button type="button" variant="secondary" onClick={() => setEditingId(event.id)}>
                           {t("edit")}
                         </Button>
+                        {renderRowAction?.(event)}
                         {event.status === "scheduled" ? (
                           <Button
                             type="button"
