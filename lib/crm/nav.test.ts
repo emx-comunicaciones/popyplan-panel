@@ -12,8 +12,8 @@ describe("menú del CRM", () => {
 
   it("configuración solo para dirección comercial y administración", () => {
     expect(crmSectionsFor("sales")).not.toContain("configuracion");
-    expect(crmSectionsFor("sales")).toHaveLength(11);
+    expect(crmSectionsFor("sales")).toHaveLength(12);
     expect(crmSectionsFor("sales_lead")).toContain("configuracion");
-    expect(crmSectionsFor("superadmin")).toHaveLength(12);
+    expect(crmSectionsFor("superadmin")).toHaveLength(13);
   });
 });

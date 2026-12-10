@@ -385,6 +385,9 @@
       },
       "comercialConfiguracion": {
         "title": "Configuració"
+      },
+      "comercialBuzon": {
+        "title": "Bústia"
       }
     }
   },
@@ -1731,7 +1734,9 @@
       "invalido": "Revisa les dades: alguna no és vàlida.",
       "duplicado": "Ja existeix alguna cosa semblant.",
       "noEncontrado": "No existeix o no la portes tu.",
-      "desconocido": "No s'ha pogut completar. Torna-ho a provar."
+      "desconocido": "No s'ha pogut completar. Torna-ho a provar.",
+      "ocupado": "Ara no es pot: la bústia no està connectada, ja hi ha una lectura en marxa o el correu ja s'havia tractat.",
+      "demasiadoPronto": "Fa poc que s'ha llançat una lectura a mà. Espera uns minuts abans de demanar-ne una altra."
     }
   },
   "reports": {
@@ -2960,6 +2965,26 @@
         "related": [
           "plataforma.comercial",
           "plataforma.comercialPipeline"
+        ]
+      },
+      "comercialBuzon": {
+        "title": "Bústia",
+        "summary": "Els correus d'info@popyplan.com, resumits i posats a l'historial de l'entitat que correspongui.",
+        "details": "Un cop al dia es llegeix la bústia comercial i cada correu s'emparella amb la seva entitat pel contacte, el fil o el domini. Del correu només es guarda un resum, mai el text sencer. Allò que no se sap de qui és queda a «Sense assignar» perquè la direcció comercial l'assigni, l'ignori o en creï l'entitat. Un correu que demana resposta crea una tasca.",
+        "actions": [
+          "Veure l'estat de l'última lectura i llançar-ne una altra",
+          "Assignar un correu a una entitat o ignorar-lo",
+          "Crear entitats a partir dels correus enviats"
+        ],
+        "tips": [
+          "Entre dues lectures manuals han de passar 5 minuts.",
+          "Els comercials només veuen els correus de les seves entitats."
+        ],
+        "audience": "Tot l'equip comercial ho pot consultar; només hi actuen la direcció comercial i l'administració.",
+        "related": [
+          "plataforma.comercial",
+          "plataforma.comercialEntidades",
+          "plataforma.comercialTareas"
         ]
       }
     }
@@ -4419,7 +4444,8 @@
       "oportunidades": "Oportunitats",
       "documentos": "Documents",
       "informes": "Informes",
-      "configuracion": "Configuració"
+      "configuracion": "Configuració",
+      "buzon": "Bústia"
     },
     "shell": {
       "noAccess": "El CRM comercial és només per a direcció comercial, comercials i administració de la plataforma.",
@@ -4864,7 +4890,8 @@
         "conversion": "Conversió des de la fase anterior",
         "averageDays": "Dies mitjans a la fase",
         "days": "{count, plural, one {# dia} other {# dies}}"
-      }
+      },
+      "mailboxNotice": "{count, plural, one {# correu sense assignar a la bústia} other {# correus sense assignar a la bústia}}"
     },
     "reports": {
       "error": "No disponible: no s'ha pogut carregar l'informe. Torna-ho a provar.",
@@ -5588,7 +5615,8 @@
           "result": "resultat",
           "occurred_at": "data",
           "duration_minutes": "durada"
-        }
+        },
+        "fromMailbox": "De la bústia"
       },
       "contacts": {
         "empty": "Aquesta entitat encara no té contactes.",
@@ -5719,6 +5747,123 @@
         "next": "Següent",
         "page": "Pàgina {page} de {pages}"
       }
+    },
+    "mailbox": {
+      "loading": "Carregant…",
+      "loadError": "No disponible: no s'ha pogut carregar l'estat de la bústia. Torna-ho a provar.",
+      "notConfigured": {
+        "title": "La bústia no està connectada",
+        "description": "Encara no es llegeixen els correus d'info@popyplan.com. La connecta l'equip tècnic; quan estigui a punt, els correus apareixeran aquí i resumits a l'historial de cada entitat."
+      },
+      "status": {
+        "heading": "Estat de la bústia",
+        "never": "Encara no s'ha llegit la bústia.",
+        "running": "Llegint la bústia ara mateix…",
+        "last": "Última lectura: {date} ({trigger}).",
+        "trigger": {
+          "schedule": "automàtica",
+          "manual": "a mà"
+        },
+        "result": {
+          "ok": "Resultat: correcta.",
+          "error": "Resultat: amb un error. Allò que ja s'havia llegit es conserva.",
+          "running": "Resultat: en curs."
+        }
+      },
+      "counters": {
+        "heading": "Què va passar en aquesta lectura",
+        "fetched": "Correus revisats",
+        "new": "Correus nous",
+        "known": "Ja coneguts",
+        "matched": "Emparellats amb una entitat",
+        "unmatched": "Sense assignar",
+        "bounces": "Rebots",
+        "auto_replies": "Respostes automàtiques",
+        "ai_summaries": "Resums amb IA",
+        "fallback_summaries": "Resums bàsics",
+        "tasks": "Tasques creades"
+      },
+      "syncNow": "Llegeix ara",
+      "syncing": "Llegint…",
+      "syncQueued": "Lectura llançada. Aquesta pantalla s'actualitzarà sola.",
+      "tabs": {
+        "label": "Estat dels correus",
+        "unmatched": "Sense assignar",
+        "unmatchedCount": "Sense assignar ({count})",
+        "matched": "En seguiment",
+        "ignored": "Ignorats"
+      },
+      "direction": {
+        "label": "Mostra",
+        "all": "Rebuts i enviats",
+        "in": "Rebuts",
+        "out": "Enviats"
+      },
+      "list": {
+        "caption": "Correus de la bústia",
+        "loadError": "No disponible: no s'han pogut carregar els correus. Torna-ho a provar.",
+        "empty": {
+          "unmatched": "No hi ha correus sense assignar.",
+          "matched": "Encara no hi ha correus en seguiment.",
+          "ignored": "No hi ha correus ignorats."
+        }
+      },
+      "message": {
+        "from": "De {name}",
+        "to": "Per a {name}",
+        "noSubject": "(sense assumpte)",
+        "noSummary": "Encara sense resum.",
+        "needsReply": "Demana resposta",
+        "contact": "Contacte: {name}",
+        "select": "Selecciona el correu «{subject}»",
+        "assignFor": "Assigna a una entitat: {subject}",
+        "ignoreFor": "Ignora: {subject}"
+      },
+      "category": {
+        "reply": "Resposta",
+        "auto_reply": "Resposta automàtica",
+        "bounce": "Rebot",
+        "outgoing": "Enviat",
+        "other": "Altre"
+      },
+      "actions": {
+        "assign": "Assigna a una entitat",
+        "ignore": "Ignora",
+        "createAccounts": "Crea entitats des dels enviats ({count})",
+        "selectHint": "Marca correus enviats per crear-ne les entitats."
+      },
+      "assign": {
+        "title": "Assigna el correu a una entitat",
+        "account": "Entitat",
+        "rememberIn": "Recorda aquest remitent com a contacte",
+        "rememberOut": "Recorda el destinatari com a contacte",
+        "submit": "Assigna",
+        "pending": "Assignant…"
+      },
+      "ignore": {
+        "title": "Ignora aquest correu",
+        "description": "Surt de «Sense assignar» i no es guardarà el seu resum. Des del tauler no es pot desfer.",
+        "confirm": "Ignora"
+      },
+      "createAccounts": {
+        "title": "Crea entitats des dels enviats",
+        "description": "{count, plural, one {Es crearà una entitat d'ajuntament per al destinatari del correu seleccionat.} other {Es crearà una entitat d'ajuntament per a cada destinatari dels # correus seleccionats.}} Tindran l'etiqueta «Revisar nom» i no es dupliquen les que ja existeixen.",
+        "confirm": "Crea entitats"
+      },
+      "result": {
+        "created": "{count, plural, one {S'ha creat # entitat.} other {S'han creat # entitats.}}",
+        "processed": "{count, plural, one {S'ha tractat # correu.} other {S'han tractat # correus.}}",
+        "skipped": "{count, plural, one {S'ha saltat # correu:} other {S'han saltat # correus:}}",
+        "skippedItem": "{subject}: {reason}",
+        "dismiss": "Tanca l'avís"
+      },
+      "pagination": {
+        "label": "Paginació",
+        "previous": "Anterior",
+        "next": "Següent",
+        "page": "Pàgina {page} de {pages}"
+      },
+      "fromMailbox": "De la bústia"
     }
   },
   "cuenta": {

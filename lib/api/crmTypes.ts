@@ -46,6 +46,36 @@ export type CrmNotification = S["CrmNotification"];
 export type CrmNotificationKind = S["CrmNotificationKindEnum"];
 export type CrmImportRow = S["CrmImportRow"];
 
+/**
+ * Buzón (`docs/CRM.md` del backend, «Buzón»). El esquema generado dice
+ * `last_status`/`last_trigger` como `string` y los contadores como un
+ * diccionario libre: se estrechan a mano con los valores del contrato.
+ */
+export type CrmMailboxCounterKey =
+  | "fetched" | "new" | "known" | "matched" | "unmatched" | "bounces"
+  | "auto_replies" | "ai_summaries" | "fallback_summaries" | "tasks";
+export type CrmMailboxRunStatus = "running" | "ok" | "error";
+export type CrmMailboxTrigger = "schedule" | "manual";
+export type CrmMailboxStatus = Omit<S["CrmMailboxStatus"], "last_status" | "last_trigger" | "counters"> & {
+  last_status: CrmMailboxRunStatus | null;
+  last_trigger: CrmMailboxTrigger | null;
+  counters: Partial<Record<CrmMailboxCounterKey, number>>;
+};
+export type CrmMailMessage = S["CrmMailMessage"];
+export type CrmMailCategory = S["CrmMailCategoryEnum"];
+export type CrmMailMessageStatus = S["CrmMailStatusEnum"];
+export type CrmMailDirection = S["CrmMailDirectionEnum"];
+export interface CrmMailAssignInput {
+  account: number;
+  contact?: number | null;
+  remember?: boolean;
+}
+export interface CrmMailCreateAccountsResult {
+  created: number[];
+  processed: number;
+  skipped: { id: number; reason: string }[];
+}
+
 export interface Paginated<T> {
   count: number;
   next: string | null;

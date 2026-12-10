@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 
 import { Card } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/ErrorState";
-import { useCrmDashboard } from "@/hooks/useCrm";
+import { useCrmDashboard, useCrmMailbox } from "@/hooks/useCrm";
 import { formatDate, formatMoney } from "@/lib/crm/format";
 import { CRM_BASE } from "@/lib/crm/nav";
 
@@ -34,6 +34,10 @@ export function CrmDashboardView({ isManager }: CrmDashboardViewProps) {
   const [filters, setFilters] = useState<FilterValues>(EMPTY_FILTERS);
   const dashboard = useCrmDashboard({ ...periodParams(period.applied), ...filterParams(filters) });
   const data = dashboard.data;
+  // Solo quien puede actuar sobre la cola (dirección): a un comercial el
+  // backend le da 0 en `unmatched_count`, así que ni se pregunta.
+  const mailbox = useCrmMailbox({ enabled: isManager });
+  const unmatched = isManager ? (mailbox.data?.unmatched_count ?? 0) : 0;
 
   const cards = data
     ? [
@@ -61,6 +65,13 @@ export function CrmDashboardView({ isManager }: CrmDashboardViewProps) {
   return (
     <div className="flex flex-col gap-4">
       <h1 className="text-xl font-semibold text-text-base">{tp("title")}</h1>
+      {unmatched > 0 ? (
+        <p className="text-sm">
+          <Link href={`${CRM_BASE}/buzon`} className="font-medium text-primary-700 underline">
+            {t("mailboxNotice", { count: unmatched })}
+          </Link>
+        </p>
+      ) : null}
       <PeriodControls value={period.draft} onChange={period.update} invalid={period.invalid} />
       <FilterBar
         values={filters}

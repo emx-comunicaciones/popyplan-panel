@@ -40,6 +40,10 @@ import type {
   CrmExportResource,
   CrmFunnelRow,
   CrmImportRow,
+  CrmMailAssignInput,
+  CrmMailCreateAccountsResult,
+  CrmMailMessage,
+  CrmMailboxStatus,
   CrmMapPoint,
   CrmMe,
   CrmNote,
@@ -63,10 +67,18 @@ import type {
 } from "@/lib/api/crmTypes";
 import { detailOf } from "@/lib/api/drfError";
 import { CRM } from "@/lib/api/endpoints";
+import { MAILBOX_POLL_MS, shouldPollMailbox, type MailboxWatch } from "@/lib/crm/mailbox";
 import { filenameFromContentDisposition } from "@/lib/download/filenameFrom";
 import { triggerDownload } from "@/lib/download/triggerDownload";
 
-export type CrmErrorKind = "sin_acceso" | "invalido" | "duplicado" | "no_encontrado" | "desconocido";
+export type CrmErrorKind =
+  | "sin_acceso"
+  | "invalido"
+  | "duplicado"
+  | "no_encontrado"
+  | "ocupado"
+  | "demasiado_pronto"
+  | "desconocido";
 
 export class CrmError extends Error {
   readonly kind: CrmErrorKind;
@@ -434,6 +446,68 @@ export const useMarkNotificationRead = () =>
   useCrmMutation<number, void>((id) => apiFetch(CRM.NOTIFICATION_READ(id), { method: "POST" }));
 export const useMarkAllNotificationsRead = () =>
   useCrmMutation<void, void>(() => apiFetch(CRM.NOTIFICATIONS_READ_ALL, { method: "POST" }));
+
+// ─── Buzón comercial ────────────────────────────────────────────────────────
+
+/**
+ * Las acciones del buzón usan 409 y 429 con otro sentido que el alta de
+ * cuentas: 409 = «ahora no» (sin conectar, pasada en marcha, correo ya
+ * tratado) y 429 = «demasiado pronto» (otra lectura manual hace <5 min).
+ * Se traducen aquí, antes de `toCrmError`, que leería el 409 como duplicado.
+ */
+function useMailboxAction<TVars, TResult>(fn: (vars: TVars) => Promise<TResult>) {
+  return useCrmMutation<TVars, TResult>(async (vars) => {
+    try {
+      return await fn(vars);
+    } catch (error) {
+      if (error instanceof ApiError && (error.status === 409 || error.status === 429)) {
+        const detail = detailOf(error) ?? undefined;
+        throw new CrmError(error.status === 409 ? "ocupado" : "demasiado_pronto", detail ?? "No se pudo hacer ahora.", {
+          detail,
+        });
+      }
+      throw error;
+    }
+  });
+}
+
+/**
+ * Estado del buzón. Con `watch` (tras «Leer ahora») o con una pasada en
+ * marcha se vuelve a preguntar cada `pollMs` hasta que acabe.
+ */
+export function useCrmMailbox(
+  options: { enabled?: boolean; watch?: MailboxWatch | null; pollMs?: number } = {},
+) {
+  const { enabled = true, watch = null, pollMs = MAILBOX_POLL_MS } = options;
+  return useQuery<CrmMailboxStatus, CrmError>({
+    queryKey: [...CRM_KEY, "mailbox"],
+    queryFn: async () => {
+      try {
+        return await apiFetch<CrmMailboxStatus>(CRM.MAILBOX);
+      } catch (error) {
+        throw toCrmError(error);
+      }
+    },
+    enabled,
+    refetchInterval: (query) => (shouldPollMailbox(query.state.data, watch, Date.now()) ? pollMs : false),
+  });
+}
+
+/** El esquema dice array, pero el backend pagina (`docs/CRM.md`): tipo a mano. */
+export const useCrmMailMessages = (params?: QueryParams, options: { enabled?: boolean } = {}) =>
+  useCrmQuery<Paginated<CrmMailMessage>>(["mailbox-messages", params ?? {}],
+    `${CRM.MAILBOX_MESSAGES}${toQuery(params)}`, options);
+
+export const useMailboxSync = () =>
+  useMailboxAction<void, { queued: boolean }>(() => apiFetch(CRM.MAILBOX_SYNC, { method: "POST" }));
+export const useAssignMailMessage = () =>
+  useMailboxAction<{ id: number } & CrmMailAssignInput, CrmMailMessage>(({ id, ...data }) =>
+    apiFetch(CRM.MAILBOX_ASSIGN(id), json("POST", data)));
+export const useIgnoreMailMessage = () =>
+  useMailboxAction<number, CrmMailMessage>((id) => apiFetch(CRM.MAILBOX_IGNORE(id), { method: "POST" }));
+export const useCreateAccountsFromMail = () =>
+  useMailboxAction<number[], CrmMailCreateAccountsResult>((ids) =>
+    apiFetch(CRM.MAILBOX_CREATE_ACCOUNTS, json("POST", { ids })));
 
 // ─── Importación y exportación ──────────────────────────────────────────────
 

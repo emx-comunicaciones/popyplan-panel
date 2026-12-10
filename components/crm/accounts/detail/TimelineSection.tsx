@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 
+import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useCrmTimeline } from "@/hooks/useCrm";
 import type { CrmTimelineEvent } from "@/lib/api/crmTypes";
@@ -178,10 +179,20 @@ function TimelineEntry({ event }: { event: CrmTimelineEvent }) {
   const known = KNOWN_KINDS.has(event.kind);
   const { title, lines, body } = describe(event, t, root);
   const actor = str(event.payload?.actor_name);
+  const fromMailbox = event.payload?.source === "mailbox";
   return (
     <li className="rounded-md border border-border bg-white p-2 text-sm">
       <div className="flex flex-wrap items-baseline gap-x-2">
         <span className="font-medium text-text-base">{known ? title : t("kinds.other")}</span>
+        {fromMailbox ? (
+          <Badge tone="info">
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="mr-1 h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <rect x="1.5" y="3" width="13" height="10" rx="1.5" />
+              <path d="m2 4 6 5 6-5" />
+            </svg>
+            {t("fromMailbox")}
+          </Badge>
+        ) : null}
         <time dateTime={event.occurred_at} className="text-text-secondary">
           {formatDateTime(event.occurred_at)}
         </time>

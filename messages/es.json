@@ -385,6 +385,9 @@
       },
       "comercialConfiguracion": {
         "title": "Configuración"
+      },
+      "comercialBuzon": {
+        "title": "Buzón"
       }
     }
   },
@@ -1731,7 +1734,9 @@
       "invalido": "Revisa los datos: alguno no es válido.",
       "duplicado": "Ya existe algo parecido.",
       "noEncontrado": "No existe o no la llevas tú.",
-      "desconocido": "No se pudo completar. Inténtalo de nuevo."
+      "desconocido": "No se pudo completar. Inténtalo de nuevo.",
+      "ocupado": "Ahora no se puede: el buzón no está conectado, ya hay una lectura en marcha o el correo ya se había tratado.",
+      "demasiadoPronto": "Ya se lanzó una lectura a mano hace poco. Espera unos minutos antes de pedir otra."
     }
   },
   "reports": {
@@ -2961,6 +2966,26 @@
           "plataforma.comercialPipeline"
         ],
         "audience": "Solo dirección comercial y administración."
+      },
+      "comercialBuzon": {
+        "title": "Buzón",
+        "summary": "Los correos de info@popyplan.com, resumidos y puestos en el historial de la entidad que corresponda.",
+        "details": "Una vez al día se lee el buzón comercial y cada correo se empareja con su entidad por el contacto, el hilo o el dominio. Del correo solo se guarda un resumen, nunca el texto entero. Lo que no se sabe de quién es queda en «Sin asignar» para que dirección lo asigne, lo ignore o cree la entidad. Un correo que pide respuesta crea una tarea.",
+        "actions": [
+          "Ver el estado de la última lectura y lanzar otra",
+          "Asignar un correo a una entidad o ignorarlo",
+          "Crear entidades a partir de los correos enviados"
+        ],
+        "tips": [
+          "Entre dos lecturas manuales tienen que pasar 5 minutos.",
+          "Los comerciales ven solo los correos de sus entidades."
+        ],
+        "audience": "Todo el equipo comercial lo consulta; solo dirección comercial y administración actúan.",
+        "related": [
+          "plataforma.comercial",
+          "plataforma.comercialEntidades",
+          "plataforma.comercialTareas"
+        ]
       }
     }
   },
@@ -4419,7 +4444,8 @@
       "oportunidades": "Oportunidades",
       "documentos": "Documentos",
       "informes": "Informes",
-      "configuracion": "Configuración"
+      "configuracion": "Configuración",
+      "buzon": "Buzón"
     },
     "shell": {
       "noAccess": "El CRM comercial es solo para dirección comercial, comerciales y administración de la plataforma.",
@@ -4864,7 +4890,8 @@
         "conversion": "Conversión desde la fase anterior",
         "averageDays": "Días medios en la fase",
         "days": "{count, plural, one {# día} other {# días}}"
-      }
+      },
+      "mailboxNotice": "{count, plural, one {# correo sin asignar en el buzón} other {# correos sin asignar en el buzón}}"
     },
     "reports": {
       "error": "No disponible: no se pudo cargar el informe. Inténtalo de nuevo.",
@@ -5588,7 +5615,8 @@
           "result": "resultado",
           "occurred_at": "fecha",
           "duration_minutes": "duración"
-        }
+        },
+        "fromMailbox": "Del buzón"
       },
       "contacts": {
         "empty": "Esta entidad todavía no tiene contactos.",
@@ -5719,6 +5747,123 @@
         "next": "Siguiente",
         "page": "Página {page} de {pages}"
       }
+    },
+    "mailbox": {
+      "loading": "Cargando…",
+      "loadError": "No disponible: no se pudo cargar el estado del buzón. Inténtalo de nuevo.",
+      "notConfigured": {
+        "title": "El buzón no está conectado",
+        "description": "Todavía no se leen los correos de info@popyplan.com. Lo conecta el equipo técnico; cuando esté listo, los correos aparecerán aquí y resumidos en el historial de cada entidad."
+      },
+      "status": {
+        "heading": "Estado del buzón",
+        "never": "Todavía no se ha leído el buzón.",
+        "running": "Leyendo el buzón ahora mismo…",
+        "last": "Última lectura: {date} ({trigger}).",
+        "trigger": {
+          "schedule": "automática",
+          "manual": "a mano"
+        },
+        "result": {
+          "ok": "Resultado: correcta.",
+          "error": "Resultado: con un error. Lo que ya se había leído se conserva.",
+          "running": "Resultado: en curso."
+        }
+      },
+      "counters": {
+        "heading": "Qué pasó en esa lectura",
+        "fetched": "Correos revisados",
+        "new": "Correos nuevos",
+        "known": "Ya conocidos",
+        "matched": "Emparejados con una entidad",
+        "unmatched": "Sin asignar",
+        "bounces": "Rebotes",
+        "auto_replies": "Respuestas automáticas",
+        "ai_summaries": "Resúmenes con IA",
+        "fallback_summaries": "Resúmenes básicos",
+        "tasks": "Tareas creadas"
+      },
+      "syncNow": "Leer ahora",
+      "syncing": "Leyendo…",
+      "syncQueued": "Lectura lanzada. Esta pantalla se actualizará sola.",
+      "tabs": {
+        "label": "Estado de los correos",
+        "unmatched": "Sin asignar",
+        "unmatchedCount": "Sin asignar ({count})",
+        "matched": "En seguimiento",
+        "ignored": "Ignorados"
+      },
+      "direction": {
+        "label": "Mostrar",
+        "all": "Recibidos y enviados",
+        "in": "Recibidos",
+        "out": "Enviados"
+      },
+      "list": {
+        "caption": "Correos del buzón",
+        "loadError": "No disponible: no se pudieron cargar los correos. Inténtalo de nuevo.",
+        "empty": {
+          "unmatched": "No hay correos sin asignar.",
+          "matched": "Todavía no hay correos en seguimiento.",
+          "ignored": "No hay correos ignorados."
+        }
+      },
+      "message": {
+        "from": "De {name}",
+        "to": "Para {name}",
+        "noSubject": "(sin asunto)",
+        "noSummary": "Sin resumen todavía.",
+        "needsReply": "Pide respuesta",
+        "contact": "Contacto: {name}",
+        "select": "Seleccionar el correo «{subject}»",
+        "assignFor": "Asignar a una entidad: {subject}",
+        "ignoreFor": "Ignorar: {subject}"
+      },
+      "category": {
+        "reply": "Respuesta",
+        "auto_reply": "Respuesta automática",
+        "bounce": "Rebote",
+        "outgoing": "Enviado",
+        "other": "Otro"
+      },
+      "actions": {
+        "assign": "Asignar a una entidad",
+        "ignore": "Ignorar",
+        "createAccounts": "Crear entidades desde los enviados ({count})",
+        "selectHint": "Marca correos enviados para crear sus entidades."
+      },
+      "assign": {
+        "title": "Asignar el correo a una entidad",
+        "account": "Entidad",
+        "rememberIn": "Recordar este remitente como contacto",
+        "rememberOut": "Recordar al destinatario como contacto",
+        "submit": "Asignar",
+        "pending": "Asignando…"
+      },
+      "ignore": {
+        "title": "Ignorar este correo",
+        "description": "Sale de «Sin asignar» y no se guardará su resumen. Desde el panel no se puede deshacer.",
+        "confirm": "Ignorar"
+      },
+      "createAccounts": {
+        "title": "Crear entidades desde los enviados",
+        "description": "{count, plural, one {Se creará una entidad de ayuntamiento para el destinatario del correo seleccionado.} other {Se creará una entidad de ayuntamiento por cada destinatario de los # correos seleccionados.}} Quedarán con la etiqueta «Revisar nombre» y no se duplican las que ya existen.",
+        "confirm": "Crear entidades"
+      },
+      "result": {
+        "created": "{count, plural, one {Se ha creado # entidad.} other {Se han creado # entidades.}}",
+        "processed": "{count, plural, one {Se ha tratado # correo.} other {Se han tratado # correos.}}",
+        "skipped": "{count, plural, one {Se ha saltado # correo:} other {Se han saltado # correos:}}",
+        "skippedItem": "{subject}: {reason}",
+        "dismiss": "Cerrar aviso"
+      },
+      "pagination": {
+        "label": "Paginación",
+        "previous": "Anterior",
+        "next": "Siguiente",
+        "page": "Página {page} de {pages}"
+      },
+      "fromMailbox": "Del buzón"
     }
   },
   "cuenta": {
