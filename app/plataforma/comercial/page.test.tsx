@@ -42,6 +42,25 @@ describe("Dashboard comercial", () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 
+  it("dirección ve el aviso de correos sin asignar y enlaza al buzón", async () => {
+    const router = crmApiRouter();
+    apiFetchMock.mockImplementation(async (path: string) =>
+      path.startsWith("/api/crm/mailbox/") ? { configured: true, running: false, last_run_at: null, last_status: null, last_error: "", last_trigger: null, counters: {}, unmatched_count: 3 } : router(path));
+    getServerSessionMock.mockResolvedValue(session("sales_lead"));
+    render(await PlataformaComercialPage());
+    expect(await screen.findByRole("link", { name: "3 correos sin asignar en el buzón" })).toHaveAttribute("href", "/plataforma/comercial/buzon");
+  });
+
+  it("sin correos por asignar no hay aviso, y un comercial ni consulta el buzón", async () => {
+    await renderPage("sales_lead");
+    await screen.findByText("Entidades totales");
+    expect(screen.queryByRole("link", { name: /sin asignar en el buzón/ })).not.toBeInTheDocument();
+    apiFetchMock.mockClear();
+    await renderPage("sales");
+    await screen.findAllByText("Entidades totales");
+    expect(requestedPaths(apiFetchMock).some((p) => p.startsWith("/api/crm/mailbox/"))).toBe(false);
+  });
+
   it("pinta los KPI del periodo y de la cartera", async () => {
     await renderPage();
     expect(await screen.findByText("Entidades totales")).toBeInTheDocument();

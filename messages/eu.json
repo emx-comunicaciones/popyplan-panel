@@ -5851,9 +5851,9 @@
         "confirm": "Sortu erakundeak"
       },
       "result": {
-        "created": "{count, plural, one {Erakunde # sortu da.} other {# erakunde sortu dira.}}",
-        "processed": "{count, plural, one {Mezu # tratatu da.} other {# mezu tratatu dira.}}",
-        "skipped": "{count, plural, one {Mezu # saltatu da:} other {# mezu saltatu dira:}}",
+        "created": "{count, plural, one {# erakunde sortu da.} other {# erakunde sortu dira.}}",
+        "processed": "{count, plural, one {# mezu tratatu da.} other {# mezu tratatu dira.}}",
+        "skipped": "{count, plural, one {# mezu saltatu da:} other {# mezu saltatu dira:}}",
         "skippedItem": "{subject}: {reason}",
         "dismiss": "Itxi oharra"
       },

@@ -68,6 +68,7 @@ const QUERIES: [string, () => unknown, string][] = [
   ["useCrmCalendar", () => H.useCrmCalendar({ since: "2026-10-01", until: "2026-10-31" }), `${CRM.CALENDAR}?since=2026-10-01&until=2026-10-31`],
   ["useCrmMap", () => H.useCrmMap({ province: "Gipuzkoa" }), `${CRM.MAP}?province=Gipuzkoa`],
   ["useCrmSearch", () => H.useCrmSearch("donos"), `${CRM.SEARCH}?q=donos`],
+  ["useCrmMailMessages", () => H.useCrmMailMessages({ status: "unmatched", direction: "" }), `${CRM.MAILBOX_MESSAGES}?status=unmatched`],
   ["useCrmNotifications", () => H.useCrmNotifications({ unread: true }), `${CRM.NOTIFICATIONS}?unread=true`],
 ];
 
@@ -127,6 +128,10 @@ const MUTATIONS: [string, () => { mutateAsync: (v: never) => Promise<unknown> },
   ["useDeleteDocument", () => H.useDeleteDocument(), 500, CRM.DOCUMENT(500), "DELETE"],
   ["useMarkNotificationRead", () => H.useMarkNotificationRead(), 700, CRM.NOTIFICATION_READ(700), "POST"],
   ["useMarkAllNotificationsRead", () => H.useMarkAllNotificationsRead(), undefined, CRM.NOTIFICATIONS_READ_ALL, "POST"],
+  ["useAssignMailMessage", () => H.useAssignMailMessage(), { id: 5, account: 1, remember: true }, CRM.MAILBOX_ASSIGN(5), "POST"],
+  ["useIgnoreMailMessage", () => H.useIgnoreMailMessage(), 5, CRM.MAILBOX_IGNORE(5), "POST"],
+  ["useCreateAccountsFromMail", () => H.useCreateAccountsFromMail(), [5, 6], CRM.MAILBOX_CREATE_ACCOUNTS, "POST"],
+  ["useMailboxSync", () => H.useMailboxSync(), undefined, CRM.MAILBOX_SYNC, "POST"],
   ["useImportCommit", () => H.useImportCommit(), { rows: [] }, CRM.IMPORT_COMMIT, "POST"],
 ];
 
@@ -282,5 +287,68 @@ describe("toQuery", () => {
     expect(H.toQuery()).toBe("");
     expect(H.toQuery({ a: "", b: null, c: undefined })).toBe("");
     expect(H.toQuery({ q: "a b", n: 2, f: false })).toBe("?q=a+b&n=2&f=false");
+  });
+});
+
+describe("buzón comercial", () => {
+  const STATUS = { configured: true, running: false, last_run_at: null, last_status: null, last_error: "", last_trigger: null, counters: {}, unmatched_count: 0 };
+
+  it("useCrmMailbox pide el estado y no sondea en reposo", async () => {
+    apiFetchMock.mockResolvedValue(STATUS);
+    const { wrapper } = makeWrapper();
+    const { result } = renderHook(() => H.useCrmMailbox({ pollMs: 10 }), { wrapper });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(apiFetchMock).toHaveBeenCalledWith(CRM.MAILBOX);
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(apiFetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("useCrmMailbox vuelve a preguntar mientras corre la pasada", async () => {
+    apiFetchMock.mockResolvedValueOnce({ ...STATUS, running: true }).mockResolvedValue(STATUS);
+    const { wrapper } = makeWrapper();
+    const { result } = renderHook(() => H.useCrmMailbox({ pollMs: 10 }), { wrapper });
+    await waitFor(() => expect(result.current.data?.running).toBe(false));
+    expect(apiFetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("useCrmMailbox traduce un 403 a sin_acceso y respeta enabled", async () => {
+    apiFetchMock.mockRejectedValueOnce(new ApiError(403, { detail: "No." }));
+    const { wrapper } = makeWrapper();
+    const { result } = renderHook(() => H.useCrmMailbox(), { wrapper });
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.error?.kind).toBe("sin_acceso");
+    apiFetchMock.mockClear();
+    renderHook(() => H.useCrmMailbox({ enabled: false }), { wrapper });
+    expect(apiFetchMock).not.toHaveBeenCalled();
+  });
+
+  it("assign manda cuenta y «recordar»; create-accounts manda los ids", async () => {
+    apiFetchMock.mockResolvedValue({ created: [], processed: 0, skipped: [] });
+    const { wrapper } = makeWrapper();
+    const assign = renderHook(() => H.useAssignMailMessage(), { wrapper });
+    await act(async () => { await assign.result.current.mutateAsync({ id: 5, account: 1, remember: true }); });
+    expect(apiFetchMock).toHaveBeenCalledWith(CRM.MAILBOX_ASSIGN(5), { method: "POST", body: { account: 1, remember: true } });
+    const create = renderHook(() => H.useCreateAccountsFromMail(), { wrapper });
+    await act(async () => { await create.result.current.mutateAsync([5, 6]); });
+    expect(apiFetchMock).toHaveBeenLastCalledWith(CRM.MAILBOX_CREATE_ACCOUNTS, { method: "POST", body: { ids: [5, 6] } });
+  });
+
+  it.each([
+    [409, "ocupado", "Ya hay una lectura en marcha."],
+    [429, "demasiado_pronto", "Espera 5 minutos."],
+  ])("la lectura a mano con %i da el error %s y conserva el detalle del backend", async (status, kind, detail) => {
+    apiFetchMock.mockRejectedValueOnce(new ApiError(status, { detail }));
+    const { wrapper } = makeWrapper();
+    const { result } = renderHook(() => H.useMailboxSync(), { wrapper });
+    await act(async () => { await expect(result.current.mutateAsync()).rejects.toMatchObject({ kind, detail }); });
+  });
+
+  it("un 409 sin detalle usa el mensaje propio y un 403 sigue siendo sin_acceso", async () => {
+    apiFetchMock.mockRejectedValueOnce(new ApiError(409, null));
+    const { wrapper } = makeWrapper();
+    const { result } = renderHook(() => H.useIgnoreMailMessage(), { wrapper });
+    await act(async () => { await expect(result.current.mutateAsync(5)).rejects.toMatchObject({ kind: "ocupado", message: "No se pudo hacer ahora." }); });
+    apiFetchMock.mockRejectedValueOnce(new ApiError(403, { detail: "No." }));
+    await act(async () => { await expect(result.current.mutateAsync(5)).rejects.toMatchObject({ kind: "sin_acceso" }); });
   });
 });
