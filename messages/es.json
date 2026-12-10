@@ -5206,10 +5206,8 @@
         "category": "Categoría",
         "account": "Entidad",
         "opportunity": "Oportunidad",
-        "version": "Versión",
         "date": "Fecha",
-        "uploadedBy": "Subido por",
-        "direction": "Recibido o enviado"
+        "uploadedBy": "Subido por"
       },
       "version": "v{n}",
       "received": "Recibido",
@@ -5249,7 +5247,8 @@
         "note": "Las versiones anteriores nunca se borran; la más reciente es la que se ve y se descarga por defecto.",
         "meta": "{date} · {by} · {size} KB",
         "download": "Descargar versión {n}"
-      }
+      },
+      "more": "Más acciones"
     },
     "accounts": {
       "title": "Entidades",

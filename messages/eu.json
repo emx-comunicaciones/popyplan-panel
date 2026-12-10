@@ -5206,10 +5206,8 @@
         "category": "Kategoria",
         "account": "Erakundea",
         "opportunity": "Aukera",
-        "version": "Bertsioa",
         "date": "Data",
-        "uploadedBy": "Igotzailea",
-        "direction": "Jasoa edo bidalia"
+        "uploadedBy": "Igotzailea"
       },
       "version": "{n}. bertsioa",
       "received": "Jasoa",
@@ -5249,7 +5247,8 @@
         "note": "Aurreko bertsioak ez dira inoiz ezabatzen; azkenekoa da lehenespenez ikusten eta deskargatzen dena.",
         "meta": "{date} · {by} · {size} KB",
         "download": "Deskargatu {n}. bertsioa"
-      }
+      },
+      "more": "Ekintza gehiago"
     },
     "accounts": {
       "title": "Erakundeak",

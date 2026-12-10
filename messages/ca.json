@@ -5206,10 +5206,8 @@
         "category": "Categoria",
         "account": "Entitat",
         "opportunity": "Oportunitat",
-        "version": "Versió",
         "date": "Data",
-        "uploadedBy": "Pujat per",
-        "direction": "Rebut o enviat"
+        "uploadedBy": "Pujat per"
       },
       "version": "v{n}",
       "received": "Rebut",
@@ -5249,7 +5247,8 @@
         "note": "Les versions anteriors no s'esborren mai; la més recent és la que es veu i es descarrega per defecte.",
         "meta": "{date} · {by} · {size} KB",
         "download": "Descarrega la versió {n}"
-      }
+      },
+      "more": "Més accions"
     },
     "accounts": {
       "title": "Entitats",

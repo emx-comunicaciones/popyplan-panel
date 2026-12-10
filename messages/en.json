@@ -5206,10 +5206,8 @@
         "category": "Category",
         "account": "Organisation",
         "opportunity": "Opportunity",
-        "version": "Version",
         "date": "Date",
-        "uploadedBy": "Uploaded by",
-        "direction": "Received or sent"
+        "uploadedBy": "Uploaded by"
       },
       "version": "v{n}",
       "received": "Received",
@@ -5249,7 +5247,8 @@
         "note": "Older versions are never deleted; the most recent one is what is shown and downloaded by default.",
         "meta": "{date} · {by} · {size} KB",
         "download": "Download version {n}"
-      }
+      },
+      "more": "More actions"
     },
     "accounts": {
       "title": "Accounts",

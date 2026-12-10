@@ -88,6 +88,30 @@ describe("Documentos del CRM", () => {
     await waitFor(() => expect(callsTo(apiFetchMock, "account=1")).not.toHaveLength(0));
   });
 
+  it("las acciones de fila son compactas: Ver y Descargar directas, el resto en «Más acciones»", async () => {
+    await setup();
+    const row = (await screen.findByText("Propuesta Popyplan")).closest("tr") as HTMLElement;
+    expect(within(row).getByRole("button", { name: "Ver" })).toHaveAttribute("title", "Ver");
+    expect(within(row).queryByRole("button", { name: "Borrar" })).not.toBeInTheDocument();
+    const more = within(row).getByRole("button", { name: "Más acciones" });
+    expect(more).toHaveAttribute("aria-haspopup", "menu");
+    await userEvent.click(more);
+    expect(screen.getAllByRole("menuitem").map((i) => i.textContent)).toEqual(["Nueva versión", "Versiones", "Borrar"]);
+    expect(screen.getByRole("menuitem", { name: "Borrar" })).toHaveClass("text-error");
+  });
+
+  it("un documento sin versión no tiene Ver ni Descargar pero sí el menú", async () => {
+    getServerSessionMock.mockResolvedValue(crmSession("sales"));
+    routeApi(apiFetchMock, {
+      "/api/crm/documents/": paginated([buildCrmDocument({ latest: null as never })]),
+      "/api/crm/accounts/": paginated([]),
+    });
+    render(await Page());
+    const row = (await screen.findByText("Propuesta Popyplan")).closest("tr") as HTMLElement;
+    expect(within(row).queryByRole("button", { name: "Ver" })).not.toBeInTheDocument();
+    expect(within(row).getByRole("button", { name: "Más acciones" })).toBeInTheDocument();
+  });
+
   it("ver y descargar abren la última versión por la API", async () => {
     await setup();
     const row = (await screen.findByText("Propuesta Popyplan")).closest("tr") as HTMLElement;
@@ -100,7 +124,8 @@ describe("Documentos del CRM", () => {
   it("el historial lista todas las versiones y descarga cualquiera", async () => {
     await setup();
     const row = (await screen.findByText("Propuesta Popyplan")).closest("tr") as HTMLElement;
-    await userEvent.click(within(row).getByRole("button", { name: "Versiones" }));
+    await userEvent.click(within(row).getByRole("button", { name: "Más acciones" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "Versiones" }));
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByText(/nunca se borran/)).toBeInTheDocument();
     expect(within(dialog).getByText(/Propuesta_v1\.pdf/)).toBeInTheDocument();
@@ -135,7 +160,8 @@ describe("Documentos del CRM", () => {
   it("sube una versión nueva", async () => {
     await setup();
     const row = (await screen.findByText("Propuesta Popyplan")).closest("tr") as HTMLElement;
-    await userEvent.click(within(row).getByRole("button", { name: "Nueva versión" }));
+    await userEvent.click(within(row).getByRole("button", { name: "Más acciones" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "Nueva versión" }));
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByText(/las versiones nunca se borran/)).toBeInTheDocument();
     await userEvent.upload(within(dialog).getByLabelText("Fichero"), pdf());
@@ -148,7 +174,8 @@ describe("Documentos del CRM", () => {
   it("borra con confirmación y el error se queda en el diálogo", async () => {
     await setup();
     const row = (await screen.findByText("Propuesta Popyplan")).closest("tr") as HTMLElement;
-    await userEvent.click(within(row).getByRole("button", { name: "Borrar" }));
+    await userEvent.click(within(row).getByRole("button", { name: "Más acciones" }));
+    await userEvent.click(screen.getByRole("menuitem", { name: "Borrar" }));
     const dialog = screen.getByRole("alertdialog");
     expect(callsTo(apiFetchMock, "/api/crm/documents/500/", "DELETE")).toHaveLength(0);
     await userEvent.click(within(dialog).getByRole("button", { name: "Borrar documento" }));

@@ -81,8 +81,8 @@ function initialText(opportunity: CrmOpportunity): Record<TextField, string> {
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="rounded-lg border border-border p-3">
-      <legend className="px-1 text-sm font-semibold text-text-base">{title}</legend>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{children}</div>
+      <legend className="float-left mb-2 w-full p-0 text-sm font-semibold text-text-base">{title}</legend>
+      <div className="clear-both grid grid-cols-1 gap-3 sm:grid-cols-2">{children}</div>
     </fieldset>
   );
 }
