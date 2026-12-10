@@ -169,6 +169,25 @@ describe("Informe con IA", () => {
     expect(await screen.findByText("No se pudieron cargar los informes anteriores.")).toBeInTheDocument();
   });
 
+  it("si el backend da 403 oculta el bloque entero", async () => {
+    apiFetchMock.mockRejectedValue(new ApiError(403, { detail: "No." }));
+    setup();
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Crear informe con IA" })).not.toBeInTheDocument());
+    expect(screen.queryByText("Informe con IA")).not.toBeInTheDocument();
+  });
+
+  it("si crear da 403 también lo oculta", async () => {
+    route({
+      create: () => {
+        throw new ApiError(403, null);
+      },
+    });
+    setup();
+    await screen.findByRole("table");
+    await userEvent.click(screen.getByRole("button", { name: "Crear informe con IA" }));
+    await waitFor(() => expect(screen.queryByText("Informe con IA")).not.toBeInTheDocument());
+  });
+
   it("pagina la lista de 5 en 5", async () => {
     route({ list: [ROW], count: 12 });
     setup();

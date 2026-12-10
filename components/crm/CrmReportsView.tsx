@@ -21,6 +21,8 @@ import { useInsightFormat } from "./insights/useInsightFormat";
 
 export interface CrmReportsViewProps {
   isManager: boolean;
+  /** Solo `superadmin`: el bloque «Informe con IA» (el backend da 403 al resto). */
+  canUseAi?: boolean;
   userId: number;
 }
 
@@ -28,7 +30,7 @@ type ReportExport = Extract<CrmExportResource, "accounts" | "opportunities" | "a
 const EXPORTS: ReportExport[] = ["accounts", "opportunities", "activities"];
 
 /** Informes (`/plataforma/comercial/informes`): actividad, embudo, comerciales y pérdidas. */
-export function CrmReportsView({ isManager }: CrmReportsViewProps) {
+export function CrmReportsView({ isManager, canUseAi = false }: CrmReportsViewProps) {
   const t = useTranslations("crm.reports");
   const tAll = useTranslations();
   const tc = useTranslations("crm.common");
@@ -119,7 +121,7 @@ export function CrmReportsView({ isManager }: CrmReportsViewProps) {
         ) : null}
       </section>
 
-      {isManager ? <AiReportSection params={queryParams} /> : null}
+      {canUseAi ? <AiReportSection params={queryParams} /> : null}
 
       {report.isLoading ? <p className="text-sm text-text-secondary">{tc("loading")}</p> : null}
       {report.isError ? <ErrorState title={t("error")} /> : null}

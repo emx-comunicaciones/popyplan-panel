@@ -23,5 +23,5 @@ export default async function PlataformaComercialInformesPage() {
   if (!isCrmRole(role)) {
     return <EmptyState title={t("common.noAccess")} description={t("crm.shell.noAccess")} />;
   }
-  return <CrmReportsView isManager={isCrmManager(role)} userId={session.me.id} />;
+  return <CrmReportsView isManager={isCrmManager(role)} canUseAi={role === "superadmin"} userId={session.me.id} />;
 }

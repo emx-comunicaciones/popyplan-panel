@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * «Informe con IA» de Informes: solo dirección comercial y superadmin.
+ * «Informe con IA» de Informes: solo `superadmin`.
  * El botón encola el informe (`POST reports/ai/`), se sondea cada 3 s
  * hasta que termina (tope de 3 min) y se abre. Debajo, los informes
  * anteriores con abrir y borrar.
@@ -85,6 +85,9 @@ export function AiReportSection({
     setTimedOut(false);
     create.mutate(params, { onSuccess: (result) => setGeneratingId(result.id) });
   }
+
+  // El backend da 403 a quien no es superadmin: no se pinta un bloque roto.
+  if (list.error?.kind === "sin_acceso" || create.error?.kind === "sin_acceso") return null;
 
   const generating = create.isPending || (generatingId !== null && !timedOut);
 
