@@ -812,6 +812,10 @@ export const CRM = {
   /** `GET` plano. */
   FUNNEL: "/api/crm/funnel/",
   REPORTS: "/api/crm/reports/",
+  /** Informes de dirección redactados con IA: `GET` paginado, `POST` encola (202). */
+  AI_REPORTS: "/api/crm/reports/ai/",
+  /** `GET` (con `content` y `error`) y `DELETE`. */
+  AI_REPORT: (id: number | string) => `/api/crm/reports/ai/${id}/`,
   /** `GET` plano: actividad por comercial. */
   TEAM: "/api/crm/team/",
   /** `GET` plano. */

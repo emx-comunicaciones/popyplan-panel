@@ -1736,7 +1736,10 @@
       "noEncontrado": "No existeix o no la portes tu.",
       "desconocido": "No s'ha pogut completar. Torna-ho a provar.",
       "ocupado": "Ara no es pot: la bústia no està connectada, ja hi ha una lectura en marxa o el correu ja s'havia tractat.",
-      "demasiadoPronto": "Fa poc que s'ha llançat una lectura a mà. Espera uns minuts abans de demanar-ne una altra."
+      "demasiadoPronto": "Fa poc que s'ha llançat una lectura a mà. Espera uns minuts abans de demanar-ne una altra.",
+      "iaNoDisponible": "L'informe amb IA no està disponible ara. Torna-ho a provar més tard.",
+      "limiteDiario": "S'ha assolit el límit diari d'informes amb IA. Torna-ho a provar demà.",
+      "enCurso": "Ja hi ha un informe generant-se. Espera que acabi."
     }
   },
   "reports": {
@@ -4949,6 +4952,55 @@
         "caption": "Oportunitats perdudes per motiu",
         "reason": "Motiu",
         "count": "Oportunitats"
+      },
+      "ai": {
+        "heading": "Informe amb IA",
+        "note": "Claude redacta un informe de direcció amb les xifres d'aquesta pantalla per al període i els filtres triats.",
+        "create": "Crea un informe amb IA",
+        "generating": "Generant l'informe…",
+        "timeout": "Està trigant més del normal. Pots seguir treballant: l'informe apareixerà a «Informes anteriors» quan acabi.",
+        "failed": "No s'ha pogut generar l'informe. Torna-ho a provar.",
+        "previous": "Informes anteriors",
+        "empty": "Encara no hi ha informes amb IA.",
+        "loading": "Carregant informes…",
+        "listError": "No s'han pogut carregar els informes anteriors.",
+        "caption": "Informes amb IA anteriors",
+        "untitled": "Informe amb IA",
+        "period": "{from} – {to}",
+        "open": "Obre",
+        "delete": "Esborra",
+        "openNamed": "Obre {name}",
+        "deleteNamed": "Esborra {name}",
+        "deleteTitle": "Esborra l'informe",
+        "deleteBody": "S'esborrarà «{name}». No es pot desfer.",
+        "deleteConfirm": "Esborra l'informe",
+        "columns": {
+          "date": "Creat",
+          "period": "Període",
+          "author": "Autor",
+          "status": "Estat",
+          "actions": "Accions"
+        },
+        "status": {
+          "pending": "Generant-se",
+          "done": "Llest",
+          "error": "Amb error"
+        },
+        "pager": {
+          "previous": "Anterior",
+          "next": "Següent",
+          "summary": "Pàgina {page} de {pages} · {count, plural, one {# informe} other {# informes}}"
+        },
+        "viewer": {
+          "loading": "Carregant l'informe…",
+          "by": "Creat per {author} el {date}",
+          "copy": "Copia",
+          "copied": "Copiat",
+          "copyError": "No s'ha pogut copiar.",
+          "download": "Descarrega (.md)",
+          "print": "Imprimeix",
+          "pending": "Aquest informe encara s'està generant."
+        }
       }
     },
     "map": {

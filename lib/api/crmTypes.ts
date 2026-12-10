@@ -279,6 +279,30 @@ export interface CrmReport {
   won_amount: string;
 }
 
+/**
+ * Informe de dirección redactado con IA (`/api/crm/reports/ai/`). Tipos a
+ * mano: el esquema generado aún no trae estas rutas.
+ */
+export type CrmAiReportStatus = "pending" | "done" | "error";
+
+export interface CrmAiReportRow {
+  id: number;
+  status: CrmAiReportStatus;
+  created_at: string;
+  finished_at: string | null;
+  period_from: string;
+  period_to: string;
+  filters: Record<string, unknown>;
+  created_by_name: string;
+  title: string;
+}
+
+export interface CrmAiReport extends CrmAiReportRow {
+  /** Markdown del informe; vacío mientras está pendiente o si falló. */
+  content: string;
+  error: string;
+}
+
 export interface CrmCoverageRow {
   name: string;
   registered: number;

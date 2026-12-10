@@ -1736,7 +1736,10 @@
       "noEncontrado": "It does not exist or it is not one of yours.",
       "desconocido": "It could not be completed. Try again.",
       "ocupado": "Not possible right now: the mailbox is not connected, a read is already running or the email was already handled.",
-      "demasiadoPronto": "A manual read was started a moment ago. Wait a few minutes before asking for another."
+      "demasiadoPronto": "A manual read was started a moment ago. Wait a few minutes before asking for another.",
+      "iaNoDisponible": "AI reports are not available right now. Try again later.",
+      "limiteDiario": "The daily limit of AI reports has been reached. Try again tomorrow.",
+      "enCurso": "A report is already being generated. Wait for it to finish."
     }
   },
   "reports": {
@@ -4949,6 +4952,55 @@
         "caption": "Lost opportunities by reason",
         "reason": "Reason",
         "count": "Opportunities"
+      },
+      "ai": {
+        "heading": "AI report",
+        "note": "Claude writes a management report with the figures on this screen for the chosen period and filters.",
+        "create": "Create AI report",
+        "generating": "Generating report…",
+        "timeout": "This is taking longer than usual. You can keep working: the report will appear under “Previous reports” when it finishes.",
+        "failed": "The report could not be generated. Try again.",
+        "previous": "Previous reports",
+        "empty": "There are no AI reports yet.",
+        "loading": "Loading reports…",
+        "listError": "Previous reports could not be loaded.",
+        "caption": "Previous AI reports",
+        "untitled": "AI report",
+        "period": "{from} – {to}",
+        "open": "Open",
+        "delete": "Delete",
+        "openNamed": "Open {name}",
+        "deleteNamed": "Delete {name}",
+        "deleteTitle": "Delete report",
+        "deleteBody": "“{name}” will be deleted. This cannot be undone.",
+        "deleteConfirm": "Delete report",
+        "columns": {
+          "date": "Created",
+          "period": "Period",
+          "author": "Author",
+          "status": "Status",
+          "actions": "Actions"
+        },
+        "status": {
+          "pending": "Generating",
+          "done": "Ready",
+          "error": "Failed"
+        },
+        "pager": {
+          "previous": "Previous",
+          "next": "Next",
+          "summary": "Page {page} of {pages} · {count, plural, one {# report} other {# reports}}"
+        },
+        "viewer": {
+          "loading": "Loading report…",
+          "by": "Created by {author} on {date}",
+          "copy": "Copy",
+          "copied": "Copied",
+          "copyError": "Could not copy.",
+          "download": "Download (.md)",
+          "print": "Print",
+          "pending": "This report is still being generated."
+        }
       }
     },
     "map": {

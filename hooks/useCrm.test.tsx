@@ -70,6 +70,7 @@ const QUERIES: [string, () => unknown, string][] = [
   ["useCrmSearch", () => H.useCrmSearch("donos"), `${CRM.SEARCH}?q=donos`],
   ["useCrmMailMessages", () => H.useCrmMailMessages({ status: "unmatched", direction: "" }), `${CRM.MAILBOX_MESSAGES}?status=unmatched`],
   ["useCrmNotifications", () => H.useCrmNotifications({ unread: true }), `${CRM.NOTIFICATIONS}?unread=true`],
+  ["useCrmAiReports", () => H.useCrmAiReports({ page: 2 }), `${CRM.AI_REPORTS}?page=2`],
 ];
 
 describe("consultas del CRM", () => {
@@ -133,6 +134,7 @@ const MUTATIONS: [string, () => { mutateAsync: (v: never) => Promise<unknown> },
   ["useCreateAccountsFromMail", () => H.useCreateAccountsFromMail(), [5, 6], CRM.MAILBOX_CREATE_ACCOUNTS, "POST"],
   ["useMailboxSync", () => H.useMailboxSync(), undefined, CRM.MAILBOX_SYNC, "POST"],
   ["useImportCommit", () => H.useImportCommit(), { rows: [] }, CRM.IMPORT_COMMIT, "POST"],
+  ["useDeleteAiReport", () => H.useDeleteAiReport(), 9, CRM.AI_REPORT(9), "DELETE"],
 ];
 
 describe("escrituras del CRM", () => {
@@ -350,5 +352,64 @@ describe("buzón comercial", () => {
     await act(async () => { await expect(result.current.mutateAsync(5)).rejects.toMatchObject({ kind: "ocupado", message: "No se pudo hacer ahora." }); });
     apiFetchMock.mockRejectedValueOnce(new ApiError(403, { detail: "No." }));
     await act(async () => { await expect(result.current.mutateAsync(5)).rejects.toMatchObject({ kind: "sin_acceso" }); });
+  });
+});
+
+describe("informes con IA", () => {
+  it("crear manda los parámetros de la pantalla en la query y en el cuerpo", async () => {
+    apiFetchMock.mockResolvedValueOnce({ id: 9, status: "pending" });
+    const { wrapper } = makeWrapper();
+    const { result } = renderHook(() => H.useCreateAiReport(), { wrapper });
+    await act(async () => { await result.current.mutateAsync({ period: "month", owner: 3, region: "" }); });
+    expect(apiFetchMock).toHaveBeenCalledWith(`${CRM.AI_REPORTS}?period=month&owner=3`, {
+      method: "POST",
+      body: { period: "month", owner: 3, region: "" },
+    });
+  });
+
+  it.each([
+    [503, "ia_no_disponible"],
+    [429, "limite_diario"],
+    [409, "en_curso"],
+  ])("crear con %i da el error %s sin pintar el código técnico", async (status, kind) => {
+    apiFetchMock.mockRejectedValueOnce(new ApiError(status, { code: "x_code" }));
+    const { wrapper } = makeWrapper();
+    const { result } = renderHook(() => H.useCreateAiReport(), { wrapper });
+    await act(async () => {
+      await expect(result.current.mutateAsync({})).rejects.toMatchObject({ kind, detail: undefined });
+    });
+  });
+
+  it("crear con un 403 sigue siendo sin_acceso y un error de red, desconocido", async () => {
+    apiFetchMock.mockRejectedValueOnce(new ApiError(403, { detail: "No." }));
+    const { wrapper } = makeWrapper();
+    const { result } = renderHook(() => H.useCreateAiReport(), { wrapper });
+    await act(async () => { await expect(result.current.mutateAsync({})).rejects.toMatchObject({ kind: "sin_acceso" }); });
+    apiFetchMock.mockRejectedValueOnce(new Error("red"));
+    await act(async () => { await expect(result.current.mutateAsync({})).rejects.toMatchObject({ kind: "desconocido" }); });
+  });
+
+  it("el informe se sondea mientras está pendiente y al terminar refresca la lista", async () => {
+    apiFetchMock
+      .mockResolvedValueOnce({ id: 9, status: "pending" })
+      .mockResolvedValue({ id: 9, status: "done", content: "# x" });
+    const { client, wrapper } = makeWrapper();
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    const { result } = renderHook(() => H.useCrmAiReport(9, { poll: true, pollMs: 20 }), { wrapper });
+    await waitFor(() => expect(result.current.data?.status).toBe("done"));
+    expect(apiFetchMock.mock.calls[0][0]).toBe(CRM.AI_REPORT(9));
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["crm", "ai-reports"] });
+    const calls = apiFetchMock.mock.calls.length;
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    expect(apiFetchMock.mock.calls.length).toBe(calls);
+  });
+
+  it("sin id no pide nada y sin poll no sondea; un error se traduce", async () => {
+    const { wrapper } = makeWrapper();
+    renderHook(() => H.useCrmAiReport(null), { wrapper });
+    expect(apiFetchMock).not.toHaveBeenCalled();
+    apiFetchMock.mockRejectedValueOnce(new ApiError(404, { detail: "No." }));
+    const { result } = renderHook(() => H.useCrmAiReport(4), { wrapper });
+    await waitFor(() => expect(result.current.error).toMatchObject({ kind: "no_encontrado" }));
   });
 });

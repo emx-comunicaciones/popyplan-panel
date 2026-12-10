@@ -60,6 +60,9 @@ export const CRM_ERROR_KEYS = {
   no_encontrado: "errors.crm.noEncontrado",
   ocupado: "errors.crm.ocupado",
   demasiado_pronto: "errors.crm.demasiadoPronto",
+  ia_no_disponible: "errors.crm.iaNoDisponible",
+  limite_diario: "errors.crm.limiteDiario",
+  en_curso: "errors.crm.enCurso",
   desconocido: "errors.crm.desconocido",
 } as const;
 

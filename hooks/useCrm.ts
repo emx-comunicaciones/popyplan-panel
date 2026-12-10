@@ -25,6 +25,9 @@ import type {
   CrmAccountRelation,
   CrmAccountSummary,
   CrmAccountWrite,
+  CrmAiReport,
+  CrmAiReportRow,
+  CrmAiReportStatus,
   CrmActivity,
   CrmAttention,
   CrmCalendarItem,
@@ -78,6 +81,9 @@ export type CrmErrorKind =
   | "no_encontrado"
   | "ocupado"
   | "demasiado_pronto"
+  | "ia_no_disponible"
+  | "limite_diario"
+  | "en_curso"
   | "desconocido";
 
 export class CrmError extends Error {
@@ -155,6 +161,9 @@ export function toQuery(params?: QueryParams): string {
 }
 
 export const CRM_KEY = ["crm"] as const;
+
+/** Pausa entre consultas de un informe con IA pendiente. */
+export const AI_REPORT_POLL_MS = 3000;
 
 export function useCrmQuery<T>(key: QueryKey, path: string | null, options: { enabled?: boolean } = {}) {
   return useQuery<T, CrmError>({
@@ -470,6 +479,66 @@ function useMailboxAction<TVars, TResult>(fn: (vars: TVars) => Promise<TResult>)
     }
   });
 }
+
+/**
+ * Informes con IA. El backend distingue por `code` (503 `ai_unavailable`,
+ * 429 `daily_limit`, 409 `in_progress`); se traducen antes de `toCrmError`,
+ * que leería el 409 como duplicado.
+ */
+const AI_REPORT_ERRORS: Record<number, { kind: CrmErrorKind; message: string }> = {
+  503: { kind: "ia_no_disponible", message: "El informe con IA no está disponible ahora." },
+  429: { kind: "limite_diario", message: "Se ha alcanzado el límite diario de informes con IA." },
+  409: { kind: "en_curso", message: "Ya hay un informe generándose." },
+};
+
+export const useCrmAiReports = (params?: QueryParams) =>
+  useCrmQuery<Paginated<CrmAiReportRow>>(["ai-reports", params ?? {}], `${CRM.AI_REPORTS}${toQuery(params)}`);
+
+/**
+ * Un informe con IA. Con `poll` se vuelve a pedir cada `pollMs` mientras
+ * siga pendiente; al terminar se refresca la lista de informes.
+ */
+export function useCrmAiReport(
+  id: number | null,
+  options: { poll?: boolean; pollMs?: number } = {},
+) {
+  const { poll = false, pollMs = AI_REPORT_POLL_MS } = options;
+  const queryClient = useQueryClient();
+  return useQuery<CrmAiReport, CrmError>({
+    queryKey: [...CRM_KEY, "ai-report", id],
+    queryFn: async () => {
+      try {
+        const report = await apiFetch<CrmAiReport>(CRM.AI_REPORT(id as number));
+        if (report.status !== "pending") {
+          void queryClient.invalidateQueries({ queryKey: [...CRM_KEY, "ai-reports"] });
+        }
+        return report;
+      } catch (error) {
+        throw toCrmError(error);
+      }
+    },
+    enabled: id !== null,
+    refetchInterval: (query) => (poll && query.state.data?.status === "pending" ? pollMs : false),
+  });
+}
+
+export const useCreateAiReport = () =>
+  useCrmMutation<QueryParams, { id: number; status: CrmAiReportStatus }>(async (params) => {
+    try {
+      // Mismos parámetros que `GET reports/`: en la query y repetidos en el cuerpo.
+      return await apiFetch(`${CRM.AI_REPORTS}${toQuery(params)}`, json("POST", params));
+    } catch (error) {
+      const mapped = error instanceof ApiError ? AI_REPORT_ERRORS[error.status] : undefined;
+      if (mapped) {
+        // Sin `detail`: el cuerpo es solo un `code` técnico, no un texto para pintar.
+        throw new CrmError(mapped.kind, mapped.message);
+      }
+      throw error;
+    }
+  });
+
+export const useDeleteAiReport = () =>
+  useCrmMutation<number, void>((id) => apiFetch(CRM.AI_REPORT(id), { method: "DELETE" }));
 
 /**
  * Estado del buzón. Con `watch` (tras «Leer ahora») o con una pasada en

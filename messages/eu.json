@@ -1736,7 +1736,10 @@
       "noEncontrado": "Ez da existitzen edo ez da zurea.",
       "desconocido": "Ezin izan da osatu. Saiatu berriro.",
       "ocupado": "Orain ezin da: postontzia ez dago konektatuta, irakurketa bat abian dago jada edo mezua tratatuta zegoen.",
-      "demasiadoPronto": "Duela gutxi eskuz irakurketa bat abiarazi da. Itxaron minutu batzuk beste bat eskatu aurretik."
+      "demasiadoPronto": "Duela gutxi eskuz irakurketa bat abiarazi da. Itxaron minutu batzuk beste bat eskatu aurretik.",
+      "iaNoDisponible": "IAren txostena ez dago eskuragarri orain. Saiatu berriro geroago.",
+      "limiteDiario": "IAren txostenen eguneko muga gainditu da. Saiatu berriro bihar.",
+      "enCurso": "Txosten bat sortzen ari da dagoeneko. Itxaron amaitu arte."
     }
   },
   "reports": {
@@ -4949,6 +4952,55 @@
         "caption": "Galdutako aukerak arrazoiaren arabera",
         "reason": "Arrazoia",
         "count": "Aukerak"
+      },
+      "ai": {
+        "heading": "IAren txostena",
+        "note": "Claudek zuzendaritza-txosten bat idazten du pantaila honetako zifrekin, aukeratutako aldirako eta iragazkiekin.",
+        "create": "Sortu IAren txostena",
+        "generating": "Txostena sortzen…",
+        "timeout": "Ohi baino gehiago ari da tardatzen. Lanean jarrai dezakezu: amaitzean txostena «Aurreko txostenak» zerrendan agertuko da.",
+        "failed": "Ezin izan da txostena sortu. Saiatu berriro.",
+        "previous": "Aurreko txostenak",
+        "empty": "Oraindik ez dago IAren txostenik.",
+        "loading": "Txostenak kargatzen…",
+        "listError": "Ezin izan dira aurreko txostenak kargatu.",
+        "caption": "IAren aurreko txostenak",
+        "untitled": "IAren txostena",
+        "period": "{from} – {to}",
+        "open": "Ireki",
+        "delete": "Ezabatu",
+        "openNamed": "Ireki {name}",
+        "deleteNamed": "Ezabatu {name}",
+        "deleteTitle": "Ezabatu txostena",
+        "deleteBody": "«{name}» ezabatuko da. Ezin da desegin.",
+        "deleteConfirm": "Ezabatu txostena",
+        "columns": {
+          "date": "Sortua",
+          "period": "Aldia",
+          "author": "Egilea",
+          "status": "Egoera",
+          "actions": "Ekintzak"
+        },
+        "status": {
+          "pending": "Sortzen",
+          "done": "Prest",
+          "error": "Errorearekin"
+        },
+        "pager": {
+          "previous": "Aurrekoa",
+          "next": "Hurrengoa",
+          "summary": "{page}. orria, {pages} orritatik · {count, plural, one {# txosten} other {# txosten}}"
+        },
+        "viewer": {
+          "loading": "Txostena kargatzen…",
+          "by": "{author}(e)k sortua, {date}",
+          "copy": "Kopiatu",
+          "copied": "Kopiatuta",
+          "copyError": "Ezin izan da kopiatu.",
+          "download": "Deskargatu (.md)",
+          "print": "Inprimatu",
+          "pending": "Txosten hau oraindik sortzen ari da."
+        }
       }
     },
     "map": {

@@ -1736,7 +1736,10 @@
       "noEncontrado": "No existe o no la llevas tú.",
       "desconocido": "No se pudo completar. Inténtalo de nuevo.",
       "ocupado": "Ahora no se puede: el buzón no está conectado, ya hay una lectura en marcha o el correo ya se había tratado.",
-      "demasiadoPronto": "Ya se lanzó una lectura a mano hace poco. Espera unos minutos antes de pedir otra."
+      "demasiadoPronto": "Ya se lanzó una lectura a mano hace poco. Espera unos minutos antes de pedir otra.",
+      "iaNoDisponible": "El informe con IA no está disponible ahora. Inténtalo más tarde.",
+      "limiteDiario": "Se ha alcanzado el límite diario de informes con IA. Vuelve a probar mañana.",
+      "enCurso": "Ya hay un informe generándose. Espera a que termine."
     }
   },
   "reports": {
@@ -4949,6 +4952,55 @@
         "caption": "Oportunidades perdidas por motivo",
         "reason": "Motivo",
         "count": "Oportunidades"
+      },
+      "ai": {
+        "heading": "Informe con IA",
+        "note": "Claude redacta un informe de dirección con las cifras de esta pantalla para el periodo y los filtros elegidos.",
+        "create": "Crear informe con IA",
+        "generating": "Generando informe…",
+        "timeout": "Está tardando más de lo normal. Puedes seguir trabajando: el informe aparecerá en «Informes anteriores» cuando termine.",
+        "failed": "No se pudo generar el informe. Inténtalo de nuevo.",
+        "previous": "Informes anteriores",
+        "empty": "Todavía no hay informes con IA.",
+        "loading": "Cargando informes…",
+        "listError": "No se pudieron cargar los informes anteriores.",
+        "caption": "Informes con IA anteriores",
+        "untitled": "Informe con IA",
+        "period": "{from} – {to}",
+        "open": "Abrir",
+        "delete": "Borrar",
+        "openNamed": "Abrir {name}",
+        "deleteNamed": "Borrar {name}",
+        "deleteTitle": "Borrar informe",
+        "deleteBody": "Se borrará «{name}». No se puede deshacer.",
+        "deleteConfirm": "Borrar informe",
+        "columns": {
+          "date": "Creado",
+          "period": "Periodo",
+          "author": "Autor",
+          "status": "Estado",
+          "actions": "Acciones"
+        },
+        "status": {
+          "pending": "Generándose",
+          "done": "Listo",
+          "error": "Con error"
+        },
+        "pager": {
+          "previous": "Anterior",
+          "next": "Siguiente",
+          "summary": "Página {page} de {pages} · {count, plural, one {# informe} other {# informes}}"
+        },
+        "viewer": {
+          "loading": "Cargando informe…",
+          "by": "Creado por {author} el {date}",
+          "copy": "Copiar",
+          "copied": "Copiado",
+          "copyError": "No se pudo copiar.",
+          "download": "Descargar (.md)",
+          "print": "Imprimir",
+          "pending": "Este informe sigue generándose."
+        }
       }
     },
     "map": {

@@ -134,4 +134,22 @@ describe("Informes del CRM", () => {
     await userEvent.click(screen.getByRole("button", { name: "Exportar entidades (CSV)" }));
     expect(await screen.findByText("No se pudo exportar. Inténtalo de nuevo.")).toBeInTheDocument();
   });
+
+  it("el bloque «Informe con IA» solo lo ve dirección comercial y superadmin", async () => {
+    const { unmount } = await renderPage("sales_lead");
+    expect(await screen.findByRole("button", { name: "Crear informe con IA" })).toBeInTheDocument();
+    unmount();
+    const other = await renderPage("sales");
+    await other.findByText("Resumen de actividad");
+    expect(screen.queryByRole("button", { name: "Crear informe con IA" })).not.toBeInTheDocument();
+    other.unmount();
+    await renderPage("superadmin");
+    expect(await screen.findByRole("button", { name: "Crear informe con IA" })).toBeInTheDocument();
+  });
+
+  it("«Filtros» es el título de la tarjeta, dentro y encima de la rejilla", async () => {
+    await renderPage();
+    const group = await screen.findByRole("group", { name: "Filtros" });
+    expect(group.querySelector("legend")).toHaveClass("float-left", "w-full");
+  });
 });
