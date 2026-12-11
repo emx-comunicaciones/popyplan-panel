@@ -46,6 +46,11 @@
       "comment": "Comment",
       "message": "Message",
       "organization": "Organisation"
+    },
+    "businessRole": {
+      "moderador": "Administrator",
+      "dinamizador": "Publisher",
+      "analista": "Statistics only"
     }
   },
   "account": {
@@ -87,6 +92,44 @@
         "tooManyAttempts": "Too many attempts; wait a minute.",
         "generic": "Could not log in. Please try again.",
         "sessionExpired": "Your session has expired."
+      },
+      "registerPrompt": "Don't have an account yet?",
+      "registerLink": "Create an account"
+    },
+    "register": {
+      "brand": "Popyplan · Create account",
+      "subtitle": "Create your Popyplan account to register your business. It is free; only businesses pay.",
+      "usernameLabel": "Username",
+      "emailLabel": "Email address",
+      "birthDateLabel": "Date of birth",
+      "birthDateHelp": "Popyplan is only for people over 18.",
+      "passwordLabel": "Password",
+      "passwordRepeatLabel": "Repeat the password",
+      "submit": "Create account",
+      "submitting": "Creating account…",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Log in",
+      "haveCode": "I already have a verification code",
+      "verifyTitle": "Verify your email",
+      "verifyIntro": "We have sent a 6-digit code to {email}. Enter it here to confirm your email; without it you cannot register a business.",
+      "verifyIntroExisting": "Enter your email and the 6-digit code we sent you when you signed up.",
+      "codeLabel": "Verification code",
+      "verify": "Verify email",
+      "verifying": "Verifying…",
+      "resend": "Resend the code",
+      "resending": "Resending…",
+      "resent": "If the email is registered, we will send you a new code.",
+      "doneTitle": "Email verified",
+      "doneBody": "Your account is ready. Log in to continue registering your business.",
+      "doneCta": "Log in",
+      "errors": {
+        "underage": "You must be over 18.",
+        "passwordMismatch": "The passwords do not match.",
+        "invalid": "Check the data: something is not valid.",
+        "tooManyAttempts": "Too many attempts; wait a minute.",
+        "generic": "The account could not be created. Please try again.",
+        "invalidCode": "The code is not valid or has expired.",
+        "resend": "The code could not be resent. Please try again."
       }
     }
   },
@@ -114,7 +157,10 @@
       "inicio": "Home",
       "territorio": "Territory",
       "redFinanciada": "Funded network",
-      "informes": "Reports (export)"
+      "informes": "Reports (export)",
+      "actividades": "Activities",
+      "perfil": "Public profile",
+      "equipo": "Team"
     },
     "plataforma": {
       "navLabel": "Platform sections",
@@ -137,7 +183,19 @@
       "suscripciones": "Subscriptions",
       "nomencladores": "Catalogues",
       "buscaDelTesoro": "Treasure hunt",
-      "comercial": "Sales"
+      "comercial": "Sales",
+      "negocios": "Businesses",
+      "cobros": "Payments"
+    },
+    "negocio": {
+      "navLabel": "Business area sections",
+      "inicio": "Home",
+      "actividades": "Activities",
+      "asistencia": "Attendance",
+      "comunidades": "Communities",
+      "equipo": "Team",
+      "marca": "Brand and details",
+      "suscripcion": "Subscription"
     }
   },
   "layout": {
@@ -263,6 +321,21 @@
       },
       "redFinanciada": {
         "title": "Funded network"
+      },
+      "actividades": {
+        "title": "Municipal agenda"
+      },
+      "importar": {
+        "title": "Import agenda"
+      },
+      "perfil": {
+        "title": "Town hall public profile"
+      },
+      "equipo": {
+        "title": "Town hall team"
+      },
+      "cifras": {
+        "title": "Municipal agenda figures"
       }
     },
     "plataforma": {
@@ -385,7 +458,27 @@
       },
       "comercialConfiguracion": {
         "title": "Settings"
+      },
+      "negocios": {
+        "title": "Businesses"
+      },
+      "cobros": {
+        "title": "Payments"
       }
+    },
+    "negocio": {
+      "equipo": {
+        "title": "Business team"
+      },
+      "marca": {
+        "title": "Business brand and details"
+      },
+      "suscripcion": {
+        "title": "Business subscription"
+      }
+    },
+    "registro": {
+      "title": "Create account"
     }
   },
   "accessibility": {
@@ -497,7 +590,7 @@
       "description": "Your place is in the app: that is where your plans, your communities and your people are. Download it and sign in with this same account.",
       "storesLabel": "Get the app",
       "openApp": "Open the app",
-      "subscription": "My subscription"
+      "registerBusiness": "Register my business"
     }
   },
   "entidad": {
@@ -1732,6 +1825,32 @@
       "duplicado": "Something similar already exists.",
       "noEncontrado": "It does not exist or it is not one of yours.",
       "desconocido": "It could not be completed. Try again."
+    },
+    "negocioStats": {
+      "periodoInvalido": "The chosen period is not valid.",
+      "sinAcceso": "You do not have access to this business's statistics.",
+      "desconocido": "The statistics could not be loaded. Try again.",
+      "sinAccesoAgenda": "You do not have access to the agenda figures."
+    },
+    "agenda": {
+      "invalido": "Check the details: one of them is not valid.",
+      "sinAcceso": "You do not have access to this municipality's agenda.",
+      "desconocido": "The operation could not be completed. Try again."
+    },
+    "agendaFeed": {
+      "sinAcceso": "You cannot manage the agenda calendar.",
+      "desconocido": "The calendar could not be loaded. Try again."
+    },
+    "promotion": {
+      "negocioSinAprobar": "Your business is not yet approved by the platform: you will be able to feature plans once it is.",
+      "negocioInactivo": "Your business has no active subscription. Choose a plan to be able to feature plans.",
+      "planNoDestacable": "This plan cannot be featured: it must be scheduled, in the future, open to any user and carry your business's brand.",
+      "yaDestacado": "This plan is already featured. You will be able to feature it again when it ends.",
+      "noConfigurado": "Card payment is not available right now. Try again later.",
+      "sinPermiso": "Only the business owner can feature plans.",
+      "noEncontrado": "That plan no longer exists or does not belong to your business.",
+      "invalido": "We could not prepare the payment. Reload the page and try again.",
+      "desconocido": "We could not start the payment. Try again in a moment."
     }
   },
   "reports": {
@@ -1851,7 +1970,7 @@
       "actividades": {
         "title": "Activities",
         "summary": "The period's activities with their sign-ups, attendees and organiser. Includes upcoming activities when the period reaches the future.",
-        "details": "The list covers the period you choose, including upcoming activities. The organiser column is only filled if your role can see the nominal list; otherwise it shows '—' rather than a guessed name. Opening the attendance sheet is only offered when the Attendance section is in your menu — a referent sees the activities but no attendance link. Counters per row are sign-ups, attended and not attended for the period. When creating or editing an activity you can set an optional level (beginner, intermediate or advanced); without it, the activity is for all levels. Each activity can be “Sign-up” or “Information only” (no sign-up, capacity or attendance) and can carry an optional https external link. An activity with people signed up cannot become information-only; the server's message is shown in that case.",
+        "details": "The list covers the period you choose, including upcoming activities. The organiser column is only filled if your role can see the nominal list; otherwise it shows '—' rather than a guessed name. Opening the attendance sheet is only offered when the Attendance section is in your menu — a referent sees the activities but no attendance link. Counters per row are sign-ups, attended and not attended for the period. When creating or editing an activity you can set an optional level (beginner, intermediate or advanced); without it, the activity is for all levels. Each activity can be “Sign-up” or “Information only” (no sign-up, capacity or attendance) and can carry an optional https external link. An activity with people signed up cannot become information-only; the server's message is shown in that case. In an active, approved business, the owner can “Feature” a future, open plan: for 7 days it appears first in its municipality's agenda, with a one-off Redsys payment; the featured plans are listed below the table.",
         "actions": [
           "Change the period (includes upcoming activities)",
           "Filter by status",
@@ -1859,7 +1978,8 @@
           "See who is responsible for each one"
         ],
         "tips": [
-          "Extend the period to see upcoming activities, not just past ones."
+          "Extend the period to see upcoming activities, not just past ones.",
+          "In a business, “Feature” only appears on future plans open to any user."
         ],
         "related": [
           "entidad.asistencia",
@@ -2209,6 +2329,99 @@
           "paraguas.territorio"
         ],
         "audience": "All roles of the administration."
+      },
+      "actividades": {
+        "title": "Municipal agenda",
+        "summary": "Your municipality's activities: list, create, edit and cancel.",
+        "details": "Agenda activities carry the town hall's seal and are open to any user; they can be informational or with sign-up and capacity. Filter by status, title and dates. Cancelling an activity notifies anyone signed up.",
+        "actions": [
+          "Create an activity",
+          "Edit or cancel an activity",
+          "Import the agenda from a file or a calendar",
+          "See the agenda figures"
+        ],
+        "tips": [
+          "To load many activities at once use “Import agenda”."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.territorio"
+        ],
+        "audience": "Owner, moderator, facilitator and referent."
+      },
+      "importar": {
+        "title": "Import agenda",
+        "summary": "Load many activities at once from a CSV, Excel, ICS or an iCal calendar.",
+        "details": "It takes three steps: upload the source, review every row (errors and warnings) and publish. Nothing is written before publishing. Each row is identified by its identifier: if it exists it is updated, otherwise created; cancelled ones are not republished. You can skip rows with errors and publish the rest.",
+        "actions": [
+          "Download the CSV template",
+          "Review each row's errors and warnings",
+          "Publish and see the summary",
+          "Save an iCal calendar so it syncs every day"
+        ],
+        "tips": [
+          "Maximum 5 MB and 1000 rows per import.",
+          "The review expires after 30 minutes."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ],
+        "audience": "Owner, moderator, facilitator and referent."
+      },
+      "cifras": {
+        "title": "Agenda figures",
+        "summary": "Activities, sign-ups, attendance and views of your municipality's agenda.",
+        "audience": "All roles in the area see the figures; exporting the CSV is only for owner, moderator and analyst.",
+        "details": "They are aggregated figures for the agenda activities that start in the period, not counting your team. Views are anonymous. Followers are hidden (“—”) while there are fewer than 5, to protect users' privacy.",
+        "actions": [
+          "Choose the period and group by day, week or month",
+          "See the trend in charts or in a table",
+          "Export the figures to CSV"
+        ],
+        "tips": [
+          "The month summary is also on Home."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ]
+      },
+      "perfil": {
+        "title": "Town hall public profile",
+        "summary": "Description, logo, colours, contact details and presence in the municipality directory.",
+        "audience": "Only the owner.",
+        "details": "This is where you edit how your town hall presents itself. The public directory never shows people, communities or figures, and the phone is the entity's. Territory, level, verification and tax ID cannot be edited from here.",
+        "actions": [
+          "Edit the description, logo and colours",
+          "Change the website and contact email",
+          "Decide whether the town hall appears in the directory and what it shows"
+        ],
+        "tips": [
+          "Only the fields you change are saved."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.equipo"
+        ]
+      },
+      "equipo": {
+        "title": "Town hall team",
+        "summary": "Who can manage the town hall's agenda and area and with which role.",
+        "audience": "Only the owner.",
+        "details": "The team is managed only by the owner. The roles are Administrator, Publisher and Statistics only, and they limit what each person sees: for example, someone who only sees statistics publishes nothing. The invited person gets an email and must accept the invitation in the app; the role applies on acceptance.",
+        "actions": [
+          "Invite someone by email with a role",
+          "Resend or revoke a pending invitation",
+          "Remove someone from the team"
+        ],
+        "tips": [
+          "Give each person the minimum role they need."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.actividades"
+        ]
       }
     },
     "plataforma": {
@@ -2961,6 +3174,101 @@
           "plataforma.comercialPipeline"
         ],
         "audience": "Sales management and administration only."
+      },
+      "negocios": {
+        "title": "Businesses",
+        "summary": "Review of registered businesses: approve or suspend.",
+        "details": "The paginated list of businesses, filtered by review status and searchable by name or tax ID. A new business works from the first moment (to review): the review happens afterwards. Approving leaves the business as it is; suspending removes its public page, its brand and the ability to publish, and requires a reason that is emailed to the owner and kept in the audit log.",
+        "actions": [
+          "Filter by review status and search by name or tax ID",
+          "Approve a business",
+          "Suspend a business with its reason"
+        ],
+        "tips": [
+          "Suspending always carries a reason: it is what the owner reads.",
+          "Approving a suspended business gives back everything it had."
+        ],
+        "related": [
+          "plataforma.entidades",
+          "plataforma.reportes"
+        ],
+        "audience": "Superadmin, moderation and verification."
+      },
+      "cobros": {
+        "title": "Payments",
+        "summary": "Subscription payments to invoice: tax details, CSV and invoices.",
+        "details": "Subscription payments already paid, with the business tax details and their base, VAT and total. Popyplan does not generate invoices: they are issued elsewhere, and here you attach the number and PDF of each one so the business can download it in its panel. The CSV exports the same filter for the accountant.",
+        "actions": [
+          "Filter by invoiced or not invoiced",
+          "Export the CSV for the accountant",
+          "Attach or replace the invoice of a payment"
+        ],
+        "tips": [
+          "Filter by \"Not invoiced\" to see what is still to be issued.",
+          "If you attach the wrong PDF, attach another: it replaces the previous one."
+        ],
+        "related": [
+          "plataforma.negocios",
+          "plataforma.suscripciones"
+        ],
+        "audience": "Superadmin only."
+      }
+    },
+    "negocio": {
+      "equipo": {
+        "title": "Business team",
+        "summary": "Who can manage your business, and with which role.",
+        "details": "Only the owner manages the team. Invite a person with the role they need —Administrator, Publisher or Statistics only— or remove them. Roles limit what each person sees: for example, someone who only sees statistics publishes nothing. If you hand over the business, the ownership transfer explains its consequences and you can cancel it until the other person accepts.",
+        "actions": [
+          "Invite a person with a role",
+          "Remove a person from the team",
+          "Transfer ownership to another person or cancel a pending transfer"
+        ],
+        "tips": [
+          "Give each person the minimum role they need."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Only the business owner."
+      },
+      "marca": {
+        "title": "Business brand and details",
+        "summary": "Name, category, municipality, contact, logo and colours of your business.",
+        "details": "These details appear on your business's public page and on every activity you publish with its brand. The CIF cannot be changed. Without an active subscription and with future activities published, the name, logo and colours cannot be changed.",
+        "actions": [
+          "Edit the details and save",
+          "Change the logo and colours"
+        ],
+        "tips": [
+          "The logo is shown small: use a simple, square image."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Only the business owner."
+      },
+      "suscripcion": {
+        "title": "Business subscription",
+        "summary": "Plan, status and payment for your business.",
+        "details": "Users use Popyplan for free; the business pays a monthly plan, VAT included, after a free trial period with no card. Payment is by card on Redsys's secure terminal. You can upgrade, downgrade and cancel whenever you like: access lasts until the end of the paid period. Below you complete the tax details and see your payments; each invoice can be downloaded here as soon as Popyplan issues it.",
+        "actions": [
+          "Choose a plan and pay",
+          "Change plan",
+          "Cancel or resume the subscription",
+          "Complete the tax details and download invoices"
+        ],
+        "tips": [
+          "Without an active subscription you cannot publish activities with the business brand.",
+          "Fill in the tax details before your first payment so the invoice comes out right."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Only the business owner."
       }
     }
   },
@@ -4204,6 +4512,91 @@
     },
     "userSearch": {
       "error": "Accounts could not be searched."
+    },
+    "negocios": {
+      "heading": "Businesses",
+      "intro": "A new business works from the first moment; the review happens afterwards. Approve or suspend here.",
+      "noAccessDescription": "Business review is for superadmin, moderation and verification.",
+      "reviewFilter": "Review",
+      "reviewAll": "All",
+      "searchLabel": "Search by name or tax ID",
+      "review": {
+        "pending": "To review",
+        "approved": "Approved",
+        "suspended": "Suspended"
+      },
+      "loading": "Loading businesses…",
+      "loadError": "The businesses could not be loaded",
+      "loadErrorDescription": "Please try again in a moment.",
+      "emptyTitle": "No businesses with that filter",
+      "tableCaption": "Businesses and their review status",
+      "nameHeader": "Business",
+      "cifHeader": "Tax ID",
+      "categoryHeader": "Category",
+      "placeHeader": "Municipality",
+      "titularHeader": "Owner",
+      "reviewHeader": "Review",
+      "planHeader": "Subscription",
+      "createdHeader": "Registered",
+      "planActive": "Active: {plan}",
+      "planNone": "No plan",
+      "inactive": "Inactive",
+      "previous": "Previous",
+      "next": "Next",
+      "count": "{count, plural, one {# business} other {# businesses}}",
+      "approve": "Approve",
+      "approveAria": "Approve the business {name}",
+      "suspend": "Suspend",
+      "suspendAria": "Suspend the business {name}",
+      "approveTitle": "Approve {name}?",
+      "approveDescription": "The business is approved. If it was suspended, it gets back its public page, its brand and the ability to publish.",
+      "suspendTitle": "Suspend {name}?",
+      "suspendDescription": "The business will no longer be active: its public page returns 404, it cannot publish with its brand and its plans lose the brand in listings. The owner is emailed the reason.",
+      "reasonLabel": "Reason (required)",
+      "reasonRequired": "Write the reason for the suspension.",
+      "reviewError": "The business review could not be changed."
+    },
+    "cobros": {
+      "heading": "Payments",
+      "intro": "Subscription payments already paid, with each business's tax details. Popyplan does not generate invoices: they are issued elsewhere and here you attach the number and the PDF.",
+      "noAccessDescription": "Payments with tax details are only visible to the superadmin.",
+      "invoicedFilter": "Invoice",
+      "invoicedAll": "All",
+      "invoicedFalse": "Not invoiced",
+      "invoicedTrue": "Invoiced",
+      "export": "Export CSV",
+      "exporting": "Exporting…",
+      "exportError": "The CSV could not be exported.",
+      "loading": "Loading payments…",
+      "loadError": "The payments could not be loaded",
+      "loadErrorDescription": "Please try again in a moment.",
+      "emptyTitle": "No payments with that filter",
+      "tableCaption": "Paid payments with tax details and invoice",
+      "dateHeader": "Date and order",
+      "businessHeader": "Business",
+      "fiscalHeader": "Tax details",
+      "conceptHeader": "Item",
+      "amountsHeader": "Amount",
+      "invoiceHeader": "Invoice",
+      "fiscalMissing": "No tax details",
+      "invoicedBadge": "Invoiced",
+      "notInvoicedBadge": "Not invoiced",
+      "attach": "Attach invoice",
+      "attachAria": "Attach the invoice for order {order}",
+      "replace": "Replace invoice",
+      "replaceAria": "Replace the invoice for order {order}",
+      "invoiceDialogTitle": "Invoice for order {order}",
+      "invoiceIntro": "Enter the number of the invoice you issued and attach the PDF (maximum 5 MB).",
+      "invoiceReplaceNote": "There is already an invoice: the new one replaces it.",
+      "invoiceNumber": "Invoice number",
+      "invoiceFile": "Invoice PDF",
+      "fileMissing": "Choose the invoice PDF.",
+      "fileNotPdf": "The file must be a PDF.",
+      "fileTooBig": "The PDF is larger than 5 MB.",
+      "invoiceSave": "Save invoice",
+      "invoiceSaving": "Saving…",
+      "invoiceError": "The invoice could not be attached.",
+      "cancel": "Cancel"
     }
   },
   "paraguas": {
@@ -4213,7 +4606,11 @@
       "territoryLink": "View the territory",
       "networkHeading": "Funded network",
       "networkLink": "View the funded network",
-      "fundedEntities": "Funded entities"
+      "fundedEntities": "Funded entities",
+      "agendaHeading": "Municipal agenda",
+      "agendaLink": "See the agenda figures",
+      "agendaLoading": "Loading the agenda figures…",
+      "agendaLoadError": "We could not load the agenda figures"
     },
     "territorio": {
       "heading": "Territory",
@@ -4233,6 +4630,200 @@
     "redFinanciada": {
       "heading": "Funded network",
       "noAccessDescription": "Your role doesn't have access to the Funded network."
+    },
+    "agenda": {
+      "heading": "Activities",
+      "intro": "Your municipality's agenda: informational activities or activities with sign-up, open to any user.",
+      "noAccessDescription": "Your role cannot manage the municipal agenda.",
+      "newActivity": "New activity",
+      "editActivity": "Edit activity",
+      "import": "Import agenda",
+      "searchLabel": "Search by title",
+      "statusLabel": "Status",
+      "statusAll": "All",
+      "statusScheduled": "Scheduled",
+      "statusCancelled": "Cancelled",
+      "statusCompleted": "Held",
+      "fromLabel": "From",
+      "toLabel": "To",
+      "loadError": "We could not load the agenda",
+      "loading": "Loading the agenda…",
+      "empty": "No activities match these filters",
+      "emptyDescription": "Create an activity or import your agenda from a file or a calendar.",
+      "tableCaption": "Municipal agenda activities",
+      "colActivity": "Activity",
+      "colPlace": "Municipality",
+      "colType": "Type",
+      "colStatus": "Status",
+      "colActions": "Actions",
+      "typeInfo": "Informational",
+      "typeSignup": "With sign-up: {taken} of {capacity}",
+      "edit": "Edit",
+      "cancelActivity": "Cancel",
+      "cancelConfirmTitle": "Cancel the activity?",
+      "cancelConfirmDescription": "“{title}” will leave the agenda and anyone signed up will be notified. This cannot be undone.",
+      "total": "{count, plural, one {# activity} other {# activities}}",
+      "previous": "Previous",
+      "next": "Next",
+      "stats": "Figures"
+    },
+    "agendaImport": {
+      "heading": "Import agenda",
+      "stepsLabel": "Import steps",
+      "step1": "1. Upload",
+      "step2": "2. Review",
+      "step3": "3. Publish",
+      "uploadTitle": "Upload your agenda",
+      "uploadIntro": "Upload a CSV, Excel or ICS file, or give the address of an iCal calendar. You can review every row before anything is published.",
+      "sourceLegend": "Agenda source",
+      "sourceFile": "File",
+      "sourceUrl": "iCal calendar by URL",
+      "fileLabel": "CSV, Excel or ICS file",
+      "fileHint": "Up to {max} MB and 1000 rows. If you use CSV, download the template.",
+      "fileBadType": "The file must be .csv, .xlsx or .ics.",
+      "fileTooBig": "The file is larger than {max} MB.",
+      "urlLabel": "Calendar address (https://…)",
+      "urlHint": "A public iCal calendar address (.ics).",
+      "urlHttps": "The address must start with https://.",
+      "reading": "Reading…",
+      "reviewButton": "Review the agenda",
+      "downloadTemplate": "Download CSV template",
+      "templateError": "We could not download the template.",
+      "previewError": "We could not read the file. Check that it is a valid agenda.",
+      "publishError": "We could not publish the agenda. Try again.",
+      "expired": "The review has expired. Start over to review it again.",
+      "summaryTitle": "Review result",
+      "summary": {
+        "total": "Rows",
+        "valid": "Valid",
+        "invalid": "With errors",
+        "willCreate": "Will be created",
+        "willUpdate": "Will be updated",
+        "ignored": "Ignored"
+      },
+      "reviewNote": "Each row is identified by its identifier (uid): if it already exists it is updated, otherwise it is created. Cancelled activities are not published again. Nothing has been published yet.",
+      "onlyProblems": "Show only rows with errors or warnings",
+      "tableCaption": "Agenda rows with what will be done with each one",
+      "colRow": "Row",
+      "colActivity": "Activity",
+      "colAction": "What will happen",
+      "colNotes": "Errors and warnings",
+      "invalidRow": "With errors",
+      "actionCreate": "Create",
+      "actionUpdate": "Update",
+      "actionSkip": "Skip",
+      "warning": "Warning",
+      "skipInvalid": "{count, plural, one {Skip the row with errors and publish the rest} other {Skip the # rows with errors and publish the rest}}",
+      "nothingToPublish": "There are no rows to create or update. Fix the file and upload it again.",
+      "publishButton": "{count, plural, one {Publish # activity} other {Publish # activities}}",
+      "publishing": "Publishing…",
+      "startOver": "Start over",
+      "resultTitle": "Agenda published",
+      "resultDone": "The import has finished.",
+      "result": {
+        "created": "Created",
+        "updated": "Updated",
+        "unchanged": "Unchanged",
+        "skippedCancelled": "Skipped (cancelled)",
+        "images": "Images downloaded",
+        "total": "Rows read"
+      },
+      "goToAgenda": "View the agenda",
+      "importAnother": "Import another agenda",
+      "fields": {
+        "title": "Title",
+        "description": "Description",
+        "starts_at": "Start date",
+        "ends_at": "End date",
+        "place": "Place",
+        "address": "Address",
+        "category": "Category",
+        "capacity": "Capacity",
+        "external_url": "Link",
+        "informative": "Informational",
+        "image": "Image",
+        "uid": "Identifier"
+      }
+    },
+    "cifras": {
+      "heading": "Agenda figures",
+      "intro": "How your municipality's agenda is doing: activities, sign-ups, attendance and views per period.",
+      "backToAgenda": "Back to the agenda",
+      "scopeNote": "Figures for the activities of your town hall's agenda that start in the period, not counting your team. Views are anonymous: we do not know who made them.",
+      "emptyDescription": "Publish activities in the agenda or extend the period to see the figures."
+    },
+    "feed": {
+      "title": "Calendar sync",
+      "intro": "Give the address of an iCal calendar and we will sync it with the agenda every day, with the same rules as the import: what already exists is updated, new items are created and cancelled activities are not published again.",
+      "loading": "Loading the calendar…",
+      "loadError": "We could not load the calendar",
+      "retry": "Retry",
+      "urlLabel": "Calendar address (https://…)",
+      "urlHint": "A public address of an iCal calendar (.ics).",
+      "saveNew": "Save calendar",
+      "saveChanges": "Save the new address",
+      "saving": "Saving…",
+      "saveError": "We could not save the calendar.",
+      "activeLabel": "Sync every day",
+      "activeOn": "The calendar is synced every morning.",
+      "activeOff": "The daily sync is off. You can sync by hand whenever you want.",
+      "deactivated": "The calendar was turned off after 3 failures in a row and the owner and moderators were notified by email. Check the address and turn the sync back on.",
+      "lastHeading": "Last sync",
+      "statusOk": "Successful",
+      "statusError": "Failed",
+      "lastRun": "Last run: {date}",
+      "neverRun": "It has not been synced yet.",
+      "failures": "{count, plural, one {# failure in a row} other {# failures in a row}} out of {max}: at {max} it is turned off.",
+      "syncNow": "Sync now",
+      "syncing": "Syncing…",
+      "syncError": "We could not sync the calendar.",
+      "syncedOk": "Sync finished: see the result above.",
+      "syncedError": "The calendar could not be read: see the reason above.",
+      "delete": "Delete calendar",
+      "deleteTitle": "Delete the calendar?",
+      "deleteDescription": "It will no longer be synced every day. The activities already in the agenda stay as they are.",
+      "deleteError": "We could not delete the calendar."
+    },
+    "perfil": {
+      "heading": "Public profile",
+      "intro": "How your town hall presents itself: description, logo, colours, contact details and what the municipality directory shows.",
+      "noAccessDescription": "Only the owner can edit the public profile.",
+      "loading": "Loading the profile…",
+      "loadError": "We could not load the profile",
+      "retry": "Retry",
+      "brandTitle": "Brand and contact",
+      "description": "Description",
+      "logo": "Logo",
+      "website": "Website",
+      "websiteHttps": "The address must start with https://.",
+      "email": "Contact email",
+      "directoryTitle": "Municipality directory",
+      "listed": "Appear in the municipality directory",
+      "listedOn": "Your town hall is visible to any user in the directory.",
+      "listedOff": "Your town hall does not appear in the directory.",
+      "directoryNever": "The directory never shows people, communities or figures; the phone is the entity's, never a person's.",
+      "publicDescription": "Public description",
+      "publicWebsite": "Public website",
+      "publicEmail": "Public email",
+      "publicPhone": "Public phone",
+      "publicPhoneHint": "The entity's phone, never a person's.",
+      "save": "Save profile",
+      "saving": "Saving…",
+      "saved": "Profile saved.",
+      "errorForbidden": "You cannot edit this town hall's profile.",
+      "errorGeneric": "We could not save the profile. Check the data and try again.",
+      "loadErrorGeneric": "Try again in a few minutes."
+    },
+    "equipo": {
+      "heading": "Team",
+      "intro": "Who can manage your town hall's agenda and area, and with which role.",
+      "noAccessDescription": "Only the owner manages the town hall team.",
+      "inviteIntro": "Invite by email whoever you want to help you with the town hall's agenda and area. They will get an email and must accept the invitation in the app; the role applies on acceptance.",
+      "roleHelp": {
+        "moderador": "Runs the day to day: sees the figures, publishes activities in the agenda and syncs the calendar.",
+        "dinamizador": "Publishes activities in the agenda, imports them and syncs the calendar. Sees the figures.",
+        "analista": "Only sees the area's figures and reports."
+      }
     }
   },
   "events": {
@@ -5724,7 +6315,7 @@
   "cuenta": {
     "suscripcion": {
       "title": "My subscription",
-      "intro": "Create activities and own communities with a Popyplan subscription. Subscriptions are managed here, not in the app.",
+      "intro": "People use Popyplan for free: only businesses pay a plan to publish activities with their brand. The subscription is managed here, not in the app.",
       "loading": "Loading your subscription…",
       "loadError": "We couldn't load your subscription.",
       "retry": "Retry",
@@ -5740,10 +6331,16 @@
         "renewsOn": "Active until {date}, when it renews automatically.",
         "endsOn": "Active until {date}.",
         "cancelNotice": "You have cancelled: it will not renew after that date.",
-        "chargeFailed": "We couldn't charge your renewal, so your subscription has been cancelled. You can subscribe again whenever you want."
+        "chargeFailed": "We couldn't charge your renewal, so your subscription has been cancelled. You can subscribe again whenever you want.",
+        "business": "Business: {name}",
+        "trialTitle": "Free trial period",
+        "trialRemaining": "{count, plural, one {# day left} other {# days left}} of trial, until {date}. You have not been charged anything.",
+        "trialLastDay": "Your trial ends today ({date}). You have not been charged anything.",
+        "trialPlan": "During the trial you have: {plan}.",
+        "trialChoose": "Choose a plan below before it ends so your business stays active."
       },
       "plans": {
-        "heading": "Choose your plan",
+        "heading": "Choose your business plan",
         "perMonth": "/ month",
         "taxIncluded": "VAT included",
         "cancelAnytime": "Cancel any time from this page.",
@@ -5751,17 +6348,17 @@
         "redirecting": "Redirecting…",
         "subscribeAria": "Subscribe to the {plan} plan",
         "selected": "Selected plan",
-        "organizer": {
-          "name": "Organiser",
-          "description": "Create activities from the app."
-        },
-        "community_owner": {
-          "name": "Community",
-          "description": "Own communities. Includes everything in Organiser."
-        },
         "consent": "I accept the subscription terms and request immediate access; I understand that once I start I lose the 14-day right of withdrawal.",
         "consentLink": "Read the terms (section 7)",
-        "cardPayment": "Payment is made by card on Redsys's secure payment page; we never store your card details."
+        "cardPayment": "Payment is made by card on Redsys's secure payment page; we never store your card details.",
+        "business": {
+          "name": "Business",
+          "description": "Publish activities with your business brand and see their statistics."
+        },
+        "business_plus": {
+          "name": "Business with communities",
+          "description": "Everything in Business and, on top, communities with your business brand."
+        }
       },
       "manage": {
         "title": "Manage subscription",
@@ -5771,14 +6368,14 @@
           "button": "Subscribe again"
         },
         "upgrade": {
-          "title": "Upgrade to Community",
-          "description": "You are charged now and the period restarts today. The Organizer month you already paid is not refunded.",
-          "button": "Upgrade to Community"
+          "title": "Upgrade to Business with communities",
+          "description": "You are charged now and the period restarts today. The month of Business already paid is not refunded.",
+          "button": "Upgrade to Business with communities"
         },
         "downgrade": {
-          "title": "Downgrade to Organizer",
-          "description": "The change applies at your next renewal; until then you keep Community.",
-          "button": "Downgrade to Organizer"
+          "title": "Downgrade to Business",
+          "description": "The change applies at the next renewal; until then you keep Business with communities.",
+          "button": "Downgrade to Business"
         },
         "pending": "It will apply on {date}: you will move to {plan}.",
         "cancel": {
@@ -5802,18 +6399,298 @@
         "alreadyCanceled": "Your subscription was already cancelled.",
         "notCanceled": "Your subscription wasn't cancelled.",
         "samePlan": "You already have that plan.",
-        "upgradeRequiresPayment": "To upgrade you have to pay for the new plan: use the “Upgrade to Community” button."
+        "upgradeRequiresPayment": "To upgrade you have to pay the new plan: use the “Upgrade to Business with communities” button."
       },
       "gracias": {
         "title": "Thank you",
         "confirming": "Confirming your payment…",
         "successTitle": "Your subscription is active",
-        "successOrganizer": "You can now create activities from the app.",
-        "successCommunity": "You can now create activities and own communities from the app.",
+        "successCommunity": "Your business can now publish activities and create communities with its brand.",
         "pendingTitle": "We are confirming your payment",
         "pendingDescription": "This can take a few minutes. You will see your subscription active shortly; you don't need to pay again.",
-        "backToSubscription": "Go to my subscription"
+        "backToSubscription": "Go to my subscription",
+        "successBusiness": "Your business can now publish activities with its brand.",
+        "goToBusiness": "Go to my business area"
+      },
+      "business": {
+        "requiredTitle": "First, your business",
+        "requiredDescription": "Plans are for businesses. Register your business, then choose a plan and pay. Users pay nothing.",
+        "registerCta": "Register my business"
       }
+    }
+  },
+  "negocio": {
+    "noSection": "This section does not exist in a business area.",
+    "inactive": {
+      "title": "Your business has no active subscription",
+      "description": "Without a subscription you cannot publish activities with your business brand. What you already published stays up.",
+      "cta": "Go to subscription",
+      "descriptionTeam": "Let the business owner know: they manage the subscription."
+    },
+    "alta": {
+      "title": "Register my business",
+      "intro": "Users use Popyplan for free; only businesses pay. Your business publishes activities with its brand and sees its statistics.",
+      "loading": "Loading…",
+      "loadError": "We could not check your account.",
+      "retry": "Retry",
+      "exemptTitle": "You do not need a subscription",
+      "exemptDescription": "Your account does not need a business subscription.",
+      "step1Title": "Step 1 of 2: details and brand",
+      "createButton": "Create business and choose a plan",
+      "step2Title": "Step 2 of 2: choose your plan",
+      "created": "Your business “{name}” is created. Choose a plan and pay to start publishing activities with its brand.",
+      "createdActive": "Your business “{name}” is already active.",
+      "goToBusiness": "Go to my business area",
+      "trialTitle": "You start with a free trial period",
+      "trialBody": "Once your business is registered you can use it right away, with no card. The trial is granted only once per tax ID and per person; if you have already had it, you will need to choose a plan to start publishing.",
+      "trialPrice": "After that, plans start at {price} a month, VAT included.",
+      "trialRemaining": "{count, plural, one {# day left} other {# days left}} of free trial, until {date}. No card needed.",
+      "trialLastDay": "Your free trial ends today ({date}).",
+      "chooseNow": "Choose a plan now",
+      "trialTitleDays": "You start with a free trial of {days, plural, one {# day} other {# days}}",
+      "trialBodyDays": "Once your business is registered you can use it right away, {days, plural, one {for # day} other {for # days}} and with no card. The trial is granted only once per tax ID and per person; if you have already had it, you will need to choose a plan to start publishing.",
+      "noTrialTitle": "Choose a plan to publish",
+      "noTrialBody": "There is no trial period right now: once your business is registered you will choose a plan and pay by card to start publishing."
+    },
+    "form": {
+      "name": "Business name",
+      "cif": "CIF",
+      "cifHint": "An NIF or NIE also works if you are self-employed. It cannot be changed later.",
+      "placeRequired": "Choose your business's municipality to continue.",
+      "category": "Category",
+      "description": "Description",
+      "address": "Address",
+      "website": "Website (https://…)",
+      "websiteHttps": "The website must start with https://.",
+      "phone": "Business public phone",
+      "email": "Contact email",
+      "publicHint": "These business details are shown on its public page.",
+      "logo": "Logo",
+      "saving": "Saving…",
+      "saved": "Changes saved.",
+      "errorForbidden": "You cannot register a business with this account.",
+      "errorGeneric": "We could not save the details. Check them and try again."
+    },
+    "categories": {
+      "sports": "Sports",
+      "leisure": "Leisure",
+      "culture": "Culture",
+      "health_wellness": "Health and wellness",
+      "food": "Food and drink",
+      "tourism": "Tourism",
+      "training": "Training",
+      "other": "Other"
+    },
+    "stats": {
+      "heading": "Your business statistics",
+      "groupBy": "Group by",
+      "groupDay": "Day",
+      "groupWeek": "Week",
+      "groupMonth": "Month",
+      "exportCsv": "Export CSV",
+      "exporting": "Exporting…",
+      "loadError": "We could not load the statistics",
+      "loading": "Loading statistics…",
+      "summaryHeading": "Period summary",
+      "events": "Activities",
+      "registrations": "Sign-ups",
+      "attended": "Attendees",
+      "attendanceRate": "Attendance",
+      "averageOccupancy": "Average occupancy",
+      "views": "Views",
+      "followers": "Followers",
+      "cancelledEvents": "Cancelled activities",
+      "noShow": "No-shows",
+      "waitlist": "On the waiting list",
+      "cancellations": "Cancelled sign-ups",
+      "followersSuppressed": "Followers are hidden (“—”) while there are fewer than 5, to protect users' privacy.",
+      "followersUnavailable": "Followers are not available right now.",
+      "scopeNote": "Figures for your business's activities that start in the period, not counting your team. Views are anonymous: we do not know who made them.",
+      "emptyTitle": "No data in this period yet",
+      "emptyDescription": "Publish activities with your business brand or widen the period to see statistics.",
+      "seriesHeading": "Trend",
+      "registrationsChart": "Sign-ups and attendance",
+      "registrationsChartAria": "Bar chart of sign-ups, attendees and no-shows by period",
+      "viewsChart": "Views",
+      "viewsChartAria": "Line chart of views by period",
+      "seriesTable": "View the data as a table",
+      "seriesTableCaption": "Activities, sign-ups, attendance and views by period",
+      "colPeriod": "Period",
+      "topHeading": "Most viewed activities",
+      "topCaption": "Activities in the period with their sign-ups, occupancy, attendance and views",
+      "colPlan": "Activity",
+      "colOccupancy": "Occupancy",
+      "ofCapacity": "{count} of {capacity}",
+      "promotedViews": "Views on featured days",
+      "promotedViewsNote": "Views on featured days are those of the days when one of your plans was featured; they are also counted in “Views”."
+    },
+    "comunidades": {
+      "loading": "Loading…",
+      "upgradeTitle": "Communities with your business brand",
+      "upgradeDescription": "Your current plan does not include communities. With Business with communities you can create communities with your brand, on top of everything in Business.",
+      "upgradePrice": "Business with communities: {price} a month, VAT included.",
+      "upgradeCta": "Upgrade plan",
+      "upgradeOwnerOnly": "Only the business owner can upgrade the plan."
+    },
+    "equipo": {
+      "heading": "Team",
+      "intro": "Who can manage your business, and with which role.",
+      "noAccessDescription": "Only the business owner manages the team.",
+      "inviteTitle": "Invite to the team",
+      "inviteIntro": "Invite by email anyone you want to help with the business. They will get an email and must accept the invitation in the app; the role applies once accepted.",
+      "inviteEmail": "Email",
+      "inviteName": "Name (optional)",
+      "inviteRole": "Role",
+      "inviteButton": "Send invitation",
+      "inviting": "Sending…",
+      "inviteError": "We could not send the invitation. Check the details and try again.",
+      "inviteSent": "Invitation sent to {email}.",
+      "pendingTitle": "Pending invitations",
+      "pendingLoading": "Loading invitations…",
+      "pendingEmpty": "No team invitations pending.",
+      "pendingError": "We could not load the invitations.",
+      "resend": "Resend",
+      "resendAria": "Resend the invitation to {email}",
+      "resent": "Invitation resent.",
+      "resendError": "We could not resend the invitation.",
+      "revoke": "Revoke",
+      "revokeAria": "Revoke the invitation to {email}",
+      "revokeTitle": "Revoke the invitation?",
+      "revokeDescription": "The invitation to {email} will stop being valid and they will not be able to accept it.",
+      "revokeError": "We could not revoke the invitation.",
+      "roleHelp": {
+        "moderador": "Runs the day to day: sees the statistics, publishes activities, takes attendance and manages communities.",
+        "dinamizador": "Publishes activities and takes attendance. Sees the statistics.",
+        "analista": "Only sees the business statistics."
+      }
+    },
+    "marca": {
+      "heading": "Brand and details",
+      "noAccessDescription": "Only the business owner changes its brand and details.",
+      "loading": "Loading your business details…",
+      "loadError": "We could not load your business details.",
+      "retry": "Retry",
+      "inactiveNote": "Without an active subscription you cannot change the name, logo or colours while you have future activities published. You can change the rest of the details.",
+      "cardTitle": "Business details",
+      "save": "Save changes"
+    },
+    "suscripcion": {
+      "heading": "Subscription",
+      "noAccessDescription": "Only the business owner manages the subscription."
+    },
+    "transfer": {
+      "title": "Transfer ownership",
+      "loading": "Loading…",
+      "loadError": "We could not load the transfer status.",
+      "intro": "If you sell or hand over the business, invite the new owner. Until they accept in the app you remain the owner and nothing changes.",
+      "consequencesTitle": "What happens when they accept",
+      "consequences": {
+        "roleChange": "You become an Administrator of the business and the new person becomes the owner.",
+        "subscriptionEnds": "Your subscription is cancelled at the end of the period already paid; the business stays active until then with its plan.",
+        "mustSubscribe": "The new owner must subscribe for the business to stay active after that date.",
+        "accepts": "Only an adult with a verified email who does not own another business can accept."
+      },
+      "email": "New owner's email",
+      "name": "Name (optional)",
+      "understood": "I understand the consequences of the transfer.",
+      "submit": "Transfer the business",
+      "confirmTitle": "Transfer the business to {email}?",
+      "confirmButton": "Yes, transfer",
+      "requestError": "We could not start the transfer. Check the email and try again.",
+      "pendingTitle": "Transfer pending to {name}",
+      "pendingDescription": "Waiting for them to accept the invitation in the app. Until then you remain the owner and can cancel it.",
+      "revoke": "Cancel the transfer",
+      "revokeTitle": "Cancel the transfer?",
+      "revokeDescription": "The invitation will no longer be valid and you will remain the owner.",
+      "revokeError": "We could not cancel the transfer."
+    },
+    "trial": {
+      "title": "You are in your free trial period",
+      "remaining": "{count, plural, one {# day left} other {# days left}} of trial, until {date}. No card needed.",
+      "lastDay": "Your trial ends today ({date}).",
+      "description": "When it ends, your business will no longer be able to publish with its brand unless you choose a plan.",
+      "cta": "Choose a plan"
+    },
+    "suspended": {
+      "title": "The platform has suspended your business",
+      "description": "While the suspension lasts your business cannot publish activities or communities with its brand, and its public page is not shown.",
+      "reason": "Reason: {reason}",
+      "contact": "We have emailed the owner. If you think this is a mistake, reply to that email."
+    },
+    "fiscal": {
+      "title": "Tax details",
+      "loading": "Loading…",
+      "loadError": "We could not load the tax details.",
+      "intro": "These are the details Popyplan uses to issue the invoice for each payment. You can complete or correct them at any time.",
+      "cif": "Tax ID (CIF)",
+      "legalName": "Legal name",
+      "address": "Billing address",
+      "postalCode": "Postal code",
+      "city": "City",
+      "email": "Billing email",
+      "save": "Save tax details",
+      "saving": "Saving…",
+      "saved": "Tax details saved.",
+      "saveError": "We could not save the tax details."
+    },
+    "cobros": {
+      "title": "Payments and invoices",
+      "loading": "Loading your payments…",
+      "loadError": "We could not load your payments.",
+      "empty": "There are no payments yet. When you pay a plan you will see them here, with their invoice.",
+      "kind": {
+        "initial": "Subscription start",
+        "renewal": "Renewal",
+        "upgrade": "Plan change",
+        "other": "Payment",
+        "promotion": "Featured plan"
+      },
+      "breakdown": "Base {base} + VAT {vat} = {total}",
+      "download": "Download invoice",
+      "downloadAria": "Download invoice {number}",
+      "downloading": "Downloading…",
+      "downloadError": "We could not download the invoice. Please try again.",
+      "invoiceNumber": "Invoice {number}",
+      "invoiceSoon": "The invoice will be available here.",
+      "promotionFor": "Activity “{title}”"
+    },
+    "destacar": {
+      "action": "Feature",
+      "actionAria": "Feature the plan “{title}”",
+      "highlighted": "Featured",
+      "title": "Feature a plan",
+      "forPlan": "Plan: “{title}”",
+      "what": "Featuring puts a future, open plan at the top of its municipality's agenda for a week.",
+      "pointDuration": "It lasts 7 days from when the bank confirms the payment.",
+      "pointFirst": "It appears first in its municipality's agenda, with the “Featured” label.",
+      "pointLimit": "Each listing shows at most 3 featured plans, which rotate every day.",
+      "pointOnePayment": "It is a one-off payment: it does not renew and does not change your subscription.",
+      "price": "The bank shows you the amount on the payment screen, before you confirm. Nothing is charged until you confirm it there.",
+      "consent": "I accept the terms and ask for the plan to be featured as soon as the payment is confirmed; I understand that once it starts I lose the 14-day right of withdrawal.",
+      "cancel": "Cancel",
+      "pay": "Go to payment",
+      "redirecting": "Redirecting to the bank…",
+      "awaitingApproval": "You will be able to feature plans once the platform approves your business.",
+      "sectionTitle": "Featured plans",
+      "sectionIntro": "A featured plan appears first in its municipality's agenda for 7 days. Choose “Feature” on a future, open plan in the table above; payment is one-off, by card on Redsys's secure terminal.",
+      "returnedPending": "You are back from the bank. The plan will be featured as soon as the bank confirms the payment; it usually takes a few seconds.",
+      "returnedConfirmed": "Payment confirmed: your plan is now featured.",
+      "loading": "Loading your featured plans…",
+      "loadError": "We could not load your featured plans.",
+      "empty": "You have not featured any plan yet.",
+      "period": "From {from} to {to}",
+      "pendingHint": "Payment not confirmed: it will start once the bank confirms it.",
+      "amount": "{amount} · order {order}",
+      "status": {
+        "pending": "Payment pending",
+        "scheduled": "Scheduled",
+        "active": "Featured now",
+        "ended": "Ended"
+      },
+      "whatDays": "Featuring puts a future, open plan at the top of its municipality's agenda for {days, plural, one {# day} other {# days}}.",
+      "pointDurationDays": "It lasts {days, plural, one {# day} other {# days}} from when the bank confirms the payment.",
+      "priceKnown": "Price: {price}, VAT included, one-off payment. The bank shows it to you again before you confirm; nothing is charged until you confirm it there.",
+      "sectionIntroDays": "A featured plan appears first in its municipality's agenda for {days, plural, one {# day} other {# days}}. Choose “Feature” on a future, open plan in the table above; payment is one-off, by card on Redsys's secure terminal."
     }
   }
 }

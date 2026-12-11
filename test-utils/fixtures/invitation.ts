@@ -9,6 +9,8 @@ export function buildEntityInvitation(overrides: Partial<EntityInvitation> = {})
     display_name: "Ana",
     community: null,
     referent: null,
+    // Invitación normal de persona atendida: el backend manda `""`.
+    team_role: "",
     status: "pending",
     sent_at: "2026-09-05T10:00:00Z",
     accepted_at: null,

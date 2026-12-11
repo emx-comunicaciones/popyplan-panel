@@ -46,6 +46,11 @@
       "comment": "Comentario",
       "message": "Mensaje",
       "organization": "Entidad"
+    },
+    "businessRole": {
+      "moderador": "Administrador",
+      "dinamizador": "Publicador",
+      "analista": "Solo estadísticas"
     }
   },
   "account": {
@@ -87,6 +92,44 @@
         "tooManyAttempts": "Demasiados intentos; espera un minuto.",
         "generic": "No se pudo iniciar sesión. Inténtalo de nuevo.",
         "sessionExpired": "Tu sesión ha caducado."
+      },
+      "registerPrompt": "¿Aún no tienes cuenta?",
+      "registerLink": "Crea una cuenta"
+    },
+    "register": {
+      "brand": "Popyplan · Crear cuenta",
+      "subtitle": "Crea tu cuenta de Popyplan para dar de alta tu negocio. Es gratis; solo pagan los negocios.",
+      "usernameLabel": "Nombre de usuario",
+      "emailLabel": "Correo electrónico",
+      "birthDateLabel": "Fecha de nacimiento",
+      "birthDateHelp": "Popyplan es solo para personas mayores de 18 años.",
+      "passwordLabel": "Contraseña",
+      "passwordRepeatLabel": "Repite la contraseña",
+      "submit": "Crear cuenta",
+      "submitting": "Creando cuenta…",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "loginLink": "Inicia sesión",
+      "haveCode": "Ya tengo un código de verificación",
+      "verifyTitle": "Verifica tu correo",
+      "verifyIntro": "Te hemos enviado un código de 6 dígitos a {email}. Escríbelo aquí para confirmar tu correo; sin verificarlo no podrás dar de alta un negocio.",
+      "verifyIntroExisting": "Escribe tu correo y el código de 6 dígitos que te enviamos al registrarte.",
+      "codeLabel": "Código de verificación",
+      "verify": "Verificar correo",
+      "verifying": "Verificando…",
+      "resend": "Reenviar el código",
+      "resending": "Reenviando…",
+      "resent": "Si el correo está registrado, te enviaremos un código nuevo.",
+      "doneTitle": "Correo verificado",
+      "doneBody": "Tu cuenta está lista. Inicia sesión para continuar con el alta de tu negocio.",
+      "doneCta": "Iniciar sesión",
+      "errors": {
+        "underage": "Tienes que ser mayor de 18 años.",
+        "passwordMismatch": "Las contraseñas no coinciden.",
+        "invalid": "Revisa los datos: alguno no es válido.",
+        "tooManyAttempts": "Demasiados intentos; espera un minuto.",
+        "generic": "No se pudo crear la cuenta. Inténtalo de nuevo.",
+        "invalidCode": "El código no es válido o ha caducado.",
+        "resend": "No se pudo reenviar el código. Inténtalo de nuevo."
       }
     }
   },
@@ -114,7 +157,10 @@
       "inicio": "Inicio",
       "territorio": "Territorio",
       "redFinanciada": "Red financiada",
-      "informes": "Informes"
+      "informes": "Informes",
+      "actividades": "Actividades",
+      "perfil": "Perfil público",
+      "equipo": "Equipo"
     },
     "plataforma": {
       "navLabel": "Secciones de plataforma",
@@ -137,7 +183,19 @@
       "suscripciones": "Suscripciones",
       "nomencladores": "Nomencladores",
       "buscaDelTesoro": "Búsqueda del tesoro",
-      "comercial": "Comercial"
+      "comercial": "Comercial",
+      "negocios": "Negocios",
+      "cobros": "Cobros"
+    },
+    "negocio": {
+      "navLabel": "Secciones del área de negocio",
+      "inicio": "Inicio",
+      "actividades": "Actividades",
+      "asistencia": "Asistencia",
+      "comunidades": "Comunidades",
+      "equipo": "Equipo",
+      "marca": "Marca y datos",
+      "suscripcion": "Suscripción"
     }
   },
   "layout": {
@@ -263,6 +321,21 @@
       },
       "redFinanciada": {
         "title": "Red financiada"
+      },
+      "actividades": {
+        "title": "Agenda municipal"
+      },
+      "importar": {
+        "title": "Importar agenda"
+      },
+      "perfil": {
+        "title": "Perfil público del ayuntamiento"
+      },
+      "equipo": {
+        "title": "Equipo del ayuntamiento"
+      },
+      "cifras": {
+        "title": "Cifras de la agenda municipal"
       }
     },
     "plataforma": {
@@ -385,7 +458,27 @@
       },
       "comercialConfiguracion": {
         "title": "Configuración"
+      },
+      "negocios": {
+        "title": "Negocios"
+      },
+      "cobros": {
+        "title": "Cobros"
       }
+    },
+    "negocio": {
+      "equipo": {
+        "title": "Equipo del negocio"
+      },
+      "marca": {
+        "title": "Marca y datos del negocio"
+      },
+      "suscripcion": {
+        "title": "Suscripción del negocio"
+      }
+    },
+    "registro": {
+      "title": "Crear cuenta"
     }
   },
   "accessibility": {
@@ -497,7 +590,7 @@
       "description": "Tu sitio está en la app: ahí tienes tus planes, tus comunidades y tu gente. Descárgala y entra con esta misma cuenta.",
       "storesLabel": "Descarga la app",
       "openApp": "Abrir la app",
-      "subscription": "Mi suscripción"
+      "registerBusiness": "Dar de alta mi negocio"
     }
   },
   "entidad": {
@@ -1732,6 +1825,32 @@
       "duplicado": "Ya existe algo parecido.",
       "noEncontrado": "No existe o no la llevas tú.",
       "desconocido": "No se pudo completar. Inténtalo de nuevo."
+    },
+    "negocioStats": {
+      "periodoInvalido": "El periodo elegido no es válido.",
+      "sinAcceso": "No tienes acceso a las estadísticas de este negocio.",
+      "desconocido": "No se pudieron cargar las estadísticas. Inténtalo de nuevo.",
+      "sinAccesoAgenda": "No tienes acceso a las cifras de la agenda."
+    },
+    "agenda": {
+      "invalido": "Revisa los datos: alguno no es válido.",
+      "sinAcceso": "No tienes acceso a la agenda de este municipio.",
+      "desconocido": "No se pudo completar la operación. Inténtalo de nuevo."
+    },
+    "agendaFeed": {
+      "sinAcceso": "No puedes gestionar el calendario de la agenda.",
+      "desconocido": "No se pudo cargar el calendario. Inténtalo de nuevo."
+    },
+    "promotion": {
+      "negocioSinAprobar": "Tu negocio aún no está aprobado por la plataforma: podrás destacar planes cuando lo esté.",
+      "negocioInactivo": "Tu negocio no tiene una suscripción activa. Elige una tarifa para poder destacar planes.",
+      "planNoDestacable": "Este plan no se puede destacar: tiene que estar programado, ser futuro, estar abierto a cualquier usuario y llevar la marca de tu negocio.",
+      "yaDestacado": "Este plan ya está destacado. Podrás volver a destacarlo cuando termine.",
+      "noConfigurado": "El pago con tarjeta no está disponible ahora mismo. Inténtalo más tarde.",
+      "sinPermiso": "Solo la persona titular del negocio puede destacar planes.",
+      "noEncontrado": "Ese plan ya no existe o no es de tu negocio.",
+      "invalido": "No hemos podido preparar el pago. Recarga la página e inténtalo de nuevo.",
+      "desconocido": "No hemos podido iniciar el pago. Inténtalo de nuevo en un momento."
     }
   },
   "reports": {
@@ -1851,7 +1970,7 @@
       "actividades": {
         "title": "Actividades",
         "summary": "Las actividades del periodo con sus inscritos, asistentes y responsable. Incluye las actividades que vienen cuando el periodo alcanza el futuro.",
-        "details": "La lista cubre el periodo que elijas, incluidas las actividades que aún no han empezado. La columna de responsable solo se rellena si tu rol puede ver la lista nominal; si no, muestra «—» en lugar de un nombre inventado. La entrada a la lista de asistencia solo se ofrece cuando la sección Asistencia está en tu menú: un referente ve las actividades pero sin enlace a asistencia. Los contadores de cada fila son inscritos, asistió y no asistió del periodo. Al crear o editar una actividad puedes indicar un nivel opcional (principiante, intermedio o avanzado); sin él, la actividad es para todos los niveles. Cada actividad puede ser «Para apuntarse» o «Solo informativa» (sin inscripción, aforo ni asistencia), y llevar un enlace externo https opcional. Una actividad con gente apuntada no puede pasar a informativa; en ese caso se muestra el aviso del servidor.",
+        "details": "La lista cubre el periodo que elijas, incluidas las actividades que aún no han empezado. La columna de responsable solo se rellena si tu rol puede ver la lista nominal; si no, muestra «—» en lugar de un nombre inventado. La entrada a la lista de asistencia solo se ofrece cuando la sección Asistencia está en tu menú: un referente ve las actividades pero sin enlace a asistencia. Los contadores de cada fila son inscritos, asistió y no asistió del periodo. Al crear o editar una actividad puedes indicar un nivel opcional (principiante, intermedio o avanzado); sin él, la actividad es para todos los niveles. Cada actividad puede ser «Para apuntarse» o «Solo informativa» (sin inscripción, aforo ni asistencia), y llevar un enlace externo https opcional. Una actividad con gente apuntada no puede pasar a informativa; en ese caso se muestra el aviso del servidor. En un negocio activo y aprobado, la persona titular puede «Destacar» un plan futuro y abierto: durante 7 días sale primero en la agenda de su municipio, con pago único por Redsys; sus planes destacados se listan debajo de la tabla.",
         "actions": [
           "Cambiar el periodo (incluye las actividades que vienen)",
           "Filtrar por estado",
@@ -1859,7 +1978,8 @@
           "Ver quién es responsable de cada una"
         ],
         "tips": [
-          "Amplía el periodo para ver las actividades que vienen, no solo las pasadas."
+          "Amplía el periodo para ver las actividades que vienen, no solo las pasadas.",
+          "En un negocio, «Destacar» solo aparece en planes futuros y abiertos a cualquier usuario."
         ],
         "related": [
           "entidad.asistencia",
@@ -2209,6 +2329,99 @@
           "paraguas.territorio"
         ],
         "audience": "Todos los roles de la administración."
+      },
+      "actividades": {
+        "title": "Agenda municipal",
+        "summary": "Las actividades de tu municipio: lista, alta, edición y cancelación.",
+        "details": "Las actividades de la agenda nacen con el sello del ayuntamiento y están abiertas a cualquier usuario; pueden ser informativas o con inscripción y aforo. Filtra por estado, título y fechas. Cancelar una actividad avisa a quien estuviera inscrito.",
+        "actions": [
+          "Crear una actividad",
+          "Editar o cancelar una actividad",
+          "Importar la agenda desde un fichero o un calendario",
+          "Ver las cifras de la agenda"
+        ],
+        "tips": [
+          "Para cargar muchas actividades de una vez usa «Importar agenda»."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.territorio"
+        ],
+        "audience": "Titular, moderador, dinamizador y referente."
+      },
+      "importar": {
+        "title": "Importar agenda",
+        "summary": "Carga muchas actividades a la vez desde un CSV, un Excel, un ICS o un calendario iCal.",
+        "details": "Se hace en tres pasos: subir el origen, revisar cada fila (errores y avisos) y publicar. Antes de publicar no se escribe nada. Cada fila se identifica por su identificador: si ya existe se actualiza y, si no, se crea; las canceladas no se republican. Puedes omitir las filas con errores y publicar el resto.",
+        "actions": [
+          "Descargar la plantilla CSV",
+          "Revisar los errores y avisos de cada fila",
+          "Publicar y ver el resumen",
+          "Guardar un calendario iCal para que se sincronice cada día"
+        ],
+        "tips": [
+          "Máximo 5 MB y 1000 filas por importación.",
+          "La revisión caduca a los 30 minutos."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ],
+        "audience": "Titular, moderador, dinamizador y referente."
+      },
+      "cifras": {
+        "title": "Cifras de la agenda",
+        "summary": "Actividades, inscripciones, asistencia y visualizaciones de la agenda de tu municipio.",
+        "audience": "Todos los roles del área ven las cifras; exportar el CSV, solo titular, moderador y analista.",
+        "details": "Son cifras agregadas de las actividades de la agenda que empiezan en el periodo, sin contar a tu equipo. Las visualizaciones son anónimas. Los seguidores se ocultan («—») mientras haya menos de 5, para proteger la privacidad de los usuarios.",
+        "actions": [
+          "Elegir el periodo y agrupar por día, semana o mes",
+          "Ver la evolución en gráficos o en una tabla",
+          "Exportar las cifras a CSV"
+        ],
+        "tips": [
+          "El resumen del mes también está en Inicio."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ]
+      },
+      "perfil": {
+        "title": "Perfil público del ayuntamiento",
+        "summary": "Descripción, logo, colores, contacto y presencia en el directorio del municipio.",
+        "audience": "Solo la persona titular.",
+        "details": "Aquí se edita cómo se presenta tu ayuntamiento. El directorio público nunca enseña personas, comunidades ni cifras, y el teléfono es el de la entidad. El territorio, el nivel, la verificación y el CIF no se editan desde aquí.",
+        "actions": [
+          "Editar descripción, logo y colores",
+          "Cambiar la web y el correo de contacto",
+          "Decidir si el ayuntamiento sale en el directorio y qué enseña"
+        ],
+        "tips": [
+          "Solo se guardan los campos que cambias."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.equipo"
+        ]
+      },
+      "equipo": {
+        "title": "Equipo del ayuntamiento",
+        "summary": "Quién puede gestionar la agenda y el área del ayuntamiento y con qué rol.",
+        "audience": "Solo la persona titular.",
+        "details": "El equipo lo gestiona solo la persona titular. Los roles son Administrador, Publicador y Solo estadísticas, y limitan lo que ve cada persona: por ejemplo, quien solo ve estadísticas no publica nada. La persona invitada recibe un correo y tiene que aceptar la invitación en la app; el rol se aplica al aceptar.",
+        "actions": [
+          "Invitar a una persona por correo con un rol",
+          "Reenviar o revocar una invitación pendiente",
+          "Quitar a una persona del equipo"
+        ],
+        "tips": [
+          "Dale a cada persona el rol mínimo que necesita."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.actividades"
+        ]
       }
     },
     "plataforma": {
@@ -2961,6 +3174,101 @@
           "plataforma.comercialPipeline"
         ],
         "audience": "Solo dirección comercial y administración."
+      },
+      "negocios": {
+        "title": "Negocios",
+        "summary": "Revisión de los negocios dados de alta: aprobar o suspender.",
+        "details": "La lista paginada de negocios, con filtro por estado de revisión y búsqueda por nombre o CIF. Un negocio nuevo funciona desde el primer momento (por revisar): la revisión es a posteriori. Aprobar deja el negocio como está; suspender le quita la ficha pública, la marca y la posibilidad de publicar, y exige un motivo que se envía por correo a la persona titular y queda en la auditoría.",
+        "actions": [
+          "Filtrar por estado de revisión y buscar por nombre o CIF",
+          "Aprobar un negocio",
+          "Suspender un negocio con su motivo"
+        ],
+        "tips": [
+          "Suspender siempre lleva motivo: es lo que lee la persona titular.",
+          "Aprobar a un negocio suspendido le devuelve todo lo que tenía."
+        ],
+        "related": [
+          "plataforma.entidades",
+          "plataforma.reportes"
+        ],
+        "audience": "Superadmin, moderación y verificación."
+      },
+      "cobros": {
+        "title": "Cobros",
+        "summary": "Cobros de suscripciones por facturar: datos fiscales, CSV y facturas.",
+        "details": "Cobros de suscripciones ya pagados, con los datos fiscales del negocio y su base, IVA y total. Popyplan no genera las facturas: se emiten fuera, y aquí se adjunta el número y el PDF de cada una para que el negocio la descargue en su panel. El CSV exporta el mismo filtro para la gestoría.",
+        "actions": [
+          "Filtrar por facturados o sin factura",
+          "Exportar el CSV para la gestoría",
+          "Adjuntar o sustituir la factura de un cobro"
+        ],
+        "tips": [
+          "Filtra por «Sin factura» para ver lo que falta por emitir.",
+          "Si te equivocas de PDF, adjunta otro: sustituye al anterior."
+        ],
+        "related": [
+          "plataforma.negocios",
+          "plataforma.suscripciones"
+        ],
+        "audience": "Solo el superadmin."
+      }
+    },
+    "negocio": {
+      "equipo": {
+        "title": "Equipo del negocio",
+        "summary": "Quién puede gestionar tu negocio y con qué rol.",
+        "details": "El equipo lo gestiona solo la persona titular. Invita a una persona con el rol que necesite —Administrador, Publicador o Solo estadísticas— o quítala del equipo. Los roles limitan lo que ve cada una: por ejemplo, quien solo ve estadísticas no publica nada. Si cedes el negocio, el traspaso de titularidad avisa de sus consecuencias y puedes cancelarlo mientras la otra persona no acepte.",
+        "actions": [
+          "Invitar a una persona con un rol",
+          "Quitar a una persona del equipo",
+          "Traspasar la titularidad a otra persona o cancelar un traspaso pendiente"
+        ],
+        "tips": [
+          "Da a cada persona el rol mínimo que necesita."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Solo la persona titular del negocio."
+      },
+      "marca": {
+        "title": "Marca y datos del negocio",
+        "summary": "Nombre, categoría, municipio, contacto, logo y colores de tu negocio.",
+        "details": "Estos datos salen en la ficha pública de tu negocio y en cada actividad que publicas con su marca. El CIF no se cambia. Sin suscripción activa y con actividades futuras publicadas, no se pueden cambiar el nombre, el logo ni los colores.",
+        "actions": [
+          "Editar los datos y guardar",
+          "Cambiar el logo y los colores"
+        ],
+        "tips": [
+          "El logo se ve pequeño: usa una imagen cuadrada y sencilla."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Solo la persona titular del negocio."
+      },
+      "suscripcion": {
+        "title": "Suscripción del negocio",
+        "summary": "Tarifa, estado y pago de tu negocio.",
+        "details": "Los usuarios usan Popyplan gratis; el negocio paga una tarifa mensual con IVA incluido, tras un periodo de prueba gratuito sin tarjeta. El pago se hace con tarjeta en el TPV seguro de Redsys. Puedes subir o bajar de tarifa y cancelar cuando quieras: el acceso dura hasta el final del periodo pagado. Abajo completas los datos fiscales y ves tus cobros; la factura de cada uno se descarga aquí en cuanto Popyplan la emite.",
+        "actions": [
+          "Elegir tarifa y pagar",
+          "Cambiar de tarifa",
+          "Cancelar o reanudar la suscripción",
+          "Completar los datos fiscales y descargar facturas"
+        ],
+        "tips": [
+          "Sin suscripción activa no puedes publicar actividades con la marca del negocio.",
+          "Rellena los datos fiscales antes de tu primer pago para que la factura salga bien."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Solo la persona titular del negocio."
       }
     }
   },
@@ -4204,6 +4512,91 @@
     },
     "userSearch": {
       "error": "No se pudo buscar cuentas."
+    },
+    "negocios": {
+      "heading": "Negocios",
+      "intro": "Un negocio nuevo funciona desde el primer momento; la revisión es a posteriori. Aquí se aprueba o se suspende.",
+      "noAccessDescription": "La revisión de negocios es de superadmin, moderación y verificación.",
+      "reviewFilter": "Revisión",
+      "reviewAll": "Todas",
+      "searchLabel": "Buscar por nombre o CIF",
+      "review": {
+        "pending": "Por revisar",
+        "approved": "Aprobado",
+        "suspended": "Suspendido"
+      },
+      "loading": "Cargando negocios…",
+      "loadError": "No se pudieron cargar los negocios",
+      "loadErrorDescription": "Inténtalo de nuevo en un momento.",
+      "emptyTitle": "No hay negocios con ese filtro",
+      "tableCaption": "Negocios y su estado de revisión",
+      "nameHeader": "Negocio",
+      "cifHeader": "CIF",
+      "categoryHeader": "Categoría",
+      "placeHeader": "Municipio",
+      "titularHeader": "Persona titular",
+      "reviewHeader": "Revisión",
+      "planHeader": "Suscripción",
+      "createdHeader": "Alta",
+      "planActive": "Activa: {plan}",
+      "planNone": "Sin tarifa",
+      "inactive": "Inactiva",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "count": "{count, plural, one {# negocio} other {# negocios}}",
+      "approve": "Aprobar",
+      "approveAria": "Aprobar el negocio {name}",
+      "suspend": "Suspender",
+      "suspendAria": "Suspender el negocio {name}",
+      "approveTitle": "¿Aprobar {name}?",
+      "approveDescription": "El negocio queda aprobado. Si estaba suspendido, recupera su ficha pública, su marca y la posibilidad de publicar.",
+      "suspendTitle": "¿Suspender {name}?",
+      "suspendDescription": "El negocio dejará de estar activo: su ficha pública da 404, no puede publicar con su marca y sus planes pierden la marca en los listados. Se avisa por correo a la persona titular con el motivo.",
+      "reasonLabel": "Motivo (obligatorio)",
+      "reasonRequired": "Escribe el motivo de la suspensión.",
+      "reviewError": "No se pudo cambiar la revisión del negocio."
+    },
+    "cobros": {
+      "heading": "Cobros",
+      "intro": "Cobros de suscripciones ya pagados, con los datos fiscales de cada negocio. Popyplan no genera las facturas: se emiten fuera y aquí se adjunta el número y el PDF.",
+      "noAccessDescription": "Los cobros con datos fiscales solo los ve el superadmin.",
+      "invoicedFilter": "Factura",
+      "invoicedAll": "Todos",
+      "invoicedFalse": "Sin factura",
+      "invoicedTrue": "Facturados",
+      "export": "Exportar CSV",
+      "exporting": "Exportando…",
+      "exportError": "No se pudo exportar el CSV.",
+      "loading": "Cargando cobros…",
+      "loadError": "No se pudieron cargar los cobros",
+      "loadErrorDescription": "Inténtalo de nuevo en un momento.",
+      "emptyTitle": "No hay cobros con ese filtro",
+      "tableCaption": "Cobros pagados con datos fiscales y factura",
+      "dateHeader": "Fecha y pedido",
+      "businessHeader": "Negocio",
+      "fiscalHeader": "Datos fiscales",
+      "conceptHeader": "Concepto",
+      "amountsHeader": "Importe",
+      "invoiceHeader": "Factura",
+      "fiscalMissing": "Sin datos fiscales",
+      "invoicedBadge": "Facturado",
+      "notInvoicedBadge": "Sin factura",
+      "attach": "Adjuntar factura",
+      "attachAria": "Adjuntar la factura del pedido {order}",
+      "replace": "Sustituir factura",
+      "replaceAria": "Sustituir la factura del pedido {order}",
+      "invoiceDialogTitle": "Factura del pedido {order}",
+      "invoiceIntro": "Escribe el número de la factura que has emitido y adjunta el PDF (máximo 5 MB).",
+      "invoiceReplaceNote": "Ya hay una factura: la nueva la sustituye.",
+      "invoiceNumber": "Número de factura",
+      "invoiceFile": "Factura en PDF",
+      "fileMissing": "Elige el PDF de la factura.",
+      "fileNotPdf": "El fichero tiene que ser un PDF.",
+      "fileTooBig": "El PDF pesa más de 5 MB.",
+      "invoiceSave": "Guardar factura",
+      "invoiceSaving": "Guardando…",
+      "invoiceError": "No se pudo adjuntar la factura.",
+      "cancel": "Cancelar"
     }
   },
   "paraguas": {
@@ -4213,7 +4606,11 @@
       "territoryLink": "Ver el territorio",
       "networkHeading": "Red financiada",
       "networkLink": "Ver la red financiada",
-      "fundedEntities": "Entidades financiadas"
+      "fundedEntities": "Entidades financiadas",
+      "agendaHeading": "Agenda del municipio",
+      "agendaLink": "Ver las cifras de la agenda",
+      "agendaLoading": "Cargando las cifras de la agenda…",
+      "agendaLoadError": "No hemos podido cargar las cifras de la agenda"
     },
     "territorio": {
       "heading": "Territorio",
@@ -4233,6 +4630,200 @@
     "redFinanciada": {
       "heading": "Red financiada",
       "noAccessDescription": "Tu rol no tiene acceso a la Red financiada."
+    },
+    "agenda": {
+      "heading": "Actividades",
+      "intro": "La agenda de tu municipio: actividades informativas o con inscripción, abiertas a cualquier usuario.",
+      "noAccessDescription": "Tu rol no puede gestionar la agenda del municipio.",
+      "newActivity": "Nueva actividad",
+      "editActivity": "Editar actividad",
+      "import": "Importar agenda",
+      "searchLabel": "Buscar por título",
+      "statusLabel": "Estado",
+      "statusAll": "Todos",
+      "statusScheduled": "Programada",
+      "statusCancelled": "Cancelada",
+      "statusCompleted": "Celebrada",
+      "fromLabel": "Desde",
+      "toLabel": "Hasta",
+      "loadError": "No hemos podido cargar la agenda",
+      "loading": "Cargando la agenda…",
+      "empty": "No hay actividades con estos filtros",
+      "emptyDescription": "Crea una actividad o importa tu agenda desde un fichero o un calendario.",
+      "tableCaption": "Actividades de la agenda municipal",
+      "colActivity": "Actividad",
+      "colPlace": "Municipio",
+      "colType": "Tipo",
+      "colStatus": "Estado",
+      "colActions": "Acciones",
+      "typeInfo": "Informativa",
+      "typeSignup": "Con inscripción: {taken} de {capacity}",
+      "edit": "Editar",
+      "cancelActivity": "Cancelar",
+      "cancelConfirmTitle": "¿Cancelar la actividad?",
+      "cancelConfirmDescription": "«{title}» saldrá de la agenda y se avisará a quien estuviera inscrito. No se puede deshacer.",
+      "total": "{count, plural, one {# actividad} other {# actividades}}",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "stats": "Cifras"
+    },
+    "agendaImport": {
+      "heading": "Importar agenda",
+      "stepsLabel": "Pasos de la importación",
+      "step1": "1. Subir",
+      "step2": "2. Revisar",
+      "step3": "3. Publicar",
+      "uploadTitle": "Sube tu agenda",
+      "uploadIntro": "Sube un fichero CSV, Excel o ICS, o indica la dirección de un calendario iCal. Antes de publicar nada podrás revisar cada fila.",
+      "sourceLegend": "Origen de la agenda",
+      "sourceFile": "Fichero",
+      "sourceUrl": "Calendario iCal por URL",
+      "fileLabel": "Fichero CSV, Excel o ICS",
+      "fileHint": "Hasta {max} MB y 1000 filas. Si usas CSV, descarga la plantilla.",
+      "fileBadType": "El fichero tiene que ser .csv, .xlsx o .ics.",
+      "fileTooBig": "El fichero supera los {max} MB.",
+      "urlLabel": "Dirección del calendario (https://…)",
+      "urlHint": "Una dirección pública de un calendario iCal (.ics).",
+      "urlHttps": "La dirección tiene que empezar por https://.",
+      "reading": "Leyendo…",
+      "reviewButton": "Revisar la agenda",
+      "downloadTemplate": "Descargar plantilla CSV",
+      "templateError": "No hemos podido descargar la plantilla.",
+      "previewError": "No hemos podido leer el fichero. Comprueba que es una agenda válida.",
+      "publishError": "No hemos podido publicar la agenda. Inténtalo de nuevo.",
+      "expired": "La revisión ha caducado. Vuelve a empezar para revisarla de nuevo.",
+      "summaryTitle": "Resultado de la revisión",
+      "summary": {
+        "total": "Filas",
+        "valid": "Válidas",
+        "invalid": "Con errores",
+        "willCreate": "Se crearán",
+        "willUpdate": "Se actualizarán",
+        "ignored": "Ignoradas"
+      },
+      "reviewNote": "Cada fila se identifica por su identificador (uid): si ya existe se actualiza, si no se crea. Las actividades canceladas no se vuelven a publicar. Aún no se ha publicado nada.",
+      "onlyProblems": "Mostrar solo filas con errores o avisos",
+      "tableCaption": "Filas de la agenda con lo que se hará con cada una",
+      "colRow": "Fila",
+      "colActivity": "Actividad",
+      "colAction": "Qué se hará",
+      "colNotes": "Errores y avisos",
+      "invalidRow": "Con errores",
+      "actionCreate": "Crear",
+      "actionUpdate": "Actualizar",
+      "actionSkip": "Omitir",
+      "warning": "Aviso",
+      "skipInvalid": "{count, plural, one {Omitir la fila con errores y publicar el resto} other {Omitir las # filas con errores y publicar el resto}}",
+      "nothingToPublish": "No hay ninguna fila que crear o actualizar. Corrige el fichero y vuelve a subirlo.",
+      "publishButton": "{count, plural, one {Publicar # actividad} other {Publicar # actividades}}",
+      "publishing": "Publicando…",
+      "startOver": "Empezar de nuevo",
+      "resultTitle": "Agenda publicada",
+      "resultDone": "La importación ha terminado.",
+      "result": {
+        "created": "Creadas",
+        "updated": "Actualizadas",
+        "unchanged": "Sin cambios",
+        "skippedCancelled": "Omitidas por canceladas",
+        "images": "Imágenes descargadas",
+        "total": "Filas leídas"
+      },
+      "goToAgenda": "Ver la agenda",
+      "importAnother": "Importar otra agenda",
+      "fields": {
+        "title": "Título",
+        "description": "Descripción",
+        "starts_at": "Fecha de inicio",
+        "ends_at": "Fecha de fin",
+        "place": "Lugar",
+        "address": "Dirección",
+        "category": "Categoría",
+        "capacity": "Aforo",
+        "external_url": "Enlace",
+        "informative": "Informativa",
+        "image": "Imagen",
+        "uid": "Identificador"
+      }
+    },
+    "cifras": {
+      "heading": "Cifras de la agenda",
+      "intro": "Cómo funciona la agenda de tu municipio: actividades, inscripciones, asistencia y visualizaciones por periodo.",
+      "backToAgenda": "Volver a la agenda",
+      "scopeNote": "Cifras de las actividades de la agenda de tu ayuntamiento que empiezan en el periodo, sin contar a tu equipo. Las visualizaciones son anónimas: no sabemos quién las hizo.",
+      "emptyDescription": "Publica actividades en la agenda o amplía el periodo para ver las cifras."
+    },
+    "feed": {
+      "title": "Sincronización del calendario",
+      "intro": "Indica la dirección de un calendario iCal y lo sincronizaremos con la agenda cada día, con las mismas reglas que la importación: lo que ya existe se actualiza, lo nuevo se crea y las actividades canceladas no se vuelven a publicar.",
+      "loading": "Cargando el calendario…",
+      "loadError": "No hemos podido cargar el calendario",
+      "retry": "Reintentar",
+      "urlLabel": "Dirección del calendario (https://…)",
+      "urlHint": "Una dirección pública de un calendario iCal (.ics).",
+      "saveNew": "Guardar calendario",
+      "saveChanges": "Guardar la nueva dirección",
+      "saving": "Guardando…",
+      "saveError": "No hemos podido guardar el calendario.",
+      "activeLabel": "Sincronizar cada día",
+      "activeOn": "El calendario se sincroniza cada día por la mañana.",
+      "activeOff": "La sincronización diaria está desactivada. Puedes sincronizar a mano cuando quieras.",
+      "deactivated": "El calendario se desactivó tras 3 fallos seguidos y se avisó por correo al titular y a los moderadores. Revisa la dirección y vuelve a activar la sincronización.",
+      "lastHeading": "Última sincronización",
+      "statusOk": "Correcta",
+      "statusError": "Con error",
+      "lastRun": "Última vez: {date}",
+      "neverRun": "Todavía no se ha sincronizado.",
+      "failures": "{count, plural, one {# fallo seguido} other {# fallos seguidos}} de {max}: al llegar a {max} se desactiva.",
+      "syncNow": "Sincronizar ahora",
+      "syncing": "Sincronizando…",
+      "syncError": "No hemos podido sincronizar el calendario.",
+      "syncedOk": "Sincronización terminada: mira el resultado más arriba.",
+      "syncedError": "El calendario no se ha podido leer: mira el motivo más arriba.",
+      "delete": "Borrar calendario",
+      "deleteTitle": "¿Borrar el calendario?",
+      "deleteDescription": "Se dejará de sincronizar cada día. Las actividades que ya están en la agenda se quedan como están.",
+      "deleteError": "No hemos podido borrar el calendario."
+    },
+    "perfil": {
+      "heading": "Perfil público",
+      "intro": "Cómo se presenta tu ayuntamiento: descripción, logo, colores, contacto y lo que enseña el directorio del municipio.",
+      "noAccessDescription": "Solo la persona titular puede editar el perfil público.",
+      "loading": "Cargando el perfil…",
+      "loadError": "No hemos podido cargar el perfil",
+      "retry": "Reintentar",
+      "brandTitle": "Marca y contacto",
+      "description": "Descripción",
+      "logo": "Logo",
+      "website": "Web",
+      "websiteHttps": "La dirección tiene que empezar por https://.",
+      "email": "Correo de contacto",
+      "directoryTitle": "Directorio del municipio",
+      "listed": "Aparecer en el directorio del municipio",
+      "listedOn": "Tu ayuntamiento es visible para cualquier usuario en el directorio.",
+      "listedOff": "Tu ayuntamiento no aparece en el directorio.",
+      "directoryNever": "El directorio nunca enseña personas, comunidades ni cifras; el teléfono es el de la entidad, nunca el de una persona.",
+      "publicDescription": "Descripción pública",
+      "publicWebsite": "Web pública",
+      "publicEmail": "Correo público",
+      "publicPhone": "Teléfono público",
+      "publicPhoneHint": "El teléfono de la entidad, nunca el de una persona.",
+      "save": "Guardar perfil",
+      "saving": "Guardando…",
+      "saved": "Perfil guardado.",
+      "errorForbidden": "No puedes editar el perfil de este ayuntamiento.",
+      "errorGeneric": "No hemos podido guardar el perfil. Revisa los datos e inténtalo de nuevo.",
+      "loadErrorGeneric": "Inténtalo de nuevo en unos minutos."
+    },
+    "equipo": {
+      "heading": "Equipo",
+      "intro": "Quién puede gestionar la agenda y el área de tu ayuntamiento, y con qué rol.",
+      "noAccessDescription": "Solo la persona titular gestiona el equipo del ayuntamiento.",
+      "inviteIntro": "Invita por email a quien quieras que te ayude con la agenda y el área del ayuntamiento. Recibirá un correo y tendrá que aceptar la invitación en la app; el rol se aplica al aceptar.",
+      "roleHelp": {
+        "moderador": "Lleva el día a día: ve las cifras, publica actividades en la agenda y sincroniza el calendario.",
+        "dinamizador": "Publica actividades en la agenda, las importa y sincroniza el calendario. Ve las cifras.",
+        "analista": "Solo ve las cifras y los informes del área."
+      }
     }
   },
   "events": {
@@ -5724,7 +6315,7 @@
   "cuenta": {
     "suscripcion": {
       "title": "Mi suscripción",
-      "intro": "Crea actividades y sé propietario de comunidades con una suscripción de Popyplan. La suscripción se gestiona aquí, no en la app.",
+      "intro": "Las personas usan Popyplan gratis: solo los negocios pagan una tarifa para publicar actividades con su marca. La suscripción se gestiona aquí, no en la app.",
       "loading": "Cargando tu suscripción…",
       "loadError": "No hemos podido cargar tu suscripción.",
       "retry": "Reintentar",
@@ -5740,10 +6331,16 @@
         "renewsOn": "Activa hasta el {date}, cuando se renueva automáticamente.",
         "endsOn": "Activa hasta el {date}.",
         "cancelNotice": "Has cancelado: no se renovará después de esa fecha.",
-        "chargeFailed": "No hemos podido cobrar la renovación y tu suscripción se ha dado de baja. Puedes volver a suscribirte cuando quieras."
+        "chargeFailed": "No hemos podido cobrar la renovación y tu suscripción se ha dado de baja. Puedes volver a suscribirte cuando quieras.",
+        "business": "Negocio: {name}",
+        "trialTitle": "Periodo de prueba gratuito",
+        "trialRemaining": "{count, plural, one {Te queda # día} other {Te quedan # días}} de prueba, hasta el {date}. No se te ha cobrado nada.",
+        "trialLastDay": "Tu prueba termina hoy ({date}). No se te ha cobrado nada.",
+        "trialPlan": "Durante la prueba tienes: {plan}.",
+        "trialChoose": "Elige abajo una tarifa antes de que termine para que tu negocio siga activo."
       },
       "plans": {
-        "heading": "Elige tu plan",
+        "heading": "Elige la tarifa de tu negocio",
         "perMonth": "/ mes",
         "taxIncluded": "IVA incluido",
         "cancelAnytime": "Cancela cuando quieras desde esta página.",
@@ -5751,17 +6348,17 @@
         "redirecting": "Redirigiendo…",
         "subscribeAria": "Suscribirme al plan {plan}",
         "selected": "Plan seleccionado",
-        "organizer": {
-          "name": "Organizador",
-          "description": "Crea actividades desde la app."
-        },
-        "community_owner": {
-          "name": "Comunidad",
-          "description": "Sé propietario de comunidades. Incluye todo lo de Organizador."
-        },
         "consent": "Acepto las condiciones de suscripción y solicito el acceso inmediato; entiendo que al empezar pierdo el derecho de desistimiento de 14 días.",
         "consentLink": "Leer las condiciones (apartado 7)",
-        "cardPayment": "El pago se hace con tarjeta en el TPV seguro de Redsys; no guardamos los datos de tu tarjeta."
+        "cardPayment": "El pago se hace con tarjeta en el TPV seguro de Redsys; no guardamos los datos de tu tarjeta.",
+        "business": {
+          "name": "Negocio",
+          "description": "Publica actividades con la marca de tu negocio y consulta sus estadísticas."
+        },
+        "business_plus": {
+          "name": "Negocio con comunidades",
+          "description": "Todo lo de Negocio y, además, comunidades con la marca de tu negocio."
+        }
       },
       "manage": {
         "title": "Gestionar suscripción",
@@ -5771,14 +6368,14 @@
           "button": "Volver a suscribirme"
         },
         "upgrade": {
-          "title": "Subir a Comunidad",
-          "description": "Se cobra ahora y el periodo se reinicia hoy. El mes de Organizador ya pagado no se devuelve.",
-          "button": "Subir a Comunidad"
+          "title": "Subir a Negocio con comunidades",
+          "description": "Se cobra ahora y el periodo se reinicia hoy. El mes de Negocio ya pagado no se devuelve.",
+          "button": "Subir a Negocio con comunidades"
         },
         "downgrade": {
-          "title": "Bajar a Organizador",
-          "description": "El cambio se aplica en la próxima renovación; hasta entonces mantienes Comunidad.",
-          "button": "Bajar a Organizador"
+          "title": "Bajar a Negocio",
+          "description": "El cambio se aplica en la próxima renovación; hasta entonces mantienes Negocio con comunidades.",
+          "button": "Bajar a Negocio"
         },
         "pending": "Se aplicará el {date}: pasarás a {plan}.",
         "cancel": {
@@ -5802,18 +6399,298 @@
         "alreadyCanceled": "Tu suscripción ya estaba cancelada.",
         "notCanceled": "Tu suscripción no estaba cancelada.",
         "samePlan": "Ya tienes ese plan.",
-        "upgradeRequiresPayment": "Para subir de plan hay que pagar el plan nuevo: usa el botón «Subir a Comunidad»."
+        "upgradeRequiresPayment": "Para subir de tarifa hay que pagar la tarifa nueva: usa el botón «Subir a Negocio con comunidades»."
       },
       "gracias": {
         "title": "Gracias",
         "confirming": "Confirmando tu pago…",
         "successTitle": "Tu suscripción está activa",
-        "successOrganizer": "Ya puedes crear actividades desde la app.",
-        "successCommunity": "Ya puedes crear actividades y ser propietario de comunidades desde la app.",
+        "successCommunity": "Tu negocio ya puede publicar actividades y crear comunidades con su marca.",
         "pendingTitle": "Estamos confirmando tu pago",
         "pendingDescription": "Puede tardar unos minutos. Verás tu suscripción activa enseguida; no hace falta que pagues otra vez.",
-        "backToSubscription": "Ir a mi suscripción"
+        "backToSubscription": "Ir a mi suscripción",
+        "successBusiness": "Tu negocio ya puede publicar actividades con su marca.",
+        "goToBusiness": "Ir al área de mi negocio"
+      },
+      "business": {
+        "requiredTitle": "Primero, tu negocio",
+        "requiredDescription": "Las tarifas son para negocios. Da de alta tu negocio y después elige la tarifa y paga. Los usuarios no pagan nada.",
+        "registerCta": "Dar de alta mi negocio"
       }
+    }
+  },
+  "negocio": {
+    "noSection": "Esta sección no existe en el área de un negocio.",
+    "inactive": {
+      "title": "Tu negocio no tiene una suscripción activa",
+      "description": "Sin suscripción no puedes publicar actividades con la marca de tu negocio. Lo que ya publicaste sigue ahí.",
+      "cta": "Ir a la suscripción",
+      "descriptionTeam": "Avisa a la persona titular del negocio: es quien gestiona la suscripción."
+    },
+    "alta": {
+      "title": "Dar de alta mi negocio",
+      "intro": "Los usuarios usan Popyplan gratis; solo los negocios pagan. Tu negocio publica actividades con su marca y consulta sus estadísticas.",
+      "loading": "Cargando…",
+      "loadError": "No hemos podido comprobar tu cuenta.",
+      "retry": "Reintentar",
+      "exemptTitle": "No necesitas suscripción",
+      "exemptDescription": "Tu cuenta no necesita una suscripción de negocio.",
+      "step1Title": "Paso 1 de 2: datos y marca",
+      "createButton": "Crear negocio y elegir tarifa",
+      "step2Title": "Paso 2 de 2: elige tu tarifa",
+      "created": "Tu negocio «{name}» está creado. Elige una tarifa y paga para empezar a publicar actividades con su marca.",
+      "createdActive": "Tu negocio «{name}» ya está activo.",
+      "goToBusiness": "Ir al área de mi negocio",
+      "trialTitle": "Empiezas con un periodo de prueba gratuito",
+      "trialBody": "Al dar de alta tu negocio podrás usarlo desde el primer momento, sin tarjeta. La prueba se concede una sola vez por CIF y por persona; si ya la disfrutaste, tendrás que elegir tarifa para empezar a publicar.",
+      "trialPrice": "Después, las tarifas empiezan en {price} al mes, IVA incluido.",
+      "trialRemaining": "{count, plural, one {Te queda # día} other {Te quedan # días}} de prueba gratuita, hasta el {date}. No hace falta tarjeta.",
+      "trialLastDay": "Tu prueba gratuita termina hoy ({date}).",
+      "chooseNow": "Elegir tarifa ahora",
+      "trialTitleDays": "Empiezas con {days, plural, one {# día} other {# días}} de prueba gratuita",
+      "trialBodyDays": "Al dar de alta tu negocio podrás usarlo desde el primer momento, {days, plural, one {durante # día} other {durante # días}} y sin tarjeta. La prueba se concede una sola vez por CIF y por persona; si ya la disfrutaste, tendrás que elegir tarifa para empezar a publicar.",
+      "noTrialTitle": "Elige una tarifa para publicar",
+      "noTrialBody": "Ahora mismo no hay periodo de prueba: tras dar de alta tu negocio elegirás tarifa y pagarás con tarjeta para empezar a publicar."
+    },
+    "form": {
+      "name": "Nombre del negocio",
+      "cif": "CIF",
+      "cifHint": "También vale el NIF o el NIE si eres autónomo. No se puede cambiar después.",
+      "placeRequired": "Elige el municipio de tu negocio para continuar.",
+      "category": "Categoría",
+      "description": "Descripción",
+      "address": "Dirección",
+      "website": "Web (https://…)",
+      "websiteHttps": "La web tiene que empezar por https://.",
+      "phone": "Teléfono público del negocio",
+      "email": "Email de contacto",
+      "publicHint": "Estos datos del negocio se muestran en su ficha pública.",
+      "logo": "Logo",
+      "saving": "Guardando…",
+      "saved": "Cambios guardados.",
+      "errorForbidden": "No puedes dar de alta un negocio con esta cuenta.",
+      "errorGeneric": "No hemos podido guardar los datos. Revísalos e inténtalo de nuevo."
+    },
+    "categories": {
+      "sports": "Deportivos",
+      "leisure": "Ocio",
+      "culture": "Cultura",
+      "health_wellness": "Salud y bienestar",
+      "food": "Gastronomía",
+      "tourism": "Turismo",
+      "training": "Formación",
+      "other": "Otro"
+    },
+    "stats": {
+      "heading": "Estadísticas de tu negocio",
+      "groupBy": "Agrupar por",
+      "groupDay": "Día",
+      "groupWeek": "Semana",
+      "groupMonth": "Mes",
+      "exportCsv": "Exportar CSV",
+      "exporting": "Exportando…",
+      "loadError": "No hemos podido cargar las estadísticas",
+      "loading": "Cargando estadísticas…",
+      "summaryHeading": "Resumen del periodo",
+      "events": "Actividades",
+      "registrations": "Inscripciones",
+      "attended": "Asistentes",
+      "attendanceRate": "Asistencia",
+      "averageOccupancy": "Ocupación media",
+      "views": "Visualizaciones",
+      "followers": "Seguidores",
+      "cancelledEvents": "Actividades canceladas",
+      "noShow": "No asistieron",
+      "waitlist": "En lista de espera",
+      "cancellations": "Inscripciones canceladas",
+      "followersSuppressed": "Los seguidores se ocultan («—») mientras haya menos de 5, para proteger la privacidad de los usuarios.",
+      "followersUnavailable": "Los seguidores no están disponibles ahora mismo.",
+      "scopeNote": "Cifras de las actividades de tu negocio que empiezan en el periodo, sin contar a tu equipo. Las visualizaciones son anónimas: no sabemos quién las hizo.",
+      "emptyTitle": "Todavía no hay datos en este periodo",
+      "emptyDescription": "Publica actividades con la marca de tu negocio o amplía el periodo para ver las estadísticas.",
+      "seriesHeading": "Evolución",
+      "registrationsChart": "Inscripciones y asistencia",
+      "registrationsChartAria": "Gráfico de barras de inscripciones, asistentes y ausencias por periodo",
+      "viewsChart": "Visualizaciones",
+      "viewsChartAria": "Gráfico de líneas de las visualizaciones por periodo",
+      "seriesTable": "Ver los datos en una tabla",
+      "seriesTableCaption": "Actividades, inscripciones, asistencia y visualizaciones por periodo",
+      "colPeriod": "Periodo",
+      "topHeading": "Actividades más vistas",
+      "topCaption": "Actividades del periodo con sus inscripciones, ocupación, asistencia y visualizaciones",
+      "colPlan": "Actividad",
+      "colOccupancy": "Ocupación",
+      "ofCapacity": "{count} de {capacity}",
+      "promotedViews": "Visualizaciones en días destacados",
+      "promotedViewsNote": "Las visualizaciones en días destacados son las de los días en que un plan tuyo estuvo destacado; también cuentan en «Visualizaciones»."
+    },
+    "comunidades": {
+      "loading": "Cargando…",
+      "upgradeTitle": "Comunidades con la marca de tu negocio",
+      "upgradeDescription": "Tu tarifa actual no incluye comunidades. Con Negocio con comunidades puedes crear comunidades con tu marca, además de todo lo de Negocio.",
+      "upgradePrice": "Negocio con comunidades: {price} al mes, IVA incluido.",
+      "upgradeCta": "Subir de tarifa",
+      "upgradeOwnerOnly": "Solo la persona titular del negocio puede subir de tarifa."
+    },
+    "equipo": {
+      "heading": "Equipo",
+      "intro": "Quién puede gestionar tu negocio y con qué rol.",
+      "noAccessDescription": "Solo la persona titular del negocio gestiona el equipo.",
+      "inviteTitle": "Invitar al equipo",
+      "inviteIntro": "Invita por email a quien quieras que te ayude con el negocio. Recibirá un correo y tendrá que aceptar la invitación en la app; el rol se aplica al aceptar.",
+      "inviteEmail": "Email",
+      "inviteName": "Nombre (opcional)",
+      "inviteRole": "Rol",
+      "inviteButton": "Enviar invitación",
+      "inviting": "Enviando…",
+      "inviteError": "No hemos podido enviar la invitación. Revisa los datos e inténtalo de nuevo.",
+      "inviteSent": "Invitación enviada a {email}.",
+      "pendingTitle": "Invitaciones pendientes",
+      "pendingLoading": "Cargando invitaciones…",
+      "pendingEmpty": "No hay invitaciones de equipo pendientes.",
+      "pendingError": "No hemos podido cargar las invitaciones.",
+      "resend": "Reenviar",
+      "resendAria": "Reenviar la invitación a {email}",
+      "resent": "Invitación reenviada.",
+      "resendError": "No hemos podido reenviar la invitación.",
+      "revoke": "Revocar",
+      "revokeAria": "Revocar la invitación a {email}",
+      "revokeTitle": "¿Revocar la invitación?",
+      "revokeDescription": "La invitación a {email} dejará de valer y no podrá aceptarla.",
+      "revokeError": "No hemos podido revocar la invitación.",
+      "roleHelp": {
+        "moderador": "Lleva el día a día: ve las estadísticas, publica actividades, pasa asistencia y gestiona comunidades.",
+        "dinamizador": "Publica actividades y pasa asistencia. Ve las estadísticas.",
+        "analista": "Solo ve las estadísticas del negocio."
+      }
+    },
+    "marca": {
+      "heading": "Marca y datos",
+      "noAccessDescription": "Solo la persona titular del negocio cambia su marca y sus datos.",
+      "loading": "Cargando los datos de tu negocio…",
+      "loadError": "No hemos podido cargar los datos de tu negocio.",
+      "retry": "Reintentar",
+      "inactiveNote": "Sin suscripción activa no puedes cambiar el nombre, el logo ni los colores mientras tengas actividades futuras publicadas. El resto de datos sí.",
+      "cardTitle": "Datos del negocio",
+      "save": "Guardar cambios"
+    },
+    "suscripcion": {
+      "heading": "Suscripción",
+      "noAccessDescription": "Solo la persona titular del negocio gestiona la suscripción."
+    },
+    "transfer": {
+      "title": "Traspasar la titularidad",
+      "loading": "Cargando…",
+      "loadError": "No hemos podido cargar el estado del traspaso.",
+      "intro": "Si vendes o cedes el negocio, invita a la nueva persona titular. Hasta que ella acepte en la app, sigues siendo titular y no cambia nada.",
+      "consequencesTitle": "Qué pasa cuando acepte",
+      "consequences": {
+        "roleChange": "Pasas a ser Administrador del negocio y la nueva persona pasa a ser titular.",
+        "subscriptionEnds": "Tu suscripción se da de baja al final del periodo ya pagado; el negocio sigue activo hasta esa fecha con su plan.",
+        "mustSubscribe": "La nueva persona titular debe suscribirse para que el negocio siga activo después de esa fecha.",
+        "accepts": "Solo puede aceptar una persona adulta con el correo verificado y que no sea titular de otro negocio."
+      },
+      "email": "Correo de la nueva persona titular",
+      "name": "Nombre (opcional)",
+      "understood": "He entendido las consecuencias del traspaso.",
+      "submit": "Traspasar el negocio",
+      "confirmTitle": "¿Traspasar el negocio a {email}?",
+      "confirmButton": "Sí, traspasar",
+      "requestError": "No hemos podido iniciar el traspaso. Revisa el correo e inténtalo de nuevo.",
+      "pendingTitle": "Traspaso pendiente a {name}",
+      "pendingDescription": "Está esperando a que acepte la invitación en la app. Hasta entonces sigues siendo titular y puedes cancelarlo.",
+      "revoke": "Cancelar el traspaso",
+      "revokeTitle": "¿Cancelar el traspaso?",
+      "revokeDescription": "La invitación dejará de valer y seguirás siendo la persona titular.",
+      "revokeError": "No hemos podido cancelar el traspaso."
+    },
+    "trial": {
+      "title": "Estás en tu periodo de prueba gratuito",
+      "remaining": "{count, plural, one {Te queda # día} other {Te quedan # días}} de prueba, hasta el {date}. No hace falta tarjeta.",
+      "lastDay": "Tu prueba termina hoy ({date}).",
+      "description": "Cuando acabe, tu negocio dejará de poder publicar con su marca salvo que elijas una tarifa.",
+      "cta": "Elegir tarifa"
+    },
+    "suspended": {
+      "title": "La plataforma ha suspendido tu negocio",
+      "description": "Mientras dure la suspensión tu negocio no puede publicar actividades ni comunidades con su marca, y su ficha pública no se muestra.",
+      "reason": "Motivo: {reason}",
+      "contact": "Hemos avisado por correo a la persona titular. Si crees que es un error, responde a ese correo."
+    },
+    "fiscal": {
+      "title": "Datos fiscales",
+      "loading": "Cargando…",
+      "loadError": "No hemos podido cargar los datos fiscales.",
+      "intro": "Son los datos con los que Popyplan emite la factura de cada cobro. Puedes completarlos o corregirlos cuando quieras.",
+      "cif": "CIF",
+      "legalName": "Razón social",
+      "address": "Dirección de facturación",
+      "postalCode": "Código postal",
+      "city": "Población",
+      "email": "Correo de facturación",
+      "save": "Guardar datos fiscales",
+      "saving": "Guardando…",
+      "saved": "Datos fiscales guardados.",
+      "saveError": "No hemos podido guardar los datos fiscales."
+    },
+    "cobros": {
+      "title": "Cobros y facturas",
+      "loading": "Cargando tus cobros…",
+      "loadError": "No hemos podido cargar tus cobros.",
+      "empty": "Todavía no hay cobros. Cuando pagues una tarifa los verás aquí, con su factura.",
+      "kind": {
+        "initial": "Alta de la suscripción",
+        "renewal": "Renovación",
+        "upgrade": "Cambio de tarifa",
+        "other": "Cobro",
+        "promotion": "Plan destacado"
+      },
+      "breakdown": "Base {base} + IVA {vat} = {total}",
+      "download": "Descargar factura",
+      "downloadAria": "Descargar la factura {number}",
+      "downloading": "Descargando…",
+      "downloadError": "No hemos podido descargar la factura. Inténtalo de nuevo.",
+      "invoiceNumber": "Factura {number}",
+      "invoiceSoon": "La factura estará disponible aquí.",
+      "promotionFor": "Actividad «{title}»"
+    },
+    "destacar": {
+      "action": "Destacar",
+      "actionAria": "Destacar el plan «{title}»",
+      "highlighted": "Destacado",
+      "title": "Destacar un plan",
+      "forPlan": "Plan: «{title}»",
+      "what": "Destacar sube un plan futuro y abierto a lo más alto de la agenda de su municipio durante una semana.",
+      "pointDuration": "Dura 7 días desde que el banco confirma el pago.",
+      "pointFirst": "Sale primero en la agenda de su municipio, con la etiqueta «Destacado».",
+      "pointLimit": "En cada listado salen como mucho 3 planes destacados, que rotan cada día.",
+      "pointOnePayment": "Es un pago único: no se renueva ni cambia tu suscripción.",
+      "price": "El importe te lo muestra el banco en la pantalla de pago, antes de confirmar. No se cobra nada hasta que lo confirmas allí.",
+      "consent": "Acepto las condiciones y solicito que el plan se destaque en cuanto se confirme el pago; entiendo que al activarse pierdo el derecho de desistimiento de 14 días.",
+      "cancel": "Cancelar",
+      "pay": "Ir al pago",
+      "redirecting": "Redirigiendo al banco…",
+      "awaitingApproval": "Podrás destacar planes cuando la plataforma apruebe tu negocio.",
+      "sectionTitle": "Planes destacados",
+      "sectionIntro": "Un plan destacado sale primero en la agenda de su municipio durante 7 días. Elige «Destacar» en un plan futuro y abierto de la tabla de arriba; el pago es único y se hace con tarjeta en el TPV seguro de Redsys.",
+      "returnedPending": "Hemos recibido tu vuelta del banco. El plan se destacará en cuanto el banco confirme el pago; suele tardar unos segundos.",
+      "returnedConfirmed": "Pago confirmado: tu plan ya está destacado.",
+      "loading": "Cargando tus planes destacados…",
+      "loadError": "No hemos podido cargar tus planes destacados.",
+      "empty": "Todavía no has destacado ningún plan.",
+      "period": "Del {from} al {to}",
+      "pendingHint": "Pago sin confirmar: se activará cuando el banco lo confirme.",
+      "amount": "{amount} · pedido {order}",
+      "status": {
+        "pending": "Pago sin confirmar",
+        "scheduled": "Programado",
+        "active": "Destacado ahora",
+        "ended": "Terminado"
+      },
+      "whatDays": "Destacar sube un plan futuro y abierto a lo más alto de la agenda de su municipio durante {days, plural, one {# día} other {# días}}.",
+      "pointDurationDays": "Dura {days, plural, one {# día} other {# días}} desde que el banco confirma el pago.",
+      "priceKnown": "Precio: {price}, IVA incluido, pago único. El banco te lo vuelve a mostrar antes de confirmar; no se cobra nada hasta que lo confirmas allí.",
+      "sectionIntroDays": "Un plan destacado sale primero en la agenda de su municipio durante {days, plural, one {# día} other {# días}}. Elige «Destacar» en un plan futuro y abierto de la tabla de arriba; el pago es único y se hace con tarjeta en el TPV seguro de Redsys."
     }
   }
 }

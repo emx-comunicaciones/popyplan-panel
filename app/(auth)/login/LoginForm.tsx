@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
@@ -80,6 +81,10 @@ export function LoginForm() {
         : sessionExpiredMessage
       : null);
 
+  // El alta de cuenta recuerda a dónde se quería ir (p. ej. `/negocio/alta`).
+  const returnTo = safeReturnTo(searchParams.get("returnTo"));
+  const registerHref = returnTo ? `/registro?returnTo=${encodeURIComponent(returnTo)}` : "/registro";
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
@@ -151,6 +156,12 @@ export function LoginForm() {
               {submitting ? t("submitting") : t("submit")}
             </Button>
           </form>
+          <p className="mt-4 text-sm text-text-secondary">
+            {t("registerPrompt")}{" "}
+            <Link href={registerHref} className="font-medium text-primary-700 underline underline-offset-2">
+              {t("registerLink")}
+            </Link>
+          </p>
         </div>
       </main>
       <Footer />

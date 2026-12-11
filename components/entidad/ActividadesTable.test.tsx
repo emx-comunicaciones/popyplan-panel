@@ -121,6 +121,18 @@ describe("ActividadesTable — gestión de actividades", () => {
     expect(screen.getByRole("button", { name: "Cancelar actividad" })).toBeInTheDocument();
   });
 
+  it("renderRowAction añade una acción por fila junto a «Editar», solo con canManage", () => {
+    setDefaults();
+    const action = vi.fn((event: { title: string }) => <button type="button">Extra {event.title}</button>);
+    const { unmount } = render(
+      <ActividadesTable orgId={7} slug="alfaville" canOpenAttendance canManage renderRowAction={action} />,
+    );
+    expect(screen.getByRole("button", { name: "Extra Salida al monte" })).toBeInTheDocument();
+    unmount();
+    render(<ActividadesTable orgId={7} slug="alfaville" canOpenAttendance canManage={false} renderRowAction={action} />);
+    expect(screen.queryByRole("button", { name: /Extra/ })).not.toBeInTheDocument();
+  });
+
   it("sin lista nominal, los contadores por debajo del umbral salen «<5», nunca vacíos (S-07)", () => {
     setDefaults();
     useEntityEventsMock.mockReturnValue({

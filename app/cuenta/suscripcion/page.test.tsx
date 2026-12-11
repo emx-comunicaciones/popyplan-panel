@@ -14,9 +14,9 @@ describe("SuscripcionPage", () => {
   });
 
   it("pasa ?plan= válido al panel", async () => {
-    render(await SuscripcionPage({ searchParams: Promise.resolve({ plan: "community_owner" }) }));
+    render(await SuscripcionPage({ searchParams: Promise.resolve({ plan: "business_plus" }) }));
     expect(screen.getByRole("heading", { level: 1, name: "Mi suscripción" })).toBeInTheDocument();
-    expect(screen.getByText("panel:community_owner")).toBeInTheDocument();
+    expect(screen.getByText("panel:business_plus")).toBeInTheDocument();
   });
 
   it("ignora un plan inválido", async () => {

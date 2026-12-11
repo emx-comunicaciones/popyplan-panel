@@ -83,9 +83,11 @@ async function fetchAllPages(orgId: number | string): Promise<EntityCommunityRow
 
 export function useEntityCommunities(
   orgId: number | string,
+  enabled = true,
 ): UseQueryResult<EntityCommunityRow[], EntityCommunitiesError> {
   return useQuery<EntityCommunityRow[], EntityCommunitiesError>({
     queryKey: ["panel-entity-communities", orgId],
+    enabled,
     queryFn: async () => {
       try {
         return await fetchAllPages(orgId);

@@ -26,6 +26,10 @@ vi.mock("@/hooks/useOrganizations", async () => {
   return { ...actual, useOrganizations: useOrganizationsMock };
 });
 
+vi.mock("@/components/paraguas/AgendaResumen", () => ({
+  AgendaResumen: ({ orgId, slug }: { orgId: number; slug: string }) => <p>agenda-resumen {orgId} {slug}</p>,
+}));
+
 import ParaguasInicioPage, { generateMetadata } from "./page";
 
 function mockMetricsByScope(
@@ -83,6 +87,15 @@ describe("ParaguasInicioPage", () => {
     const { container } = await renderPage();
 
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("monta el resumen de la agenda del municipio para cualquier rol, con su organización", async () => {
+    mockMetricsByScope({ territorio: buildMetricsResponse(), paraguas: buildMetricsResponse() });
+    mockChildren();
+
+    await renderPage();
+
+    expect(screen.getByText(/^agenda-resumen \d+ diputacion-demo$/)).toBeInTheDocument();
   });
 
   it("resume el territorio y la red financiada, cada uno con su enlace", async () => {

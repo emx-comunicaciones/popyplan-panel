@@ -41,6 +41,12 @@
  * pestaña «Contratos» de dentro del panel (`ContratosPanel.tsx`) no se
  * toca, solo el nombre visible de la sección y su ruta.
  *
+ * Negocios (tanda 2, 2026-12-09, `NEGOCIOS.md` §6.5 del backend):
+ * **Negocios** (revisión: aprobar o suspender) lo ven `superadmin`,
+ * `moderator` y `verifier` (`HasPlatformRole` de
+ * `entities/business_admin_api.py`); **Cobros** (datos fiscales, CSV para la
+ * gestoría y facturas) es solo `superadmin` (`memberships/views.py`).
+ *
  * Admin de plataforma, bloque 1 (2026-09-26): **Usuarios** y
  * **Bloqueos**, solo `superadmin`. Usuarios usa `GET /api/users/users/`,
  * `POST /api/auth/admin-register/` y `PATCH`/`DELETE /api/users/{id}/`,
@@ -90,6 +96,8 @@ export const PLATAFORMA_MENU_ITEMS = [
   "auditoria",
   "metricas",
   "suscripciones",
+  "negocios",
+  "cobros",
   "nomencladores",
   "busca-del-tesoro",
 ] as const;
@@ -122,6 +130,8 @@ export const PLATAFORMA_MENU_LABELS: Record<PlataformaMenuItem, string> = {
   auditoria: "menu.plataforma.auditoria",
   metricas: "menu.plataforma.metricas",
   suscripciones: "menu.plataforma.suscripciones",
+  negocios: "menu.plataforma.negocios",
+  cobros: "menu.plataforma.cobros",
   nomencladores: "menu.plataforma.nomencladores",
   "busca-del-tesoro": "menu.plataforma.buscaDelTesoro",
 };
@@ -192,8 +202,8 @@ export function isSalesOnly(role: string | null | undefined): boolean {
 }
 
 const SALES_VISIBLE: readonly PlataformaMenuItem[] = ["comercial"];
-const VERIFIER_VISIBLE: readonly PlataformaMenuItem[] = ["inicio", "entidades", "verificaciones"];
-const MODERATOR_VISIBLE: readonly PlataformaMenuItem[] = ["inicio", "reportes", "ayuda", "metricas"];
+const VERIFIER_VISIBLE: readonly PlataformaMenuItem[] = ["inicio", "entidades", "verificaciones", "negocios"];
+const MODERATOR_VISIBLE: readonly PlataformaMenuItem[] = ["inicio", "reportes", "ayuda", "metricas", "negocios"];
 const SUPPORT_VISIBLE: readonly PlataformaMenuItem[] = [
   "inicio",
   "reportes",

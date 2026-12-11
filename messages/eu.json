@@ -46,6 +46,11 @@
       "comment": "Iruzkina",
       "message": "Mezua",
       "organization": "Erakundea"
+    },
+    "businessRole": {
+      "moderador": "Administratzailea",
+      "dinamizador": "Argitaratzailea",
+      "analista": "Estatistikak bakarrik"
     }
   },
   "account": {
@@ -87,6 +92,44 @@
         "tooManyAttempts": "Saiakera gehiegi; itxaron minutu bat.",
         "generic": "Ezin izan da saioa hasi. Saiatu berriro.",
         "sessionExpired": "Zure saioa iraungi da."
+      },
+      "registerPrompt": "Oraindik ez duzu konturik?",
+      "registerLink": "Sortu kontu bat"
+    },
+    "register": {
+      "brand": "Popyplan · Sortu kontua",
+      "subtitle": "Sortu zure Popyplan kontua zure negozioa alta emateko. Doakoa da; negozioek bakarrik ordaintzen dute.",
+      "usernameLabel": "Erabiltzaile-izena",
+      "emailLabel": "Helbide elektronikoa",
+      "birthDateLabel": "Jaiotza-data",
+      "birthDateHelp": "Popyplan 18 urtetik gorako pertsonentzat bakarrik da.",
+      "passwordLabel": "Pasahitza",
+      "passwordRepeatLabel": "Errepikatu pasahitza",
+      "submit": "Sortu kontua",
+      "submitting": "Kontua sortzen…",
+      "haveAccount": "Badaukazu konturik?",
+      "loginLink": "Hasi saioa",
+      "haveCode": "Egiaztatze-kodea badut",
+      "verifyTitle": "Egiaztatu zure posta elektronikoa",
+      "verifyIntro": "6 digituko kode bat bidali dugu {email} helbidera. Idatzi hemen zure posta baieztatzeko; egiaztatu gabe ezin duzu negoziorik alta eman.",
+      "verifyIntroExisting": "Idatzi zure posta eta izena ematean bidali genizun 6 digituko kodea.",
+      "codeLabel": "Egiaztatze-kodea",
+      "verify": "Egiaztatu posta",
+      "verifying": "Egiaztatzen…",
+      "resend": "Berbidali kodea",
+      "resending": "Berbidaltzen…",
+      "resent": "Posta erregistratuta badago, kode berri bat bidaliko dizugu.",
+      "doneTitle": "Posta egiaztatuta",
+      "doneBody": "Zure kontua prest dago. Hasi saioa negozioaren alta jarraitzeko.",
+      "doneCta": "Hasi saioa",
+      "errors": {
+        "underage": "18 urtetik gorakoa izan behar duzu.",
+        "passwordMismatch": "Pasahitzak ez datoz bat.",
+        "invalid": "Berrikusi datuak: batek ez du balio.",
+        "tooManyAttempts": "Saiakera gehiegi; itxaron minutu bat.",
+        "generic": "Ezin izan da kontua sortu. Saiatu berriro.",
+        "invalidCode": "Kodeak ez du balio edo iraungi da.",
+        "resend": "Ezin izan da kodea berbidali. Saiatu berriro."
       }
     }
   },
@@ -114,7 +157,10 @@
       "inicio": "Hasiera",
       "territorio": "Lurraldea",
       "redFinanciada": "Finantzatutako sarea",
-      "informes": "Txostenak"
+      "informes": "Txostenak",
+      "actividades": "Jarduerak",
+      "perfil": "Profil publikoa",
+      "equipo": "Taldea"
     },
     "plataforma": {
       "navLabel": "Plataformaren atalak",
@@ -137,7 +183,19 @@
       "suscripciones": "Harpidetzak",
       "nomencladores": "Katalogoak",
       "buscaDelTesoro": "Altxorraren bila",
-      "comercial": "Merkataritza"
+      "comercial": "Merkataritza",
+      "negocios": "Negozioak",
+      "cobros": "Kobrantzak"
+    },
+    "negocio": {
+      "navLabel": "Negozioaren eremuko atalak",
+      "inicio": "Hasiera",
+      "actividades": "Jarduerak",
+      "asistencia": "Asistentzia",
+      "comunidades": "Komunitateak",
+      "equipo": "Taldea",
+      "marca": "Marka eta datuak",
+      "suscripcion": "Harpidetza"
     }
   },
   "layout": {
@@ -263,6 +321,21 @@
       },
       "redFinanciada": {
         "title": "Finantzatutako sarea"
+      },
+      "actividades": {
+        "title": "Udalerriko agenda"
+      },
+      "importar": {
+        "title": "Agenda inportatu"
+      },
+      "perfil": {
+        "title": "Udalaren profil publikoa"
+      },
+      "equipo": {
+        "title": "Udalaren taldea"
+      },
+      "cifras": {
+        "title": "Udal agendaren zifrak"
       }
     },
     "plataforma": {
@@ -385,7 +458,27 @@
       },
       "comercialConfiguracion": {
         "title": "Konfigurazioa"
+      },
+      "negocios": {
+        "title": "Negozioak"
+      },
+      "cobros": {
+        "title": "Kobrantzak"
       }
+    },
+    "negocio": {
+      "equipo": {
+        "title": "Negozioaren taldea"
+      },
+      "marca": {
+        "title": "Negozioaren marka eta datuak"
+      },
+      "suscripcion": {
+        "title": "Negozioaren harpidetza"
+      }
+    },
+    "registro": {
+      "title": "Sortu kontua"
     }
   },
   "accessibility": {
@@ -497,7 +590,7 @@
       "description": "Zure lekua aplikazioan dago: han dituzu zure planak, zure komunitateak eta zure jendea. Deskargatu eta sartu kontu berarekin.",
       "storesLabel": "Deskargatu aplikazioa",
       "openApp": "Ireki aplikazioa",
-      "subscription": "Nire harpidetza"
+      "registerBusiness": "Nire negozioa erregistratu"
     }
   },
   "entidad": {
@@ -1732,6 +1825,32 @@
       "duplicado": "Antzeko zerbait badago jada.",
       "noEncontrado": "Ez da existitzen edo ez da zurea.",
       "desconocido": "Ezin izan da osatu. Saiatu berriro."
+    },
+    "negocioStats": {
+      "periodoInvalido": "Aukeratutako aldia ez da baliozkoa.",
+      "sinAcceso": "Ez duzu negozio honen estatistiketarako sarbiderik.",
+      "desconocido": "Ezin izan dira estatistikak kargatu. Saiatu berriro.",
+      "sinAccesoAgenda": "Ez duzu agendaren zifretarako sarbiderik."
+    },
+    "agenda": {
+      "invalido": "Berrikusi datuak: batzuk ez dira baliozkoak.",
+      "sinAcceso": "Ez duzu udalerri honen agendarako sarbiderik.",
+      "desconocido": "Ezin izan da eragiketa osatu. Saiatu berriro."
+    },
+    "agendaFeed": {
+      "sinAcceso": "Ezin duzu agendaren egutegia kudeatu.",
+      "desconocido": "Ezin izan da egutegia kargatu. Saiatu berriro."
+    },
+    "promotion": {
+      "negocioSinAprobar": "Zure negozioa ez dago oraindik plataformak onartuta: planak nabarmendu ahal izango dituzu onartzen duenean.",
+      "negocioInactivo": "Zure negozioak ez du harpidetza aktiborik. Aukeratu tarifa bat planak nabarmentzeko.",
+      "planNoDestacable": "Plan hau ezin da nabarmendu: programatuta, etorkizunekoa, edozein erabiltzailerentzat irekia eta zure negozioaren markarekin egon behar du.",
+      "yaDestacado": "Plan hau nabarmenduta dago jada. Berriz nabarmendu ahal izango duzu amaitzen denean.",
+      "noConfigurado": "Txartelaz ordaintzea ez dago eskuragarri une honetan. Saiatu geroago.",
+      "sinPermiso": "Negozioaren titularrak soilik nabarmendu ditzake planak.",
+      "noEncontrado": "Plan hori ez da existitzen edo ez da zure negozioarena.",
+      "invalido": "Ezin izan dugu ordainketa prestatu. Birkargatu orria eta saiatu berriro.",
+      "desconocido": "Ezin izan dugu ordainketa hasi. Saiatu berriro une batean."
     }
   },
   "reports": {
@@ -1851,7 +1970,7 @@
       "actividades": {
         "title": "Jarduerak",
         "summary": "Aldiko jarduerak, izena emandakoekin, bertaratutakoekin eta arduradunarekin. Aldiak etorkizunera iristen denean datozen jarduerak ere barne hartzen ditu.",
-        "details": "Zerrendak aukeratzen duzun aldia hartzen du, datozen jarduerak barne. Arduradunaren zutabea soilik betetzen da zure rola zerrenda nominala ikusi dezakeenean; bestela '—' erakusten du, asmatutako izen baten ordez. Bertaratze-orria irekitzeko aukera soilik eskaintzen da Bertaratzea atala zure menuan dagoenean — erreferenteak jarduerak ikusten ditu, baina bertaratzerako estekarik ez. Lerro bakoitzeko kontagailuak aldiko izena-emateak, joan direnak eta ez joan direnak dira. Jarduera bat sortzean edo editatzean aukerako maila bat adieraz dezakezu (hasiberria, ertaina edo aurreratua); hori gabe, jarduera maila guztietarako da. Jarduera bakoitza «Izena emateko» edo «Informazioa soilik» izan daiteke (izen-ematerik, edukierarik edo bertaratzerik gabe), eta aukerako https kanpo-esteka eraman dezake. Jendea apuntatuta duen jarduera ezin da informatibo bihurtu; kasu horretan zerbitzariaren mezua erakusten da.",
+        "details": "Zerrendak aukeratzen duzun aldia hartzen du, datozen jarduerak barne. Arduradunaren zutabea soilik betetzen da zure rola zerrenda nominala ikusi dezakeenean; bestela '—' erakusten du, asmatutako izen baten ordez. Bertaratze-orria irekitzeko aukera soilik eskaintzen da Bertaratzea atala zure menuan dagoenean — erreferenteak jarduerak ikusten ditu, baina bertaratzerako estekarik ez. Lerro bakoitzeko kontagailuak aldiko izena-emateak, joan direnak eta ez joan direnak dira. Jarduera bat sortzean edo editatzean aukerako maila bat adieraz dezakezu (hasiberria, ertaina edo aurreratua); hori gabe, jarduera maila guztietarako da. Jarduera bakoitza «Izena emateko» edo «Informazioa soilik» izan daiteke (izen-ematerik, edukierarik edo bertaratzerik gabe), eta aukerako https kanpo-esteka eraman dezake. Jendea apuntatuta duen jarduera ezin da informatibo bihurtu; kasu horretan zerbitzariaren mezua erakusten da. Negozio aktibo eta onartu batean, titularrak etorkizuneko plan ireki bat «Nabarmendu» dezake: 7 egunez lehenengo agertzen da bere udalerriko agendan, Redsys bidezko ordainketa bakarrarekin; plan nabarmenduak taularen azpian zerrendatzen dira.",
         "actions": [
           "Aldatu aldia (datozen jarduerak barne)",
           "Egoeraren arabera iragazi",
@@ -1859,7 +1978,8 @@
           "Bakoitzaren arduraduna nor den ikusi"
         ],
         "tips": [
-          "Luzatu aldia datozen jarduerak ikusteko, iraganak ez ezik."
+          "Luzatu aldia datozen jarduerak ikusteko, iraganak ez ezik.",
+          "Negozio batean, «Nabarmendu» edozein erabiltzailerentzat irekiak diren etorkizuneko planetan soilik agertzen da."
         ],
         "related": [
           "entidad.asistencia",
@@ -2209,6 +2329,99 @@
           "paraguas.territorio"
         ],
         "audience": "Administrazioko rol guztiak."
+      },
+      "actividades": {
+        "title": "Udalaren agenda",
+        "summary": "Zure udalerriko jarduerak: zerrenda, sortu, editatu eta bertan behera utzi.",
+        "details": "Agendako jarduerek udalaren zigilua dute eta edozein erabiltzailerentzat irekita daude; informatiboak izan daitezke edo izen-ematearekin eta edukierarekin. Iragazi egoeraren, izenburuaren eta daten arabera. Jarduera bat bertan behera uzteak izena emandakoei jakinarazten die.",
+        "actions": [
+          "Jarduera bat sortu",
+          "Jarduera bat editatu edo bertan behera utzi",
+          "Agenda fitxategi batetik edo egutegi batetik inportatu",
+          "Ikusi agendaren zifrak"
+        ],
+        "tips": [
+          "Jarduera asko batera kargatzeko erabili «Inportatu agenda»."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.territorio"
+        ],
+        "audience": "Titularra, moderatzailea, dinamizatzailea eta erreferentea."
+      },
+      "importar": {
+        "title": "Inportatu agenda",
+        "summary": "Jarduera asko batera kargatu CSV, Excel, ICS edo iCal egutegi batetik.",
+        "details": "Hiru urratsetan egiten da: jatorria igo, errenkada bakoitza berrikusi (akatsak eta oharrak) eta argitaratu. Argitaratu aurretik ez da ezer idazten. Errenkada bakoitza bere identifikatzailearekin ezagutzen da: badago, eguneratu egiten da; bestela, sortu; bertan behera utziak ez dira berriz argitaratzen. Akatsak dituzten errenkadak saltatu eta gainerakoak argitaratu ditzakezu.",
+        "actions": [
+          "CSV txantiloia deskargatu",
+          "Errenkada bakoitzaren akatsak eta oharrak berrikusi",
+          "Argitaratu eta laburpena ikusi",
+          "Gorde iCal egutegi bat egunero sinkroniza dadin"
+        ],
+        "tips": [
+          "Gehienez 5 MB eta 1000 errenkada inportazio bakoitzeko.",
+          "Berrikuspena 30 minutuan iraungitzen da."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ],
+        "audience": "Titularra, moderatzailea, dinamizatzailea eta erreferentea."
+      },
+      "cifras": {
+        "title": "Agendaren zifrak",
+        "summary": "Zure udalerriko agendaren jarduerak, izen-emateak, asistentzia eta ikustaldiak.",
+        "audience": "Eremuko rol guztiek ikusten dituzte zifrak; CSVa esportatzea titularrak, moderatzaileak eta analistak soilik egin dezakete.",
+        "details": "Agendako jardueren zifra agregatuak dira, aldian hasten direnak, zure taldea kontatu gabe. Ikustaldiak anonimoak dira. Jarraitzaileak ezkutatuta daude («—») 5 baino gutxiago direnean, erabiltzaileen pribatutasuna babesteko.",
+        "actions": [
+          "Aukeratu aldia eta taldekatu egunka, astekako edo hilka",
+          "Ikusi bilakaera grafikoetan edo taula batean",
+          "Esportatu zifrak CSV formatuan"
+        ],
+        "tips": [
+          "Hilabetearen laburpena Hasieran ere badago."
+        ],
+        "related": [
+          "paraguas.actividades",
+          "paraguas.inicio"
+        ]
+      },
+      "perfil": {
+        "title": "Udalaren profil publikoa",
+        "summary": "Deskribapena, logotipoa, koloreak, kontaktua eta udalerriko direktorioan agertzea.",
+        "audience": "Titularrak soilik.",
+        "details": "Hemen editatzen da zure udala nola aurkezten den. Direktorio publikoak ez ditu inoiz pertsonak, komunitateak edo zifrak erakusten, eta telefonoa erakundearena da. Lurraldea, maila, egiaztapena eta IFZ ezin dira hemendik editatu.",
+        "actions": [
+          "Editatu deskribapena, logotipoa eta koloreak",
+          "Aldatu webgunea eta harremanetarako posta",
+          "Erabaki udala direktorioan agertuko den eta zer erakutsiko duen"
+        ],
+        "tips": [
+          "Aldatzen dituzun eremuak soilik gordetzen dira."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.equipo"
+        ]
+      },
+      "equipo": {
+        "title": "Udalaren taldea",
+        "summary": "Nork kudea dezakeen udalaren agenda eta eremua eta zein rolekin.",
+        "audience": "Titularrak soilik.",
+        "details": "Taldea titularrak soilik kudeatzen du. Rolak Administratzailea, Argitaratzailea eta Estatistikak soilik dira, eta pertsona bakoitzak ikusten duena mugatzen dute: adibidez, estatistikak soilik ikusten dituenak ez du ezer argitaratzen. Gonbidatuak posta bat jasotzen du eta gonbidapena aplikazioan onartu behar du; rola onartzean aplikatzen da.",
+        "actions": [
+          "Gonbidatu pertsona bat posta bidez rol batekin",
+          "Birbidali edo errebokatu zain dagoen gonbidapena",
+          "Kendu pertsona bat taldetik"
+        ],
+        "tips": [
+          "Eman pertsona bakoitzari behar duen gutxieneko rola."
+        ],
+        "related": [
+          "paraguas.inicio",
+          "paraguas.actividades"
+        ]
       }
     },
     "plataforma": {
@@ -2961,6 +3174,101 @@
           "plataforma.comercial",
           "plataforma.comercialPipeline"
         ]
+      },
+      "negocios": {
+        "title": "Negozioak",
+        "summary": "Alta emandako negozioen berrikuspena: onartu edo eten.",
+        "details": "Negozioen zerrenda orrikatua, berrikuspen-egoeraren arabera iragazita eta izenez edo IFZz bilagarria. Negozio berriak lehen unetik funtzionatzen du (berrikusteke): berrikuspena geroago egiten da. Onartzeak negozioa dagoen bezala uzten du; eteteak bere fitxa publikoa, marka eta argitaratzeko aukera kentzen ditu, eta titularrari posta bidez bidaltzen zaion eta auditoretzan geratzen den arrazoia eskatzen du.",
+        "actions": [
+          "Iragazi berrikuspen-egoeraren arabera eta bilatu izenez edo IFZz",
+          "Negozio bat onartu",
+          "Negozio bat eten bere arrazoiarekin"
+        ],
+        "tips": [
+          "Eteteak beti darama arrazoia: titularrak hori irakurtzen du.",
+          "Etendako negozio bat onartzeak zuen guztia itzultzen dio."
+        ],
+        "related": [
+          "plataforma.entidades",
+          "plataforma.reportes"
+        ],
+        "audience": "Superadmina, moderazioa eta egiaztapena."
+      },
+      "cobros": {
+        "title": "Kobrantzak",
+        "summary": "Fakturatzeko dauden harpidetza-kobrantzak: datu fiskalak, CSVa eta fakturak.",
+        "details": "Jada ordaindutako harpidetza-kobrantzak, negozioaren datu fiskalekin eta oinarri, BEZ eta guztizkoarekin. Popyplanek ez ditu fakturak sortzen: kanpoan egiten dira, eta hemen bakoitzaren zenbakia eta PDFa erantsi, negozioak bere panelean deskarga dezan. CSVak iragazki bera esportatzen du kudeaketarako.",
+        "actions": [
+          "Iragazi fakturatuen edo fakturarik gabekoen arabera",
+          "Esportatu CSVa kudeaketarako",
+          "Kobrantza baten faktura erantsi edo ordezkatu"
+        ],
+        "tips": [
+          "Iragazi «Fakturarik gabe» egiteke dagoena ikusteko.",
+          "PDFa oker erantsi baduzu, erantsi beste bat: aurrekoa ordezkatzen du."
+        ],
+        "related": [
+          "plataforma.negocios",
+          "plataforma.suscripciones"
+        ],
+        "audience": "Superadmina bakarrik."
+      }
+    },
+    "negocio": {
+      "equipo": {
+        "title": "Negozioaren taldea",
+        "summary": "Nork kudea dezakeen zure negozioa eta zer rolekin.",
+        "details": "Titularrak bakarrik kudeatzen du taldea. Gonbidatu pertsona bat behar duen rolarekin —Administratzailea, Argitaratzailea edo Estatistikak bakarrik— edo kendu taldetik. Rolek mugatzen dute pertsona bakoitzak zer ikusten duen: adibidez, estatistikak bakarrik ikusten dituenak ez du ezer argitaratzen. Negozioa uzten baduzu, titulartasunaren eskualdaketak ondorioak azaltzen ditu eta bertan behera utz dezakezu beste pertsonak onartu arte.",
+        "actions": [
+          "Gonbidatu pertsona bat rol batekin",
+          "Kendu pertsona bat taldetik",
+          "Titulartasuna beste pertsona bati eskualdatu edo zain dagoen eskualdaketa bertan behera utzi"
+        ],
+        "tips": [
+          "Eman pertsona bakoitzari behar duen gutxieneko rola."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Negozioaren titularra bakarrik."
+      },
+      "marca": {
+        "title": "Negozioaren marka eta datuak",
+        "summary": "Zure negozioaren izena, kategoria, udalerria, kontaktua, logotipoa eta koloreak.",
+        "details": "Datu hauek zure negozioaren fitxa publikoan eta bere markarekin argitaratzen duzun jarduera bakoitzean ageri dira. IFZ ezin da aldatu. Harpidetza aktiborik gabe eta etorkizuneko jarduerak argitaratuta daudela, ezin dira izena, logotipoa eta koloreak aldatu.",
+        "actions": [
+          "Datuak editatu eta gorde",
+          "Logotipoa eta koloreak aldatu"
+        ],
+        "tips": [
+          "Logotipoa txikia ikusten da: erabili irudi sinple eta karratu bat."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Negozioaren titularra bakarrik."
+      },
+      "suscripcion": {
+        "title": "Negozioaren harpidetza",
+        "summary": "Zure negozioaren tarifa, egoera eta ordainketa.",
+        "details": "Erabiltzaileek doan erabiltzen dute Popyplan; negozioak hileko tarifa ordaintzen du, BEZa barne, txartelik gabeko doako proba-aldi baten ondoren. Ordainketa txartelaz egiten da, Redsysen TPV seguruan. Tarifaz alda dezakezu eta nahi duzunean utzi: sarbidea ordaindutako aldiaren amaierara arte irauten du. Behean datu fiskalak osatzen dituzu eta zure kobrantzak ikusten dituzu; faktura bakoitza hemen deskargatzen da Popyplanek egin bezain laster.",
+        "actions": [
+          "Tarifa aukeratu eta ordaindu",
+          "Tarifaz aldatu",
+          "Harpidetza bertan behera utzi edo berrekin",
+          "Datu fiskalak osatu eta fakturak deskargatu"
+        ],
+        "tips": [
+          "Harpidetza aktiborik gabe ezin dituzu negozioaren markarekin jarduerak argitaratu.",
+          "Bete datu fiskalak lehen ordainketa baino lehen, faktura ondo ateratzeko."
+        ],
+        "related": [
+          "entidad.inicio",
+          "entidad.actividades"
+        ],
+        "audience": "Negozioaren titularra bakarrik."
       }
     }
   },
@@ -4204,6 +4512,91 @@
     },
     "userSearch": {
       "error": "Ezin izan dira kontuak bilatu."
+    },
+    "negocios": {
+      "heading": "Negozioak",
+      "intro": "Negozio berriak lehen unetik funtzionatzen du; berrikuspena geroago egiten da. Hemen onartu edo etetzen da.",
+      "noAccessDescription": "Negozioen berrikuspena superadminarena, moderazioarena eta egiaztapenarena da.",
+      "reviewFilter": "Berrikuspena",
+      "reviewAll": "Denak",
+      "searchLabel": "Bilatu izenez edo IFZz",
+      "review": {
+        "pending": "Berrikusteke",
+        "approved": "Onartuta",
+        "suspended": "Etenda"
+      },
+      "loading": "Negozioak kargatzen…",
+      "loadError": "Ezin izan dira negozioak kargatu",
+      "loadErrorDescription": "Saiatu berriro une batean.",
+      "emptyTitle": "Ez dago negoziorik iragazki horrekin",
+      "tableCaption": "Negozioak eta haien berrikuspen-egoera",
+      "nameHeader": "Negozioa",
+      "cifHeader": "IFZ",
+      "categoryHeader": "Kategoria",
+      "placeHeader": "Udalerria",
+      "titularHeader": "Titularra",
+      "reviewHeader": "Berrikuspena",
+      "planHeader": "Harpidetza",
+      "createdHeader": "Alta",
+      "planActive": "Aktiboa: {plan}",
+      "planNone": "Tarifarik gabe",
+      "inactive": "Inaktiboa",
+      "previous": "Aurrekoa",
+      "next": "Hurrengoa",
+      "count": "{count, plural, one {# negozio} other {# negozio}}",
+      "approve": "Onartu",
+      "approveAria": "Onartu {name} negozioa",
+      "suspend": "Eten",
+      "suspendAria": "Eten {name} negozioa",
+      "approveTitle": "{name} onartu?",
+      "approveDescription": "Negozioa onartuta geratzen da. Etenda bazegoen, bere fitxa publikoa, marka eta argitaratzeko aukera berreskuratzen ditu.",
+      "suspendTitle": "{name} eten?",
+      "suspendDescription": "Negozioa ez da aktibo egongo: bere fitxa publikoak 404 ematen du, ezin du bere markarekin argitaratu eta bere planek marka galtzen dute zerrendetan. Arrazoia posta bidez jakinaraziko zaio titularrari.",
+      "reasonLabel": "Arrazoia (derrigorrezkoa)",
+      "reasonRequired": "Idatzi etenaldiaren arrazoia.",
+      "reviewError": "Ezin izan da negozioaren berrikuspena aldatu."
+    },
+    "cobros": {
+      "heading": "Kobrantzak",
+      "intro": "Jada ordaindutako harpidetza-kobrantzak, negozio bakoitzaren datu fiskalekin. Popyplanek ez ditu fakturak sortzen: kanpoan egiten dira eta hemen zenbakia eta PDFa erantsi.",
+      "noAccessDescription": "Datu fiskalak dituzten kobrantzak superadminak bakarrik ikusten ditu.",
+      "invoicedFilter": "Faktura",
+      "invoicedAll": "Denak",
+      "invoicedFalse": "Fakturarik gabe",
+      "invoicedTrue": "Fakturatuak",
+      "export": "Esportatu CSVa",
+      "exporting": "Esportatzen…",
+      "exportError": "Ezin izan da CSVa esportatu.",
+      "loading": "Kobrantzak kargatzen…",
+      "loadError": "Ezin izan dira kobrantzak kargatu",
+      "loadErrorDescription": "Saiatu berriro une batean.",
+      "emptyTitle": "Ez dago kobrantzarik iragazki horrekin",
+      "tableCaption": "Ordaindutako kobrantzak, datu fiskalekin eta fakturarekin",
+      "dateHeader": "Data eta eskaera",
+      "businessHeader": "Negozioa",
+      "fiscalHeader": "Datu fiskalak",
+      "conceptHeader": "Kontzeptua",
+      "amountsHeader": "Zenbatekoa",
+      "invoiceHeader": "Faktura",
+      "fiscalMissing": "Datu fiskalik gabe",
+      "invoicedBadge": "Fakturatuta",
+      "notInvoicedBadge": "Fakturarik gabe",
+      "attach": "Erantsi faktura",
+      "attachAria": "Erantsi {order} eskaeraren faktura",
+      "replace": "Ordezkatu faktura",
+      "replaceAria": "Ordezkatu {order} eskaeraren faktura",
+      "invoiceDialogTitle": "{order} eskaeraren faktura",
+      "invoiceIntro": "Idatzi egin duzun fakturaren zenbakia eta erantsi PDFa (gehienez 5 MB).",
+      "invoiceReplaceNote": "Jada faktura bat dago: berriak ordezkatzen du.",
+      "invoiceNumber": "Fakturaren zenbakia",
+      "invoiceFile": "Faktura PDFan",
+      "fileMissing": "Aukeratu fakturaren PDFa.",
+      "fileNotPdf": "Fitxategiak PDF izan behar du.",
+      "fileTooBig": "PDFak 5 MB baino gehiago pisatzen ditu.",
+      "invoiceSave": "Gorde faktura",
+      "invoiceSaving": "Gordetzen…",
+      "invoiceError": "Ezin izan da faktura erantsi.",
+      "cancel": "Utzi"
     }
   },
   "paraguas": {
@@ -4213,7 +4606,11 @@
       "territoryLink": "Lurraldea ikusi",
       "networkHeading": "Finantzatutako sarea",
       "networkLink": "Finantzatutako sarea ikusi",
-      "fundedEntities": "Finantzatutako erakundeak"
+      "fundedEntities": "Finantzatutako erakundeak",
+      "agendaHeading": "Udalerriko agenda",
+      "agendaLink": "Ikusi agendaren zifrak",
+      "agendaLoading": "Agendaren zifrak kargatzen…",
+      "agendaLoadError": "Ezin izan ditugu agendaren zifrak kargatu"
     },
     "territorio": {
       "heading": "Lurraldea",
@@ -4233,6 +4630,200 @@
     "redFinanciada": {
       "heading": "Finantzatutako sarea",
       "noAccessDescription": "Zure rolak ez du sarbiderik Finantzatutako sarean."
+    },
+    "agenda": {
+      "heading": "Jarduerak",
+      "intro": "Zure udalerriko agenda: informazio-jarduerak edo izen-emateduna dutenak, edozein erabiltzailerentzat irekiak.",
+      "noAccessDescription": "Zure rolak ezin du udalerriko agenda kudeatu.",
+      "newActivity": "Jarduera berria",
+      "editActivity": "Jarduera editatu",
+      "import": "Agenda inportatu",
+      "searchLabel": "Bilatu izenburuaren arabera",
+      "statusLabel": "Egoera",
+      "statusAll": "Denak",
+      "statusScheduled": "Programatua",
+      "statusCancelled": "Bertan behera utzia",
+      "statusCompleted": "Egina",
+      "fromLabel": "Noiztik",
+      "toLabel": "Noiz arte",
+      "loadError": "Ezin izan dugu agenda kargatu",
+      "loading": "Agenda kargatzen…",
+      "empty": "Ez dago jarduerarik iragazki hauekin",
+      "emptyDescription": "Sortu jarduera bat edo inportatu zure agenda fitxategi batetik edo egutegi batetik.",
+      "tableCaption": "Udalerriko agendako jarduerak",
+      "colActivity": "Jarduera",
+      "colPlace": "Udalerria",
+      "colType": "Mota",
+      "colStatus": "Egoera",
+      "colActions": "Ekintzak",
+      "typeInfo": "Informatiboa",
+      "typeSignup": "Izen-emateduna: {taken} / {capacity}",
+      "edit": "Editatu",
+      "cancelActivity": "Utzi",
+      "cancelConfirmTitle": "Jarduera utzi nahi duzu?",
+      "cancelConfirmDescription": "«{title}» agendatik kenduko da eta izena emanda zeukatenei jakinaraziko zaie. Ezin da desegin.",
+      "total": "{count, plural, one {# jarduera} other {# jarduera}}",
+      "previous": "Aurrekoa",
+      "next": "Hurrengoa",
+      "stats": "Zifrak"
+    },
+    "agendaImport": {
+      "heading": "Agenda inportatu",
+      "stepsLabel": "Inportazioaren urratsak",
+      "step1": "1. Igo",
+      "step2": "2. Berrikusi",
+      "step3": "3. Argitaratu",
+      "uploadTitle": "Igo zure agenda",
+      "uploadIntro": "Igo CSV, Excel edo ICS fitxategi bat, edo adierazi iCal egutegi baten helbidea. Ezer argitaratu aurretik errenkada bakoitza berrikusi ahal izango duzu.",
+      "sourceLegend": "Agendaren jatorria",
+      "sourceFile": "Fitxategia",
+      "sourceUrl": "iCal egutegia URL bidez",
+      "fileLabel": "CSV, Excel edo ICS fitxategia",
+      "fileHint": "{max} MB eta 1000 errenkada arte. CSV erabiltzen baduzu, deskargatu txantiloia.",
+      "fileBadType": "Fitxategiak .csv, .xlsx edo .ics izan behar du.",
+      "fileTooBig": "Fitxategiak {max} MB gainditzen ditu.",
+      "urlLabel": "Egutegiaren helbidea (https://…)",
+      "urlHint": "iCal (.ics) egutegi baten helbide publikoa.",
+      "urlHttps": "Helbideak https://-rekin hasi behar du.",
+      "reading": "Irakurtzen…",
+      "reviewButton": "Agenda berrikusi",
+      "downloadTemplate": "CSV txantiloia deskargatu",
+      "templateError": "Ezin izan dugu txantiloia deskargatu.",
+      "previewError": "Ezin izan dugu fitxategia irakurri. Egiaztatu baliozko agenda dela.",
+      "publishError": "Ezin izan dugu agenda argitaratu. Saiatu berriro.",
+      "expired": "Berrikuspena iraungi da. Hasi berriro berriz berrikusteko.",
+      "summaryTitle": "Berrikuspenaren emaitza",
+      "summary": {
+        "total": "Errenkadak",
+        "valid": "Baliozkoak",
+        "invalid": "Akatsekin",
+        "willCreate": "Sortuko dira",
+        "willUpdate": "Eguneratuko dira",
+        "ignored": "Baztertuak"
+      },
+      "reviewNote": "Errenkada bakoitza bere identifikatzailearen (uid) bidez ezagutzen da: lehendik badago eguneratu egiten da, bestela sortu. Bertan behera utzitako jarduerak ez dira berriro argitaratzen. Oraindik ez da ezer argitaratu.",
+      "onlyProblems": "Akatsak edo oharrak dituzten errenkadak soilik erakutsi",
+      "tableCaption": "Agendako errenkadak, bakoitzarekin egingo dena adierazita",
+      "colRow": "Errenkada",
+      "colActivity": "Jarduera",
+      "colAction": "Zer egingo da",
+      "colNotes": "Akatsak eta oharrak",
+      "invalidRow": "Akatsekin",
+      "actionCreate": "Sortu",
+      "actionUpdate": "Eguneratu",
+      "actionSkip": "Saltatu",
+      "warning": "Oharra",
+      "skipInvalid": "{count, plural, one {# errenkada akastun saltatu eta gainerakoa argitaratu} other {# errenkada akastun saltatu eta gainerakoak argitaratu}}",
+      "nothingToPublish": "Ez dago sortzeko edo eguneratzeko errenkadarik. Zuzendu fitxategia eta igo berriro.",
+      "publishButton": "{count, plural, one {# jarduera argitaratu} other {# jarduera argitaratu}}",
+      "publishing": "Argitaratzen…",
+      "startOver": "Hasi berriro",
+      "resultTitle": "Agenda argitaratu da",
+      "resultDone": "Inportazioa amaitu da.",
+      "result": {
+        "created": "Sortuak",
+        "updated": "Eguneratuak",
+        "unchanged": "Aldaketarik gabe",
+        "skippedCancelled": "Bertan behera utziak izateagatik saltatuak",
+        "images": "Deskargatutako irudiak",
+        "total": "Irakurritako errenkadak"
+      },
+      "goToAgenda": "Agenda ikusi",
+      "importAnother": "Beste agenda bat inportatu",
+      "fields": {
+        "title": "Izenburua",
+        "description": "Deskribapena",
+        "starts_at": "Hasiera-data",
+        "ends_at": "Amaiera-data",
+        "place": "Lekua",
+        "address": "Helbidea",
+        "category": "Kategoria",
+        "capacity": "Edukiera",
+        "external_url": "Esteka",
+        "informative": "Informatiboa",
+        "image": "Irudia",
+        "uid": "Identifikatzailea"
+      }
+    },
+    "cifras": {
+      "heading": "Agendaren zifrak",
+      "intro": "Zure udalerriko agendak nola funtzionatzen duen: jarduerak, izen-emateak, asistentzia eta ikustaldiak aldiko.",
+      "backToAgenda": "Itzuli agendara",
+      "scopeNote": "Zure udaleko agendako jardueren zifrak, aldian hasten direnak, zure taldea kontatu gabe. Ikustaldiak anonimoak dira: ez dakigu nork egin dituen.",
+      "emptyDescription": "Argitaratu jarduerak agendan edo luzatu aldia zifrak ikusteko."
+    },
+    "feed": {
+      "title": "Egutegiaren sinkronizazioa",
+      "intro": "Eman iCal egutegi baten helbidea eta egunero sinkronizatuko dugu agendarekin, inportazioaren arau berberekin: lehendik dagoena eguneratu egiten da, berria sortu eta bertan behera utzitako jarduerak ez dira berriz argitaratzen.",
+      "loading": "Egutegia kargatzen…",
+      "loadError": "Ezin izan dugu egutegia kargatu",
+      "retry": "Saiatu berriro",
+      "urlLabel": "Egutegiaren helbidea (https://…)",
+      "urlHint": "iCal egutegi baten helbide publikoa (.ics).",
+      "saveNew": "Gorde egutegia",
+      "saveChanges": "Gorde helbide berria",
+      "saving": "Gordetzen…",
+      "saveError": "Ezin izan dugu egutegia gorde.",
+      "activeLabel": "Sinkronizatu egunero",
+      "activeOn": "Egutegia egunero goizean sinkronizatzen da.",
+      "activeOff": "Eguneroko sinkronizazioa desaktibatuta dago. Nahi duzunean sinkroniza dezakezu eskuz.",
+      "deactivated": "Egutegia 3 hutsegite jarraian izan ondoren desaktibatu zen eta titularrari eta moderatzaileei posta bidez jakinarazi zitzaien. Egiaztatu helbidea eta aktibatu berriro sinkronizazioa.",
+      "lastHeading": "Azken sinkronizazioa",
+      "statusOk": "Zuzena",
+      "statusError": "Errorearekin",
+      "lastRun": "Azken aldia: {date}",
+      "neverRun": "Oraindik ez da sinkronizatu.",
+      "failures": "{count, plural, one {# hutsegite jarraian} other {# hutsegite jarraian}} {max}tik: {max}ra iristean desaktibatu egiten da.",
+      "syncNow": "Sinkronizatu orain",
+      "syncing": "Sinkronizatzen…",
+      "syncError": "Ezin izan dugu egutegia sinkronizatu.",
+      "syncedOk": "Sinkronizazioa amaituta: ikusi emaitza gainean.",
+      "syncedError": "Egutegia ezin izan da irakurri: ikusi arrazoia gainean.",
+      "delete": "Ezabatu egutegia",
+      "deleteTitle": "Egutegia ezabatu?",
+      "deleteDescription": "Ez da egunero sinkronizatuko. Agendan dauden jarduerak dauden bezala geratuko dira.",
+      "deleteError": "Ezin izan dugu egutegia ezabatu."
+    },
+    "perfil": {
+      "heading": "Profil publikoa",
+      "intro": "Zure udala nola aurkezten den: deskribapena, logotipoa, koloreak, kontaktua eta udalerriko direktorioak erakusten duena.",
+      "noAccessDescription": "Titularrak soilik editatu dezake profil publikoa.",
+      "loading": "Profila kargatzen…",
+      "loadError": "Ezin izan dugu profila kargatu",
+      "retry": "Saiatu berriro",
+      "brandTitle": "Marka eta kontaktua",
+      "description": "Deskribapena",
+      "logo": "Logotipoa",
+      "website": "Webgunea",
+      "websiteHttps": "Helbideak https://-ekin hasi behar du.",
+      "email": "Harremanetarako posta",
+      "directoryTitle": "Udalerriko direktorioa",
+      "listed": "Udalerriko direktorioan agertu",
+      "listedOn": "Zure udala ikusgai dago direktorioan edozein erabiltzailearentzat.",
+      "listedOff": "Zure udala ez da direktorioan agertzen.",
+      "directoryNever": "Direktorioak ez ditu inoiz pertsonak, komunitateak edo zifrak erakusten; telefonoa erakundearena da, inoiz ez pertsona batena.",
+      "publicDescription": "Deskribapen publikoa",
+      "publicWebsite": "Web publikoa",
+      "publicEmail": "Posta publikoa",
+      "publicPhone": "Telefono publikoa",
+      "publicPhoneHint": "Erakundearen telefonoa, inoiz ez pertsona batena.",
+      "save": "Gorde profila",
+      "saving": "Gordetzen…",
+      "saved": "Profila gorde da.",
+      "errorForbidden": "Ezin duzu udal honen profila editatu.",
+      "errorGeneric": "Ezin izan dugu profila gorde. Egiaztatu datuak eta saiatu berriro.",
+      "loadErrorGeneric": "Saiatu berriro minutu batzuk barru."
+    },
+    "equipo": {
+      "heading": "Taldea",
+      "intro": "Nork kudea dezakeen zure udalaren agenda eta eremua, eta zein rolekin.",
+      "noAccessDescription": "Titularrak soilik kudeatzen du udalaren taldea.",
+      "inviteIntro": "Gonbidatu posta bidez udalaren agendan eta eremuan laguntzea nahi duzun pertsona. Posta bat jasoko du eta gonbidapena aplikazioan onartu beharko du; rola onartzean aplikatzen da.",
+      "roleHelp": {
+        "moderador": "Egunerokoa darama: zifrak ikusten ditu, agendan jarduerak argitaratzen ditu eta egutegia sinkronizatzen du.",
+        "dinamizador": "Agendan jarduerak argitaratzen ditu, inportatzen ditu eta egutegia sinkronizatzen du. Zifrak ikusten ditu.",
+        "analista": "Eremuaren zifrak eta txostenak soilik ikusten ditu."
+      }
     }
   },
   "events": {
@@ -5724,7 +6315,7 @@
   "cuenta": {
     "suscripcion": {
       "title": "Nire harpidetza",
-      "intro": "Sortu jarduerak eta izan komunitateen jabe Popyplan-en harpidetza batekin. Harpidetza hemen kudeatzen da, ez aplikazioan.",
+      "intro": "Erabiltzaileek doan erabiltzen dute Popyplan: negozioek soilik ordaintzen dute tarifa bat, bere markarekin jarduerak argitaratzeko. Harpidetza hemen kudeatzen da, ez aplikazioan.",
       "loading": "Zure harpidetza kargatzen…",
       "loadError": "Ezin izan dugu zure harpidetza kargatu.",
       "retry": "Saiatu berriro",
@@ -5740,10 +6331,16 @@
         "renewsOn": "{date} arte aktibo, orduan automatikoki berritzen da.",
         "endsOn": "{date} arte aktibo.",
         "cancelNotice": "Ezeztatu duzu: data horren ondoren ez da berrituko.",
-        "chargeFailed": "Ezin izan dugu berritzea kobratu, eta zure harpidetzari baja eman zaio. Nahi duzunean harpidetu zaitezke berriro."
+        "chargeFailed": "Ezin izan dugu berritzea kobratu, eta zure harpidetzari baja eman zaio. Nahi duzunean harpidetu zaitezke berriro.",
+        "business": "Negozioa: {name}",
+        "trialTitle": "Doako proba-aldia",
+        "trialRemaining": "{count, plural, one {# egun} other {# egun}} geratzen zaizkizu probaldian, {date} arte. Ez zaizu ezer kobratu.",
+        "trialLastDay": "Zure proba gaur amaitzen da ({date}). Ez zaizu ezer kobratu.",
+        "trialPlan": "Proban honako hau duzu: {plan}.",
+        "trialChoose": "Aukeratu tarifa bat behean amaitu baino lehen, zure negozioak aktibo jarrai dezan."
       },
       "plans": {
-        "heading": "Aukeratu zure plana",
+        "heading": "Aukeratu zure negozioaren tarifa",
         "perMonth": "/ hilabete",
         "taxIncluded": "BEZa barne",
         "cancelAnytime": "Utzi nahi duzunean, orri honetatik.",
@@ -5751,17 +6348,17 @@
         "redirecting": "Birbideratzen…",
         "subscribeAria": "Harpidetu {plan} planean",
         "selected": "Hautatutako plana",
-        "organizer": {
-          "name": "Antolatzailea",
-          "description": "Sortu jarduerak aplikaziotik."
-        },
-        "community_owner": {
-          "name": "Komunitatea",
-          "description": "Izan komunitateen jabe. Antolatzailearen guztia barne."
-        },
         "consent": "Harpidetza-baldintzak onartzen ditut eta berehalako sarbidea eskatzen dut; ulertzen dut hasten naizenean 14 eguneko atzera egiteko eskubidea galtzen dudala.",
         "consentLink": "Irakurri baldintzak (7. atala)",
-        "cardPayment": "Ordainketa txartelaz egiten da Redsysen ordainketa-pasabide seguruan; ez ditugu zure txartelaren datuak gordetzen."
+        "cardPayment": "Ordainketa txartelaz egiten da Redsysen ordainketa-pasabide seguruan; ez ditugu zure txartelaren datuak gordetzen.",
+        "business": {
+          "name": "Negozioa",
+          "description": "Argitaratu jarduerak zure negozioaren markarekin eta kontsultatu haien estatistikak."
+        },
+        "business_plus": {
+          "name": "Komunitateekin negozioa",
+          "description": "Negozioaren tarifako guztia eta, gainera, komunitateak zure negozioaren markarekin."
+        }
       },
       "manage": {
         "title": "Harpidetza kudeatu",
@@ -5771,14 +6368,14 @@
           "button": "Berriro harpidetu"
         },
         "upgrade": {
-          "title": "Komunitate planera igo",
-          "description": "Orain kobratzen da eta epea gaur berrabiarazten da. Ordaindutako Antolatzaile hilabetea ez da itzultzen.",
-          "button": "Komunitate planera igo"
+          "title": "Komunitateekin negozioa tarifara igo",
+          "description": "Orain kobratzen da eta aldia gaur berrabiarazten da. Dagoeneko ordaindutako Negozioaren hilabetea ez da itzultzen.",
+          "button": "Komunitateekin negozioa tarifara igo"
         },
         "downgrade": {
-          "title": "Antolatzaile planera jaitsi",
-          "description": "Aldaketa hurrengo berritzean aplikatuko da; ordura arte Komunitatea mantenduko duzu.",
-          "button": "Antolatzaile planera jaitsi"
+          "title": "Negozioa tarifara jaitsi",
+          "description": "Aldaketa hurrengo berritzean aplikatuko da; ordura arte Komunitateekin negozioa tarifa izango duzu.",
+          "button": "Negozioa tarifara jaitsi"
         },
         "pending": "Aldaketa hau data honetan aplikatuko da: {date}. {plan} planera pasatuko zara.",
         "cancel": {
@@ -5802,18 +6399,298 @@
         "alreadyCanceled": "Zure harpidetza ezeztatuta zegoen jada.",
         "notCanceled": "Zure harpidetza ez zegoen ezeztatuta.",
         "samePlan": "Plan hori duzu jada.",
-        "upgradeRequiresPayment": "Plana igotzeko plan berria ordaindu behar da: erabili «Komunitate planera igo» botoia."
+        "upgradeRequiresPayment": "Tarifa igotzeko tarifa berria ordaindu behar da: erabili «Komunitateekin negozioa tarifara igo» botoia."
       },
       "gracias": {
         "title": "Eskerrik asko",
         "confirming": "Zure ordainketa baieztatzen…",
         "successTitle": "Zure harpidetza aktibo dago",
-        "successOrganizer": "Dagoeneko sor ditzakezu jarduerak aplikaziotik.",
-        "successCommunity": "Dagoeneko sor ditzakezu jarduerak eta izan zaitezke komunitateen jabe aplikaziotik.",
+        "successCommunity": "Zure negozioak jada argitaratu ditzake jarduerak eta sor ditzake komunitateak bere markarekin.",
         "pendingTitle": "Zure ordainketa baieztatzen ari gara",
         "pendingDescription": "Minutu batzuk behar izan ditzake. Laster ikusiko duzu harpidetza aktibo; ez duzu berriro ordaindu beharrik.",
-        "backToSubscription": "Joan nire harpidetzara"
+        "backToSubscription": "Joan nire harpidetzara",
+        "successBusiness": "Zure negozioak jada argitaratu ditzake jarduerak bere markarekin.",
+        "goToBusiness": "Nire negozioaren eremura joan"
+      },
+      "business": {
+        "requiredTitle": "Lehenik, zure negozioa",
+        "requiredDescription": "Tarifak negozioentzat dira. Erregistratu zure negozioa eta gero aukeratu tarifa eta ordaindu. Erabiltzaileek ez dute ezer ordaintzen.",
+        "registerCta": "Nire negozioa erregistratu"
       }
+    }
+  },
+  "negocio": {
+    "noSection": "Atal hau ez dago negozio baten eremuan.",
+    "inactive": {
+      "title": "Zure negozioak ez du harpidetza aktiborik",
+      "description": "Harpidetzarik gabe ezin dituzu jarduerak argitaratu zure negozioaren markarekin. Dagoeneko argitaratutakoa hor jarraitzen du.",
+      "cta": "Harpidetzara joan",
+      "descriptionTeam": "Jakinarazi negozioaren titularrari: harpidetza berak kudeatzen du."
+    },
+    "alta": {
+      "title": "Nire negozioa erregistratu",
+      "intro": "Erabiltzaileek doan erabiltzen dute Popyplan; negozioek bakarrik ordaintzen dute. Zure negozioak jarduerak argitaratzen ditu bere markarekin eta bere estatistikak kontsultatzen ditu.",
+      "loading": "Kargatzen…",
+      "loadError": "Ezin izan dugu zure kontua egiaztatu.",
+      "retry": "Saiatu berriro",
+      "exemptTitle": "Ez duzu harpidetzarik behar",
+      "exemptDescription": "Zure kontuak ez du negozio-harpidetzarik behar.",
+      "step1Title": "2tik 1. urratsa: datuak eta marka",
+      "createButton": "Negozioa sortu eta tarifa aukeratu",
+      "step2Title": "2tik 2. urratsa: aukeratu tarifa",
+      "created": "«{name}» negozioa sortu da. Aukeratu tarifa bat eta ordaindu, bere markarekin jarduerak argitaratzen hasteko.",
+      "createdActive": "«{name}» negozioa aktibo dago dagoeneko.",
+      "goToBusiness": "Nire negozioaren eremura joan",
+      "trialTitle": "Doako proba-aldiarekin hasten zara",
+      "trialBody": "Negozioa alta ematen duzunean, lehen unetik erabili ahal izango duzu, txartelik gabe. Proba IFZ bakoitzeko eta pertsona bakoitzeko behin bakarrik ematen da; lehendik baliatu baduzu, tarifa bat aukeratu beharko duzu argitaratzen hasteko.",
+      "trialPrice": "Ondoren, tarifak {price} hilean hasten dira, BEZ barne.",
+      "trialRemaining": "{count, plural, one {# egun} other {# egun}} geratzen zaizkizu doako probaldian, {date} arte. Ez da txartelik behar.",
+      "trialLastDay": "Zure doako proba gaur amaitzen da ({date}).",
+      "chooseNow": "Aukeratu tarifa orain",
+      "trialTitleDays": "{days, plural, one {# egun} other {# egun}}-ko doako probarekin hasten zara",
+      "trialBodyDays": "Negozioa alta ematen duzunean, lehen unetik erabili ahal izango duzu, {days, plural, one {# egun} other {# egun}}-z eta txartelik gabe. Proba IFZ bakoitzeko eta pertsona bakoitzeko behin bakarrik ematen da; lehendik baliatu baduzu, tarifa bat aukeratu beharko duzu argitaratzen hasteko.",
+      "noTrialTitle": "Aukeratu tarifa bat argitaratzeko",
+      "noTrialBody": "Une honetan ez dago proba-aldirik: negozioa alta eman ondoren tarifa bat aukeratu eta txartelez ordainduko duzu argitaratzen hasteko."
+    },
+    "form": {
+      "name": "Negozioaren izena",
+      "cif": "CIF",
+      "cifHint": "NIF edo NIE ere balio du autonomoa bazara. Ezin da gero aldatu.",
+      "placeRequired": "Aukeratu zure negozioaren udalerria jarraitzeko.",
+      "category": "Kategoria",
+      "description": "Deskribapena",
+      "address": "Helbidea",
+      "website": "Webgunea (https://…)",
+      "websiteHttps": "Webguneak https://-rekin hasi behar du.",
+      "phone": "Negozioaren telefono publikoa",
+      "email": "Harremanetarako helbide elektronikoa",
+      "publicHint": "Negozioaren datu hauek bere fitxa publikoan erakusten dira.",
+      "logo": "Logotipoa",
+      "saving": "Gordetzen…",
+      "saved": "Aldaketak gorde dira.",
+      "errorForbidden": "Ezin duzu negozio bat erregistratu kontu honekin.",
+      "errorGeneric": "Ezin izan ditugu datuak gorde. Berrikusi eta saiatu berriro."
+    },
+    "categories": {
+      "sports": "Kirolak",
+      "leisure": "Aisia",
+      "culture": "Kultura",
+      "health_wellness": "Osasuna eta ongizatea",
+      "food": "Gastronomia",
+      "tourism": "Turismoa",
+      "training": "Prestakuntza",
+      "other": "Beste bat"
+    },
+    "stats": {
+      "heading": "Zure negozioaren estatistikak",
+      "groupBy": "Multzokatu honen arabera",
+      "groupDay": "Eguna",
+      "groupWeek": "Astea",
+      "groupMonth": "Hilabetea",
+      "exportCsv": "CSV esportatu",
+      "exporting": "Esportatzen…",
+      "loadError": "Ezin izan ditugu estatistikak kargatu",
+      "loading": "Estatistikak kargatzen…",
+      "summaryHeading": "Aldiaren laburpena",
+      "events": "Jarduerak",
+      "registrations": "Izen-emateak",
+      "attended": "Bertaratuak",
+      "attendanceRate": "Asistentzia",
+      "averageOccupancy": "Batez besteko okupazioa",
+      "views": "Ikustaldiak",
+      "followers": "Jarraitzaileak",
+      "cancelledEvents": "Bertan behera utzitako jarduerak",
+      "noShow": "Ez dira etorri",
+      "waitlist": "Itxaron-zerrendan",
+      "cancellations": "Bertan behera utzitako izen-emateak",
+      "followersSuppressed": "Jarraitzaileak ezkutatu egiten dira («—») 5 baino gutxiago direnean, erabiltzaileen pribatutasuna babesteko.",
+      "followersUnavailable": "Jarraitzaileak ez daude eskuragarri une honetan.",
+      "scopeNote": "Aldian hasten diren zure negozioaren jardueren zifrak, zure taldea kontatu gabe. Ikustaldiak anonimoak dira: ez dakigu nork egin dituen.",
+      "emptyTitle": "Oraindik ez dago daturik aldi honetan",
+      "emptyDescription": "Argitaratu jarduerak zure negozioaren markarekin edo luzatu aldia estatistikak ikusteko.",
+      "seriesHeading": "Bilakaera",
+      "registrationsChart": "Izen-emateak eta asistentzia",
+      "registrationsChartAria": "Aldi bakoitzeko izen-emateen, bertaratuen eta absentzien barra-grafikoa",
+      "viewsChart": "Ikustaldiak",
+      "viewsChartAria": "Aldi bakoitzeko ikustaldien lerro-grafikoa",
+      "seriesTable": "Datuak taula batean ikusi",
+      "seriesTableCaption": "Aldi bakoitzeko jarduerak, izen-emateak, asistentzia eta ikustaldiak",
+      "colPeriod": "Aldia",
+      "topHeading": "Gehien ikusitako jarduerak",
+      "topCaption": "Aldiko jarduerak, haien izen-emateak, okupazioa, asistentzia eta ikustaldiekin",
+      "colPlan": "Jarduera",
+      "colOccupancy": "Okupazioa",
+      "ofCapacity": "{count} / {capacity}",
+      "promotedViews": "Nabarmendutako egunetako ikustaldiak",
+      "promotedViewsNote": "Nabarmendutako egunetako ikustaldiak zure plan bat nabarmenduta egon zeneko egunetakoak dira; «Ikustaldiak» atalean ere zenbatzen dira."
+    },
+    "comunidades": {
+      "loading": "Kargatzen…",
+      "upgradeTitle": "Komunitateak zure negozioaren markarekin",
+      "upgradeDescription": "Zure oraingo tarifak ez ditu komunitateak barne hartzen. Komunitateekin negozioa tarifarekin, zure markarekin komunitateak sor ditzakezu, Negozioaren tarifako guztiaz gain.",
+      "upgradePrice": "Komunitateekin negozioa: {price} hilean, BEZa barne.",
+      "upgradeCta": "Tarifa igo",
+      "upgradeOwnerOnly": "Negozioaren titularrak bakarrik alda dezake tarifaz."
+    },
+    "equipo": {
+      "heading": "Taldea",
+      "intro": "Nork kudea dezakeen zure negozioa eta zer rolekin.",
+      "noAccessDescription": "Negozioaren titularrak soilik kudeatzen du taldea.",
+      "inviteTitle": "Taldera gonbidatu",
+      "inviteIntro": "Gonbidatu posta elektronikoz negozioan laguntzea nahi duzun edonor. Mezu bat jasoko du eta gonbidapena aplikazioan onartu beharko du; rola onartzean aplikatzen da.",
+      "inviteEmail": "Helbide elektronikoa",
+      "inviteName": "Izena (aukerakoa)",
+      "inviteRole": "Rola",
+      "inviteButton": "Gonbidapena bidali",
+      "inviting": "Bidaltzen…",
+      "inviteError": "Ezin izan dugu gonbidapena bidali. Berrikusi datuak eta saiatu berriro.",
+      "inviteSent": "Gonbidapena bidali da: {email}.",
+      "pendingTitle": "Zain dauden gonbidapenak",
+      "pendingLoading": "Gonbidapenak kargatzen…",
+      "pendingEmpty": "Ez dago taldeko gonbidapenik zain.",
+      "pendingError": "Ezin izan ditugu gonbidapenak kargatu.",
+      "resend": "Berriz bidali",
+      "resendAria": "Berriz bidali gonbidapena: {email}",
+      "resent": "Gonbidapena berriz bidali da.",
+      "resendError": "Ezin izan dugu gonbidapena berriz bidali.",
+      "revoke": "Indargabetu",
+      "revokeAria": "Indargabetu gonbidapena: {email}",
+      "revokeTitle": "Gonbidapena indargabetu?",
+      "revokeDescription": "{email} helbideari egindako gonbidapenak ez du balioko eta ezingo du onartu.",
+      "revokeError": "Ezin izan dugu gonbidapena indargabetu.",
+      "roleHelp": {
+        "moderador": "Egunerokoa daramka: estatistikak ikusten ditu, jarduerak argitaratzen ditu, asistentzia hartzen du eta komunitateak kudeatzen ditu.",
+        "dinamizador": "Jarduerak argitaratzen ditu eta asistentzia hartzen du. Estatistikak ikusten ditu.",
+        "analista": "Negozioaren estatistikak soilik ikusten ditu."
+      }
+    },
+    "marca": {
+      "heading": "Marka eta datuak",
+      "noAccessDescription": "Negozioaren titularrak soilik alda ditzake bere marka eta datuak.",
+      "loading": "Zure negozioaren datuak kargatzen…",
+      "loadError": "Ezin izan ditugu zure negozioaren datuak kargatu.",
+      "retry": "Saiatu berriro",
+      "inactiveNote": "Harpidetza aktiborik gabe ezin dituzu izena, logotipoa eta koloreak aldatu etorkizuneko jarduerak argitaratuta dituzun bitartean. Gainerako datuak bai.",
+      "cardTitle": "Negozioaren datuak",
+      "save": "Gorde aldaketak"
+    },
+    "suscripcion": {
+      "heading": "Harpidetza",
+      "noAccessDescription": "Negozioaren titularrak soilik kudeatzen du harpidetza."
+    },
+    "transfer": {
+      "title": "Titulartasuna eskualdatu",
+      "loading": "Kargatzen…",
+      "loadError": "Ezin izan dugu eskualdaketaren egoera kargatu.",
+      "intro": "Negozioa saltzen edo uzten baduzu, gonbidatu titular berria. Hark aplikazioan onartu arte, titular izaten jarraitzen duzu eta ez da ezer aldatzen.",
+      "consequencesTitle": "Onartzen duenean gertatzen dena",
+      "consequences": {
+        "roleChange": "Negozioaren Administratzaile bihurtzen zara eta pertsona berria titular.",
+        "subscriptionEnds": "Zure harpidetza ordaindutako aldiaren amaieran baja ematen da; negozioak aktibo jarraitzen du data horretara arte bere planarekin.",
+        "mustSubscribe": "Titular berriak harpidetu behar du negozioak data horren ondoren aktibo jarrai dezan.",
+        "accepts": "Helduak bakarrik onar dezake, posta egiaztatuta duena eta beste negozio baten titularra ez dena."
+      },
+      "email": "Titular berriaren posta",
+      "name": "Izena (aukerakoa)",
+      "understood": "Eskualdaketaren ondorioak ulertu ditut.",
+      "submit": "Negozioa eskualdatu",
+      "confirmTitle": "Negozioa {email} helbidera eskualdatu?",
+      "confirmButton": "Bai, eskualdatu",
+      "requestError": "Ezin izan dugu eskualdaketa hasi. Berrikusi posta eta saiatu berriro.",
+      "pendingTitle": "Eskualdaketa zain: {name}",
+      "pendingDescription": "Aplikazioan gonbidapena onartu zain dago. Ordura arte titular zara eta bertan behera utz dezakezu.",
+      "revoke": "Eskualdaketa bertan behera utzi",
+      "revokeTitle": "Eskualdaketa bertan behera utzi?",
+      "revokeDescription": "Gonbidapenak ez du balioko eta titular izaten jarraituko duzu.",
+      "revokeError": "Ezin izan dugu eskualdaketa bertan behera utzi."
+    },
+    "trial": {
+      "title": "Doako probaldian zaude",
+      "remaining": "{count, plural, one {# egun} other {# egun}} geratzen zaizkizu probaldian, {date} arte. Ez da txartelik behar.",
+      "lastDay": "Zure proba gaur amaitzen da ({date}).",
+      "description": "Amaitzen denean, zure negozioak ezingo du bere markarekin argitaratu, tarifa bat aukeratzen ez baduzu.",
+      "cta": "Aukeratu tarifa"
+    },
+    "suspended": {
+      "title": "Plataformak zure negozioa etendu du",
+      "description": "Etenaldiak irauten duen bitartean, zure negozioak ezin ditu jarduerak edo komunitateak bere markarekin argitaratu, eta bere fitxa publikoa ez da erakusten.",
+      "reason": "Arrazoia: {reason}",
+      "contact": "Titularrari posta bidez jakinarazi diogu. Akatsa dela uste baduzu, erantzun posta horri."
+    },
+    "fiscal": {
+      "title": "Datu fiskalak",
+      "loading": "Kargatzen…",
+      "loadError": "Ezin izan ditugu datu fiskalak kargatu.",
+      "intro": "Popyplanek kobrantza bakoitzaren faktura egiteko erabiltzen dituen datuak dira. Edonoiz osatu edo zuzendu ditzakezu.",
+      "cif": "IFZ",
+      "legalName": "Izen soziala",
+      "address": "Fakturazio-helbidea",
+      "postalCode": "Posta-kodea",
+      "city": "Herria",
+      "email": "Fakturazio-posta",
+      "save": "Gorde datu fiskalak",
+      "saving": "Gordetzen…",
+      "saved": "Datu fiskalak gorde dira.",
+      "saveError": "Ezin izan ditugu datu fiskalak gorde."
+    },
+    "cobros": {
+      "title": "Kobrantzak eta fakturak",
+      "loading": "Zure kobrantzak kargatzen…",
+      "loadError": "Ezin izan ditugu zure kobrantzak kargatu.",
+      "empty": "Oraindik ez dago kobrantzarik. Tarifa bat ordaintzen duzunean hemen ikusiko dituzu, bere fakturarekin.",
+      "kind": {
+        "initial": "Harpidetzaren alta",
+        "renewal": "Berritzea",
+        "upgrade": "Tarifa-aldaketa",
+        "other": "Kobrantza",
+        "promotion": "Plan nabarmendua"
+      },
+      "breakdown": "Oinarria {base} + BEZ {vat} = {total}",
+      "download": "Deskargatu faktura",
+      "downloadAria": "Deskargatu {number} faktura",
+      "downloading": "Deskargatzen…",
+      "downloadError": "Ezin izan dugu faktura deskargatu. Saiatu berriro.",
+      "invoiceNumber": "{number} faktura",
+      "invoiceSoon": "Faktura hemen egongo da eskuragarri.",
+      "promotionFor": "«{title}» jarduera"
+    },
+    "destacar": {
+      "action": "Nabarmendu",
+      "actionAria": "Nabarmendu «{title}» plana",
+      "highlighted": "Nabarmendua",
+      "title": "Plan bat nabarmendu",
+      "forPlan": "Plana: «{title}»",
+      "what": "Nabarmentzeak etorkizuneko plan ireki bat bere udalerriko agendaren goialdean jartzen du aste batez.",
+      "pointDuration": "7 egun irauten du, bankuak ordainketa berretsi duenetik.",
+      "pointFirst": "Lehenengo agertzen da bere udalerriko agendan, «Nabarmendua» etiketarekin.",
+      "pointLimit": "Zerrenda bakoitzean gehienez 3 plan nabarmendu agertzen dira, egunero txandakatzen direnak.",
+      "pointOnePayment": "Ordainketa bakarra da: ez da berritzen eta ez du zure harpidetza aldatzen.",
+      "price": "Zenbatekoa bankuak erakusten dizu ordainketa-pantailan, berretsi aurretik. Ez da ezer kobratzen han berretsi arte.",
+      "consent": "Baldintzak onartzen ditut eta ordainketa berretsi bezain laster plana nabarmentzea eskatzen dut; ulertzen dut aktibatzean 14 eguneko atzera-egite eskubidea galtzen dudala.",
+      "cancel": "Utzi",
+      "pay": "Joan ordainketara",
+      "redirecting": "Bankura birbideratzen…",
+      "awaitingApproval": "Planak nabarmendu ahal izango dituzu plataformak zure negozioa onartzen duenean.",
+      "sectionTitle": "Plan nabarmenduak",
+      "sectionIntro": "Plan nabarmendu bat lehenengo agertzen da bere udalerriko agendan 7 egunez. Aukeratu «Nabarmendu» goiko taulako plan ireki eta etorkizuneko batean; ordainketa bakarra da eta txartelaz egiten da Redsys-en TPV seguruan.",
+      "returnedPending": "Bankutik itzuli zara. Plana nabarmenduko da bankuak ordainketa berretsi bezain laster; normalean segundo batzuk behar ditu.",
+      "returnedConfirmed": "Ordainketa berretsita: zure plana nabarmenduta dago.",
+      "loading": "Zure plan nabarmenduak kargatzen…",
+      "loadError": "Ezin izan ditugu zure plan nabarmenduak kargatu.",
+      "empty": "Oraindik ez duzu planik nabarmendu.",
+      "period": "{from} eta {to} artean",
+      "pendingHint": "Ordainketa berretsi gabe: bankuak berretsi bezain laster aktibatuko da.",
+      "amount": "{amount} · eskaera {order}",
+      "status": {
+        "pending": "Ordainketa berretsi gabe",
+        "scheduled": "Programatuta",
+        "active": "Orain nabarmenduta",
+        "ended": "Amaituta"
+      },
+      "whatDays": "Nabarmentzeak etorkizuneko plan ireki bat bere udalerriko agendaren goialdean jartzen du {days, plural, one {# egun} other {# egun}}z.",
+      "pointDurationDays": "{days, plural, one {# egun} other {# egun}} irauten du, bankuak ordainketa berretsi duenetik.",
+      "priceKnown": "Prezioa: {price}, BEZa barne, ordainketa bakarra. Bankuak berriz erakutsiko dizu berretsi aurretik; ez da ezer kobratzen han berretsi arte.",
+      "sectionIntroDays": "Plan nabarmendu bat lehenengo agertzen da bere udalerriko agendan {days, plural, one {# egun} other {# egun}}z. Aukeratu «Nabarmendu» goiko taulako plan ireki eta etorkizuneko batean; ordainketa bakarra da eta txartelaz egiten da Redsys-en TPV seguruan."
     }
   }
 }
