@@ -49,11 +49,14 @@ export function CrmAccountPicker({
   label,
   value,
   onChange,
+  compact = false,
 }: {
   id: string;
   label: string;
   value: PickerOption | null;
   onChange: (option: PickerOption | null) => void;
+  /** Para filas de filtros: ver `SearchPicker`. */
+  compact?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const debounced = useDebouncedValue(query, 300);
@@ -77,6 +80,7 @@ export function CrmAccountPicker({
       loading={accounts.isLoading && debounced.trim().length >= 2}
       error={accounts.isError}
       minChars={2}
+      compact={compact}
     />
   );
 }

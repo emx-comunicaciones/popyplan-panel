@@ -170,8 +170,11 @@ export function FilterBar({
 
   return (
     <fieldset className="rounded-lg border border-border bg-white p-3">
-      <legend className="px-1 text-sm font-semibold text-text-secondary">{t("crm.period.filters.group")}</legend>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {/* `float` saca la leyenda del borde: queda dentro de la tarjeta, como título. */}
+      <legend className="float-left mb-2 w-full p-0 text-sm font-semibold text-text-secondary">
+        {t("crm.period.filters.group")}
+      </legend>
+      <div className="clear-both grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {has("owner") ? (
           <FilterSelect
             id="crm-filter-owner"

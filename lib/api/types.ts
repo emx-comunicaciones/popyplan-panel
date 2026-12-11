@@ -92,7 +92,19 @@ export type OrgMembershipRef = components["schemas"]["OrgMembershipRef"];
  * documentado en su día para la tarea W1: el nombre que esa nota daba
  * por bueno y que el backend nunca ha usado.
  */
-export type OrgMembershipForArea = Omit<OrgMembershipRef, "is_administration"> & {
+export type OrgMembershipForArea = Omit<OrgMembershipRef, "is_administration" | "business_active" | "business_plan" | "business_review"> & {
+  /**
+   * Solo en un negocio (`null` en el resto): estado y plan de su suscripción,
+   * visibles para todo el equipo. Opcionales: un backend anterior no los manda.
+   */
+  business_active?: boolean | null;
+  business_plan?: string | null;
+  /**
+   * `pending | approved | suspended` en un negocio (`null` en el resto):
+   * lo ve todo el equipo, así que el aviso de suspensión llega a todos
+   * (`NEGOCIOS.md` §6.5).
+   */
+  business_review?: string | null;
   org_type?: components["schemas"]["OrgTypeEnum"];
   is_administration?: boolean;
 };
@@ -165,6 +177,20 @@ export type Organization = Omit<components["schemas"]["Organization"], "place" |
   /** Código INE de la sede (`Place.ine_code`), `null` si no la tiene. */
   place?: string | null;
   territory_kind: TerritoryKind;
+  /**
+   * Directorio público del municipio (`docs/DIRECTORIO_Y_FAVORITOS.md` §2
+   * del backend). Manual porque `types.generated.ts` aún no se ha
+   * regenerado con el esquema que los trae (`OrganizationSerializer`
+   * ya los devuelve y acepta en `PATCH`). Opcionales a propósito: un
+   * backend anterior no los manda.
+   */
+  listed_in_directory?: boolean;
+  public_description?: string;
+  /** `https://…` o vacío. */
+  public_website?: string;
+  public_email?: string;
+  /** Teléfono de la entidad, nunca de una persona (máx. 20). */
+  public_phone?: string;
 };
 
 export type OrgMembershipRole = components["schemas"]["OrgMembershipRoleEnum"];
@@ -284,7 +310,19 @@ export type EntityEventOrganizerRef = components["schemas"]["EntityEventOrganize
  * devuelve `EventDetail` (alias directo del esquema generado, sin
  * discrepancias); `POST /api/events/` también.
  */
-export type EventDetail = components["schemas"]["EventDetail"];
+export type EventDetail = components["schemas"]["EventDetail"] & {
+  /**
+   * `signup` (por defecto) o `info` (solo informativa: sin inscripción,
+   * aforo ni asistencia). Manual: el esquema generado aún no lo trae
+   * aunque `EventDetailSerializer` ya lo devuelve; opcional por si el
+   * backend es anterior (ausente = `signup`).
+   */
+  registration_mode?: RegistrationMode;
+  /** Enlace externo `https://…` o vacío; vale para los dos modos. */
+  external_url?: string;
+};
+/** `Event.registration_mode`: «Para apuntarse» o «Solo informativa». */
+export type RegistrationMode = "signup" | "info";
 export type EventAudience = components["schemas"]["Audience749Enum"];
 /**
  * Nivel de una actividad (`events.Event.level`, `docs/PANEL.md` §17.6 del
@@ -330,6 +368,14 @@ export interface EventWriteFields {
    * viaja si está presente, también `""` (para quitar el nivel).
    */
   level?: EventLevel;
+  /**
+   * `registration_mode`/`external_url` (`docs/DIRECTORIO_Y_FAVORITOS.md`
+   * §1). Al crear viajan si no son los valores por defecto; al editar,
+   * solo si cambiaron (`ActividadForm`). Con `info`, `capacity` debe ir
+   * vacío (400 si no) y el formulario no manda aforo ni acompañantes.
+   */
+  registration_mode?: RegistrationMode;
+  external_url?: string;
 }
 
 /**
@@ -1573,8 +1619,13 @@ export type SharedCheckin = components["schemas"]["SharedCheckin"];
 export type ProposeGoalInput = components["schemas"]["ProposeGoalRequest"];
 export type ProposedGoal = components["schemas"]["ProposedGoal"];
 
-/** Suscripciones de pago (`/api/memberships/`): contrato escrito a mano, no está en el esquema aún. */
-export type MembershipPlanCode = "organizer" | "community_owner";
+/**
+ * Suscripciones de pago (`/api/memberships/`, `popyplan/docs/SUSCRIPCIONES.md`).
+ * Desde 2026-12-08 lo personal es gratis y solo pagan los negocios: dos
+ * planes, `business` (20 €/mes) y `business_plus` (50 €/mes, con comunidades).
+ * Tipo escrito a mano porque `status` sale como `string` en el esquema.
+ */
+export type MembershipPlanCode = "business" | "business_plus";
 export type MembershipStatus =
   | "none"
   | "active"
@@ -1591,6 +1642,17 @@ export interface MembershipPlan {
   interval: string;
   tax_included: boolean;
   includes: string[];
+  /** Días de prueba sin tarjeta al crear el negocio (`MEMBERSHIP_TRIAL_DAYS`); 0 = sin prueba. */
+  trial_days?: number;
+}
+
+/** El negocio del que la persona es titular (`MembershipMe.business`). */
+export interface MembershipBusiness {
+  id: number;
+  slug: string;
+  name: string;
+  active: boolean;
+  plan: "none" | MembershipPlanCode;
 }
 
 export interface MembershipMe {
@@ -1602,4 +1664,154 @@ export interface MembershipMe {
   enforced: boolean;
   can_create_events: boolean;
   can_own_community: boolean;
+  /** Plan al que se pasará en la próxima renovación (bajada de plan), o `null`. */
+  pending_plan?: MembershipPlanCode | null;
+  /** `true` si el último cobro de renovación falló. */
+  last_charge_failed?: boolean;
+  /** `null` si la persona no es titular de ningún negocio. */
+  business?: MembershipBusiness | null;
+  /**
+   * Fin del mes de prueba (`status: 'trialing'`, `MEMBERSHIP_TRIAL_DAYS`
+   * del backend), o `null` si no hay prueba en curso. Un backend anterior
+   * no manda el campo.
+   */
+  trial_ends_at?: string | null;
+  /** Precio del plan destacado en céntimos, IVA incluido (`EVENT_PROMOTION_PRICE_CENTS`). Un backend anterior no lo manda. */
+  promotion_price_cents?: number;
+  /** Días que dura un plan destacado (`EVENT_PROMOTION_DAYS`). */
+  promotion_days?: number;
 }
+
+/** Cuerpo de `POST /checkout/`: formulario que hay que enviar por POST al TPV de Redsys. */
+export interface MembershipCheckoutResponse {
+  redsys: {
+    url: string;
+    params: {
+      Ds_SignatureVersion: string;
+      Ds_MerchantParameters: string;
+      Ds_Signature: string;
+    };
+  };
+  order: string;
+}
+
+/**
+ * Negocios (`popyplan/docs/NEGOCIOS.md`). La ficha de titular sale del
+ * esquema; el cuerpo de escritura se escribe a mano porque el esquema marca
+ * como obligatorios los campos de un `PATCH` parcial (quirk de spectacular).
+ */
+export type Business = components["schemas"]["Business"];
+export type BusinessCategory = components["schemas"]["BusinessCategoryEnum"];
+
+export interface BusinessWriteFields {
+  name?: string;
+  /** Solo en el alta: el CIF no se cambia después. */
+  cif?: string;
+  /** Código INE del municipio. */
+  place?: string;
+  business_category?: BusinessCategory;
+  description?: string;
+  address?: string;
+  website?: string;
+  phone_public?: string;
+  contact_email?: string;
+  logo?: File | null;
+  primary_color?: string;
+  secondary_color?: string;
+  /** Datos fiscales (`NEGOCIOS.md` §6.7): para la factura que emite la plataforma. */
+  legal_name?: string;
+  billing_address?: string;
+  billing_postal_code?: string;
+  billing_city?: string;
+  billing_email?: string;
+}
+
+export type BusinessReview = components["schemas"]["BusinessReviewEnum"];
+
+/** Un cobro pagado de la suscripción (`GET /api/memberships/charges/`, lista plana). */
+export type MembershipCharge = components["schemas"]["MembershipCharge"];
+
+/** Datos fiscales del negocio cobrado (`PlatformCharge.business`). */
+export type PlatformChargeBusiness = components["schemas"]["PlatformChargeBusiness"];
+
+/** `GET /api/panel/plataforma/cobros/` (lista plana, solo `superadmin`). */
+export type PlatformCharge = components["schemas"]["PlatformCharge"];
+
+/**
+ * Fila de `GET /api/panel/plataforma/negocios/`. `titular` sale como objeto
+ * libre en el esquema; el backend manda `{id, public_name}` o `null`.
+ */
+export type PlatformBusiness = Omit<components["schemas"]["PlatformBusiness"], "titular"> & {
+  titular: { id: number; public_name: string } | null;
+};
+
+/**
+ * La lista de negocios es paginada de verdad (`PageNumberPagination`, 50 por
+ * página) y el esquema ya la declara así; solo se reajusta `results` para que
+ * lleve el `titular` tipado.
+ */
+export interface PlatformBusinessPage {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: PlatformBusiness[];
+}
+
+/** Traspaso de titularidad pendiente: una invitación con `team_role: 'titular'`. */
+export type BusinessTransfer = EntityInvitation;
+
+/**
+ * Registro de una cuenta (`POST /api/auth/registration/`, público). La
+ * respuesta lleva `key` (token heredado) y `user`; el panel no la usa para
+ * entrar: tras verificar el correo la persona inicia sesión como siempre.
+ */
+export type RegisterRequest = components["schemas"]["CustomRegisterRequest"];
+
+/** `GET /api/panel/negocio/{org_id}/stats/` (`panel/services/negocio.py`). */
+export type NegocioStats = components["schemas"]["NegocioStats"];
+export type NegocioStatsGroupBy = "day" | "week" | "month";
+
+/** Agenda municipal: fila de la importación (`panel/services/agenda.py`). */
+export type AgendaImportPreview = components["schemas"]["ImportPreview"];
+export type AgendaImportRow = components["schemas"]["ImportRow"];
+export type AgendaImportCommit = components["schemas"]["ImportCommit"];
+export type AgendaEventRow = components["schemas"]["EventList"];
+
+/**
+ * Calendario iCal de la agenda (`feed/`, `NEGOCIOS.md` §6.9). `last_summary`
+ * sale como `unknown` en el esquema: el backend manda un objeto de recuentos
+ * (`created`, `updated`, `unchanged`, `invalid`, `skipped_cancelled`, `error`…).
+ */
+export type AgendaFeed = Omit<components["schemas"]["AgendaFeed"], "last_summary" | "last_status"> & {
+  last_status: "" | "ok" | "error";
+  last_summary: Record<string, unknown> | null;
+};
+export type AgendaFeedSync = Omit<components["schemas"]["AgendaFeedSync"], "feed" | "summary"> & {
+  summary: Record<string, unknown>;
+  feed: AgendaFeed;
+};
+
+/** Perfil público del ayuntamiento (`GET`/`PATCH panel/paraguas/{org}/perfil/`, `NEGOCIOS.md` §6.10). */
+export type ParaguasProfile = components["schemas"]["PerfilAdministracion"];
+
+/**
+ * Cuerpo de escritura del perfil: todo opcional (quirk de spectacular con los
+ * `Patched*Request`); `logo` viaja como fichero (multipart).
+ */
+export interface ParaguasProfileWrite {
+  description?: string;
+  logo?: File | null;
+  primary_color?: string;
+  secondary_color?: string;
+  website?: string;
+  contact_email?: string;
+  listed_in_directory?: boolean;
+  public_description?: string;
+  public_website?: string;
+  public_email?: string;
+  public_phone?: string;
+}
+
+/** Plan destacado de un negocio (`GET panel/negocio/{org}/promotions/`, `NEGOCIOS.md` §6.11). */
+export type Promotion = components["schemas"]["Promotion"];
+export type PromotionStatus = components["schemas"]["PromotionStatusEnum"];

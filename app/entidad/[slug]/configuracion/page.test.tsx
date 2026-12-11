@@ -693,4 +693,150 @@ describe("EntidadConfiguracionPage", () => {
       EntidadConfiguracionPage({ params: Promise.resolve({ slug: "otra-entidad" }) }),
     ).rejects.toEqual(expect.objectContaining({ url: "/" } satisfies Partial<NextRedirectSignal>));
   });
+
+  describe("Directorio del municipio", () => {
+    function directorioCard(): HTMLElement {
+      return screen.getByRole("heading", { name: "Directorio del municipio" }).closest("div") as HTMLElement;
+    }
+
+    it("explica qué se muestra y qué nunca, y arranca apagado para una asociación", async () => {
+      setDefaultMocks();
+
+      await renderPage();
+
+      const card = directorioCard();
+      expect(within(card).getByRole("switch", { name: "Aparecer en el directorio del municipio" })).not.toBeChecked();
+      expect(within(card).getByText("el nombre de la entidad")).toBeInTheDocument();
+      expect(within(card).getByText("vuestras actividades abiertas a cualquiera")).toBeInTheDocument();
+      expect(within(card).getByText("personas, comunidades ni cifras de ningún tipo.")).toBeInTheDocument();
+      expect(within(card).getByText("El teléfono de la entidad, nunca el de una persona.")).toBeInTheDocument();
+    });
+
+    it("encenderlo pide confirmación y solo entonces manda listed_in_directory: true", async () => {
+      setDefaultMocks();
+      const mutate = vi.fn();
+      useUpdateOrganizationMock.mockReturnValue({ ...idleMutation(), mutate });
+      const user = userEvent.setup();
+
+      await renderPage();
+      await user.click(screen.getByRole("switch", { name: "Aparecer en el directorio del municipio" }));
+
+      expect(mutate).not.toHaveBeenCalled();
+      const dialog = screen.getByRole("alertdialog", { name: "¿Aparecer en el directorio?" });
+      await user.click(within(dialog).getByRole("button", { name: "Aparecer en el directorio" }));
+
+      expect(mutate).toHaveBeenCalledWith({ listed_in_directory: true }, expect.anything());
+    });
+
+    it("cancelar la confirmación no manda nada", async () => {
+      setDefaultMocks();
+      const mutate = vi.fn();
+      useUpdateOrganizationMock.mockReturnValue({ ...idleMutation(), mutate });
+      const user = userEvent.setup();
+
+      await renderPage();
+      await user.click(screen.getByRole("switch", { name: "Aparecer en el directorio del municipio" }));
+      const dialog = screen.getByRole("alertdialog", { name: "¿Aparecer en el directorio?" });
+      await user.click(within(dialog).getByRole("button", { name: "Cancelar" }));
+
+      expect(mutate).not.toHaveBeenCalled();
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    });
+
+    it("si encenderlo falla, el error se lee dentro del diálogo", async () => {
+      setDefaultMocks();
+      useUpdateOrganizationMock.mockReturnValue({
+        ...idleMutation(),
+        isError: true,
+        error: { kind: "invalido", message: "x", detail: "La entidad no está verificada." },
+      });
+      const user = userEvent.setup();
+
+      await renderPage();
+      await user.click(screen.getByRole("switch", { name: "Aparecer en el directorio del municipio" }));
+
+      const dialog = screen.getByRole("alertdialog");
+      expect(within(dialog).getByRole("alert")).toHaveTextContent("La entidad no está verificada.");
+    });
+
+    it("una administración ya listada puede apagarlo sin confirmación", async () => {
+      setDefaultMocks();
+      useOrganizationMock.mockReturnValue({
+        data: buildOrganization({ org_type: "administracion", listed_in_directory: true }),
+        isError: false,
+        error: null,
+      });
+      const mutate = vi.fn();
+      useUpdateOrganizationMock.mockReturnValue({ ...idleMutation(), mutate });
+      const user = userEvent.setup();
+
+      await renderPage();
+      const toggle = screen.getByRole("switch", { name: "Aparecer en el directorio del municipio" });
+      expect(toggle).toBeChecked();
+      await user.click(toggle);
+
+      expect(mutate).toHaveBeenCalledWith({ listed_in_directory: false });
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    });
+
+    it("guarda la ficha pública con los cuatro campos", async () => {
+      setDefaultMocks();
+      useOrganizationMock.mockReturnValue({
+        data: buildOrganization({ public_description: "Hola" }),
+        isError: false,
+        error: null,
+      });
+      const mutate = vi.fn();
+      useUpdateOrganizationMock.mockReturnValue({ ...idleMutation(), mutate });
+      const user = userEvent.setup();
+
+      await renderPage();
+      const card = directorioCard();
+      expect(within(card).getByText("4 de 1000 caracteres")).toBeInTheDocument();
+      await user.type(within(card).getByLabelText("Web pública (https)"), "https://alfaville.test/quienes");
+      await user.type(within(card).getByLabelText("Correo público"), "info@alfaville.test");
+      await user.type(within(card).getByLabelText("Teléfono público de la entidad"), "943 123 456");
+      await user.click(within(card).getByRole("button", { name: "Guardar directorio" }));
+
+      expect(mutate).toHaveBeenCalledWith({
+        public_description: "Hola",
+        public_website: "https://alfaville.test/quienes",
+        public_email: "info@alfaville.test",
+        public_phone: "943 123 456",
+      });
+    });
+
+    it("una web que no es https y un teléfono inválido se avisan y no se guardan", async () => {
+      setDefaultMocks();
+      const mutate = vi.fn();
+      useUpdateOrganizationMock.mockReturnValue({ ...idleMutation(), mutate });
+      const user = userEvent.setup();
+
+      await renderPage();
+      const card = directorioCard();
+      await user.type(within(card).getByLabelText("Web pública (https)"), "http://x.es");
+      await user.type(within(card).getByLabelText("Teléfono público de la entidad"), "abc");
+
+      expect(within(card).getByText("La web tiene que empezar por https://.")).toBeInTheDocument();
+      expect(within(card).getByRole("button", { name: "Guardar directorio" })).toBeDisabled();
+      expect(mutate).not.toHaveBeenCalled();
+    });
+
+    it("moderador no ve la tarjeta (el PATCH de la ficha es solo del titular)", async () => {
+      setDefaultMocks();
+
+      await renderPage("moderador");
+
+      expect(screen.queryByRole("heading", { name: "Directorio del municipio" })).not.toBeInTheDocument();
+    });
+
+    it("si la ficha no carga, lo dice", async () => {
+      setDefaultMocks();
+      useOrganizationMock.mockReturnValue({ data: undefined, isError: true, error: new Error("x") });
+
+      await renderPage();
+
+      expect(screen.getByText("No se pudieron cargar los ajustes del directorio.")).toBeInTheDocument();
+    });
+  });
 });

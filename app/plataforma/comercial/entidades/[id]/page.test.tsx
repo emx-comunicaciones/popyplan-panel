@@ -203,6 +203,25 @@ describe("PlataformaComercialEntidadFichaPage", () => {
     await waitFor(() => expect(calls().some((p) => p.includes("kind=activity%2Cactivity_edited"))).toBe(true));
   });
 
+  it("una actividad del buzón se distingue con «Del buzón» y muestra su resumen", async () => {
+    route({
+      "/api/crm/accounts/1/timeline/": () => ({
+        count: 2,
+        next: null,
+        previous: null,
+        results: [
+          buildCrmTimelineEvent({ id: 960, payload: { activity_kind: "email", title: "Re: propuesta", summary: "Pide ver una demo la semana próxima.", source: "mailbox", mail_message: 12 } }),
+          buildCrmTimelineEvent({ id: 961, payload: { activity_kind: "call", title: "Llamada", source: "manual" } }),
+        ],
+      }),
+    });
+    const user = userEvent.setup();
+    await renderPage();
+    await user.click(await screen.findByRole("button", { name: "Historial" }));
+    expect(await screen.findByText("Pide ver una demo la semana próxima.")).toBeInTheDocument();
+    expect(screen.getAllByText("Del buzón")).toHaveLength(1);
+  });
+
   it("«Cargar más» pide la página siguiente del historial", async () => {
     route({
       "/api/crm/accounts/1/timeline/": (path) =>

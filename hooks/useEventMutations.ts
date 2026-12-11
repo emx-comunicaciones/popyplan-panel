@@ -43,9 +43,17 @@ import { useMutation, useQueryClient, type QueryClient, type UseMutationResult }
 
 import { ApiError, apiFetch } from "@/lib/api/client";
 import { detailOf } from "@/lib/api/drfError";
-import { EVENTS } from "@/lib/api/endpoints";
+import { AGENDA, EVENTS } from "@/lib/api/endpoints";
 import type { EventDetail, EventUpdateFields, EventWriteFields } from "@/lib/api/types";
 import { formatCoordinateForApi } from "@/lib/events/coords";
+
+/**
+ * Dónde se escribe: `entidad` es la API general de `/api/events/` (con el
+ * sello de la entidad o del negocio); `agenda` es la agenda municipal de una
+ * administración (`/api/panel/paraguas/{org}/actividades/`, solo
+ * administraciones): su sello y su audiencia (`anyone`) los pone el backend.
+ */
+export type EventScope = "entidad" | "agenda";
 
 export type EventMutationErrorKind = "invalido" | "sin_permiso" | "no_encontrado" | "desconocido";
 
@@ -82,23 +90,36 @@ function toEventMutationError(error: unknown, fallback: string): EventMutationEr
   return new EventMutationError("desconocido", fallback);
 }
 
-function invalidateEvents(queryClient: QueryClient, orgId: number | string): void {
+function invalidateEvents(queryClient: QueryClient, orgId: number | string, scope: EventScope): void {
+  if (scope === "agenda") {
+    queryClient.invalidateQueries({ queryKey: ["panel-agenda", String(orgId)] });
+    return;
+  }
   queryClient.invalidateQueries({ queryKey: ["panel-entity-events", orgId] });
 }
 
 /** Cuerpo real de `POST /api/events/`: título/inicio/audiencia siempre, el resto solo si hay valor. */
-function toCreateEventBody(orgId: number | string, fields: EventWriteFields): Record<string, unknown> {
+function toCreateEventBody(
+  orgId: number | string,
+  fields: EventWriteFields,
+  scope: EventScope,
+): Record<string, unknown> {
   const body: Record<string, unknown> = {
     title: fields.title,
     starts_at: fields.starts_at,
-    audience: fields.audience,
-    owner_org: Number(orgId),
+    audience: scope === "agenda" ? "anyone" : fields.audience,
   };
+  // En la agenda municipal el sello lo pone el backend (`owner_org` = el ayuntamiento).
+  if (scope === "entidad") body.owner_org = Number(orgId);
   if (fields.description) body.description = fields.description;
   if (fields.ends_at) body.ends_at = fields.ends_at;
   if (fields.capacity !== null) body.capacity = fields.capacity;
-  if (fields.audience === "community" && fields.community) body.community = fields.community;
+  if (scope === "entidad" && fields.audience === "community" && fields.community) body.community = fields.community;
   if (fields.level) body.level = fields.level;
+  if (fields.registration_mode && fields.registration_mode !== "signup") {
+    body.registration_mode = fields.registration_mode;
+  }
+  if (fields.external_url) body.external_url = fields.external_url;
   if (fields.latitude !== null && fields.longitude !== null) {
     body.latitude = formatCoordinateForApi(fields.latitude);
     body.longitude = formatCoordinateForApi(fields.longitude);
@@ -115,6 +136,8 @@ function toUpdateEventBody(fields: EventUpdateFields): Record<string, unknown> {
   if (fields.ends_at !== undefined) body.ends_at = fields.ends_at;
   if (fields.capacity !== undefined) body.capacity = fields.capacity;
   if (fields.level !== undefined) body.level = fields.level;
+  if (fields.registration_mode !== undefined) body.registration_mode = fields.registration_mode;
+  if (fields.external_url !== undefined) body.external_url = fields.external_url;
   if (fields.latitude !== undefined && fields.longitude !== undefined) {
     body.latitude = fields.latitude !== null ? formatCoordinateForApi(fields.latitude) : null;
     body.longitude = fields.longitude !== null ? formatCoordinateForApi(fields.longitude) : null;
@@ -125,21 +148,22 @@ function toUpdateEventBody(fields: EventUpdateFields): Record<string, unknown> {
 /** `POST /api/events/`: nace `scheduled`, con quien llama ya inscrito. */
 export function useCreateEvent(
   orgId: number | string,
+  scope: EventScope = "entidad",
 ): UseMutationResult<EventDetail, EventMutationError, EventWriteFields> {
   const queryClient = useQueryClient();
 
   return useMutation<EventDetail, EventMutationError, EventWriteFields>({
     mutationFn: async (fields) => {
       try {
-        return await apiFetch<EventDetail>(EVENTS.LIST(), {
+        return await apiFetch<EventDetail>(scope === "agenda" ? AGENDA.LIST(orgId) : EVENTS.LIST(), {
           method: "POST",
-          body: toCreateEventBody(orgId, fields),
+          body: toCreateEventBody(orgId, fields, scope),
         });
       } catch (error) {
         throw toEventMutationError(error, "No se pudo crear la actividad.");
       }
     },
-    onSuccess: () => invalidateEvents(queryClient, orgId),
+    onSuccess: () => invalidateEvents(queryClient, orgId, scope),
   });
 }
 
@@ -150,13 +174,14 @@ export interface UpdateEventInput extends EventUpdateFields {
 /** `PATCH /api/events/{id}/`: parcial, nunca toca el espacio (`audience`/`community`/`owner_org`). */
 export function useUpdateEvent(
   orgId: number | string,
+  scope: EventScope = "entidad",
 ): UseMutationResult<EventDetail, EventMutationError, UpdateEventInput> {
   const queryClient = useQueryClient();
 
   return useMutation<EventDetail, EventMutationError, UpdateEventInput>({
     mutationFn: async ({ eventId, ...fields }) => {
       try {
-        return await apiFetch<EventDetail>(EVENTS.DETAIL(eventId), {
+        return await apiFetch<EventDetail>(scope === "agenda" ? AGENDA.DETAIL(orgId, eventId) : EVENTS.DETAIL(eventId), {
           method: "PATCH",
           body: toUpdateEventBody(fields),
         });
@@ -164,24 +189,30 @@ export function useUpdateEvent(
         throw toEventMutationError(error, "No se pudo guardar la actividad.");
       }
     },
-    onSuccess: () => invalidateEvents(queryClient, orgId),
+    onSuccess: () => invalidateEvents(queryClient, orgId, scope),
   });
 }
 
 /** `POST /api/events/{id}/cancel/`: avisa a inscritos y espera; sin cuerpo. */
 export function useCancelEvent(
   orgId: number | string,
-): UseMutationResult<EventDetail, EventMutationError, string> {
+  scope: EventScope = "entidad",
+): UseMutationResult<EventDetail | null, EventMutationError, string> {
   const queryClient = useQueryClient();
 
-  return useMutation<EventDetail, EventMutationError, string>({
+  return useMutation<EventDetail | null, EventMutationError, string>({
     mutationFn: async (eventId) => {
       try {
+        // La agenda municipal cancela con `DELETE` (204 sin cuerpo).
+        if (scope === "agenda") {
+          await apiFetch<unknown>(AGENDA.DETAIL(orgId, eventId), { method: "DELETE" });
+          return null;
+        }
         return await apiFetch<EventDetail>(EVENTS.CANCEL(eventId), { method: "POST" });
       } catch (error) {
         throw toEventMutationError(error, "No se pudo cancelar la actividad.");
       }
     },
-    onSuccess: () => invalidateEvents(queryClient, orgId),
+    onSuccess: () => invalidateEvents(queryClient, orgId, scope),
   });
 }

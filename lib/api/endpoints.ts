@@ -44,6 +44,26 @@ export const AUTH = {
    * de peticiones del login (clave `ip:<ip>:auth`, 5/min).
    */
   PASSWORD_RESET: "/api/auth/password/reset/",
+  /**
+   * `POST /api/auth/registration/` (público, 3/min/IP): alta de una cuenta
+   * (`CustomRegisterSerializer`: `username`, `email`, `password1`,
+   * `password2`, `birth_date` obligatorios —mayor de 18—; `first_name`,
+   * `last_name`, `phone` y los avisos, opcionales). 201 `{key, user}`; 400
+   * con errores por campo. La cuenta nace sin correo verificado.
+   */
+  REGISTRATION: "/api/auth/registration/",
+  /**
+   * `POST /api/auth/verify-email/ {email, code}`: confirma el correo con el
+   * código de 6 dígitos que llega por email (no es un enlace). 200
+   * `{success, user}`; 400 `{success: false, message}` con código malo o
+   * caducado (3 días).
+   */
+  VERIFY_EMAIL: "/api/auth/verify-email/",
+  /**
+   * `POST /api/auth/resend-verification-email/ {email}`: reenvía el código.
+   * Siempre 200 con el mismo mensaje exista o no la cuenta (no revela nada).
+   */
+  RESEND_VERIFICATION: "/api/auth/resend-verification-email/",
 } as const;
 
 export const USERS = {
@@ -812,6 +832,10 @@ export const CRM = {
   /** `GET` plano. */
   FUNNEL: "/api/crm/funnel/",
   REPORTS: "/api/crm/reports/",
+  /** Informes de dirección redactados con IA: `GET` paginado, `POST` encola (202). */
+  AI_REPORTS: "/api/crm/reports/ai/",
+  /** `GET` (con `content` y `error`) y `DELETE`. */
+  AI_REPORT: (id: number | string) => `/api/crm/reports/ai/${id}/`,
   /** `GET` plano: actividad por comercial. */
   TEAM: "/api/crm/team/",
   /** `GET` plano. */
@@ -823,6 +847,14 @@ export const CRM = {
   MAP: "/api/crm/map/",
   SEARCH: "/api/crm/search/",
   NOTIFICATIONS: "/api/crm/notifications/",
+  /** Buzón comercial: `GET` estado de la última pasada, `POST sync/` la lanza (202/409/429). */
+  MAILBOX: "/api/crm/mailbox/",
+  MAILBOX_SYNC: "/api/crm/mailbox/sync/",
+  /** `GET` paginado (el esquema dice array; ver `CrmMailMessagesPage`). */
+  MAILBOX_MESSAGES: "/api/crm/mailbox/messages/",
+  MAILBOX_ASSIGN: (id: number | string) => `/api/crm/mailbox/messages/${id}/assign/`,
+  MAILBOX_IGNORE: (id: number | string) => `/api/crm/mailbox/messages/${id}/ignore/`,
+  MAILBOX_CREATE_ACCOUNTS: "/api/crm/mailbox/messages/create-accounts/",
   NOTIFICATION_READ: (id: number | string) => `/api/crm/notifications/${id}/read/`,
   NOTIFICATIONS_READ_ALL: "/api/crm/notifications/read-all/",
   IMPORT_PREVIEW: "/api/crm/import/preview/",
@@ -832,21 +864,138 @@ export const CRM = {
 } as const;
 
 /**
- * Suscripciones de pago (`/api/memberships/`, contrato en
- * `popyplan/docs/superpowers/plans/2026-12-06-suscripciones-de-pago.md`).
+ * Suscripciones de pago con Redsys (`/api/memberships/`, contrato en
+ * `popyplan/docs/superpowers/plans/2026-12-06-suscripciones-redsys.md`).
  * El pago se hace solo en el panel web, nunca en las apps.
  */
 export const MEMBERSHIPS = {
   /** `GET` público: precios de los dos planes. */
   PLANS: "/api/memberships/plans/",
-  /** `GET` autenticado: plan, estado y permisos efectivos de la cuenta. */
+  /** `GET` autenticado: plan, estado, `pending_plan` y `last_charge_failed`. */
   ME: "/api/memberships/me/",
   /**
-   * `POST {plan, success_url, cancel_url}` → `{url}` (Stripe Checkout).
-   * 409 `already_subscribed` / `exempt`; 400 si la URL no es de un origen
-   * permitido (`MEMBERSHIP_RETURN_ORIGINS`).
+   * `POST {plan, success_url, cancel_url}` → `{redsys: {url, params}, order}`
+   * (formulario POST al TPV). 409 `business_required` (quien paga debe ser
+   * titular de un negocio) / `already_subscribed` / `exempt`; 503
+   * `not_configured`; 400 si la URL no es de un origen permitido.
    */
   CHECKOUT: "/api/memberships/checkout/",
-  /** `POST {return_url}` → `{url}` (Customer Portal); 404 `no_customer`. */
-  PORTAL: "/api/memberships/portal/",
+  /** `POST` → mismo cuerpo que `ME`. 409 `no_subscription` / `already_canceled`. */
+  CANCEL: "/api/memberships/cancel/",
+  /** `POST` → mismo cuerpo que `ME`. 409 `no_subscription` / `not_canceled`. */
+  RESUME: "/api/memberships/resume/",
+  /**
+   * `POST {plan}` (bajada) → mismo cuerpo que `ME`. 409 `same_plan` /
+   * `upgrade_requires_payment` / `no_subscription`.
+   */
+  CHANGE_PLAN: "/api/memberships/change-plan/",
+  /**
+   * `GET` → lista **plana** de mis cobros pagados (`{id, order, plan, kind,
+   * amount_cents, base_cents, vat_cents, processed_at, invoice_number,
+   * invoiced_at, has_invoice}`; base + 21 % = total).
+   */
+  CHARGES: "/api/memberships/charges/",
+  /** `GET` → el PDF de la factura de un cobro (adjunto). 404 si no es mío o no tiene factura. */
+  CHARGE_INVOICE: (chargeId: number | string) => `/api/memberships/charges/${chargeId}/invoice/`,
+} as const;
+
+/**
+ * Negocios (`popyplan/docs/NEGOCIOS.md`). `POST` crea el negocio de la
+ * persona (JSON o multipart con `logo`); `MINE` es `GET`/`PATCH` del
+ * negocio del que es titular (404 si no tiene).
+ */
+export const BUSINESSES = {
+  CREATE: "/api/businesses/",
+  MINE: "/api/businesses/mine/",
+  /**
+   * `GET/POST/DELETE` del traspaso de titularidad (`NEGOCIOS.md` §6.4). `GET`
+   * 200 la invitación pendiente (`team_role: 'titular'`) o 404; `POST
+   * {email, display_name?}` 201 (400 correo inválido o el suyo; 409 ya hay un
+   * traspaso pendiente); `DELETE` 204 revoca (404 si no hay).
+   */
+  TRANSFER: "/api/businesses/mine/transfer/",
+} as const;
+
+/**
+ * Plataforma, negocios y cobros (`NEGOCIOS.md` §6.5 y `SUSCRIPCIONES.md`).
+ * `NEGOCIOS` (`superadmin`/`moderator`/`verifier`): `GET ?review=&q=&page=`
+ * **paginado** (50 por página, aunque el esquema diga array) y `POST
+ * {id}/review/ {status, reason?}` (`reason` obligatorio al suspender, 400 si
+ * falta). `COBROS` (solo `superadmin`): `GET ?invoiced=true|false` lista
+ * **plana** de cobros pagados con los datos fiscales del negocio; `export/`
+ * el mismo filtro en CSV (`;`, BOM) para la gestoría; `POST {id}/invoice/`
+ * multipart `number` + `file` (PDF, máx. 5 MB) adjunta la factura.
+ */
+export const PLATAFORMA_NEGOCIOS = {
+  LIST: "/api/panel/plataforma/negocios/",
+  REVIEW: (orgId: number | string) => `/api/panel/plataforma/negocios/${orgId}/review/`,
+} as const;
+
+export const PLATAFORMA_COBROS = {
+  LIST: "/api/panel/plataforma/cobros/",
+  EXPORT: "/api/panel/plataforma/cobros/export/",
+  INVOICE: (chargeId: number | string) => `/api/panel/plataforma/cobros/${chargeId}/invoice/`,
+} as const;
+
+/**
+ * `GET /api/panel/negocio/{org_id}/stats/?from&to&group_by=day|week|month`
+ * y su `export/` (CSV). Solo negocios; las cifras, agregadas.
+ */
+export const NEGOCIO = {
+  STATS: (orgId: number | string) => `/api/panel/negocio/${orgId}/stats/`,
+  STATS_EXPORT: (orgId: number | string) => `/api/panel/negocio/${orgId}/stats/export/`,
+  /**
+   * Plan destacado (`NEGOCIOS.md` §6.11, solo la persona titular de un
+   * negocio). `GET` lista plana de promociones; `CHECKOUT` `POST {event,
+   * success_url, cancel_url}` → `{redsys: {url, params}, order}` (pago único
+   * por Redsys, sin token). 409 con `code`: `business_not_approved`,
+   * `business_inactive`, `event_not_promotable`, `promotion_active`; 503
+   * `not_configured`.
+   */
+  PROMOTIONS: (orgId: number | string) => `/api/panel/negocio/${orgId}/promotions/`,
+  PROMOTIONS_CHECKOUT: (orgId: number | string) => `/api/panel/negocio/${orgId}/promotions/checkout/`,
+} as const;
+
+/**
+ * Perfil público del ayuntamiento (`NEGOCIOS.md` §6.10): `GET`/`PATCH`
+ * (JSON o multipart con `logo`), solo la persona titular de una
+ * administración. Nunca se editan por aquí territorio, nivel, verificación,
+ * CIF, municipio ni `parent`.
+ */
+export const PARAGUAS_PERFIL = {
+  DETAIL: (orgId: number | string) => `/api/panel/paraguas/${orgId}/perfil/`,
+} as const;
+
+/**
+ * Agenda municipal (`/api/panel/paraguas/{org_id}/actividades/`, solo
+ * administraciones con `publicar_actividades`). El listado es **paginado**
+ * (`page_size` hasta 200). `DELETE` cancela. La importación va en dos
+ * pasos: `preview` (multipart `file` o JSON `ics_url`) y `commit`
+ * `{token, skip_invalid}`.
+ */
+export const AGENDA = {
+  LIST: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/`,
+  DETAIL: (orgId: number | string, eventId: string) =>
+    `/api/panel/paraguas/${orgId}/actividades/${eventId}/`,
+  TEMPLATE: (orgId: number | string) =>
+    `/api/panel/paraguas/${orgId}/actividades/import/template.csv`,
+  IMPORT_PREVIEW: (orgId: number | string) =>
+    `/api/panel/paraguas/${orgId}/actividades/import/preview/`,
+  IMPORT_COMMIT: (orgId: number | string) =>
+    `/api/panel/paraguas/${orgId}/actividades/import/commit/`,
+  /**
+   * Cifras de la agenda (`NEGOCIOS.md` §6.8): misma forma que
+   * `NEGOCIO.STATS` (`?from&to&group_by=day|week|month`), con `ver_panel`;
+   * `STATS_EXPORT` es el CSV (`exportar_informes`).
+   */
+  STATS: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/stats/`,
+  STATS_EXPORT: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/stats/export/`,
+  /**
+   * Calendario iCal diario (`NEGOCIOS.md` §6.9, `publicar_actividades`).
+   * `FEED`: `GET` (404 si no hay), `PUT {url, active?}` (400 si no es https
+   * o apunta a una red privada), `DELETE` 204. `FEED_SYNC`: `POST` →
+   * `{status: ok|error, summary, feed}` (un fallo del calendario no es un 4xx).
+   */
+  FEED: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/feed/`,
+  FEED_SYNC: (orgId: number | string) => `/api/panel/paraguas/${orgId}/actividades/feed/sync/`,
 } as const;

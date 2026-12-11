@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { ActividadForm } from "@/components/entidad/ActividadForm";
@@ -13,7 +13,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { useEntityEvents, type EntityEventStatus } from "@/hooks/useEntityEvents";
 import { useCancelEvent, type EventMutationErrorKind } from "@/hooks/useEventMutations";
-import type { EntityEventRow } from "@/lib/api/types";
+import type { EntityEventRow, EventAudience } from "@/lib/api/types";
 import { errorKindText } from "@/lib/i18n/errorKindText";
 import { localeForUseLocale } from "@/lib/i18n/locale";
 import { formatCount } from "@/lib/metrics/format";
@@ -46,6 +46,13 @@ export interface ActividadesTableProps {
    * `false` (gestionar actividades no es su propósito en esa pantalla).
    */
   canManage: boolean;
+  /** Espacios que ofrece el formulario al crear (por defecto, los tres; un negocio no ofrece «solo la entidad»). */
+  audiences?: readonly EventAudience[];
+  /**
+   * Acción extra de cada fila (junto a «Editar» y «Cancelar»; solo con
+   * `canManage`): el negocio la usa para «Destacar» un plan.
+   */
+  renderRowAction?: (event: EntityEventRow) => ReactNode;
 }
 
 const ENTITY_EVENTS_ERROR_KEYS = {
@@ -95,7 +102,7 @@ const CANCEL_EVENT_ERROR_KEYS: Record<EventMutationErrorKind, string> = {
   desconocido: "errors.eventMutation.desconocidoCancelar",
 };
 
-export function ActividadesTable({ orgId, slug, canOpenAttendance, canManage }: ActividadesTableProps) {
+export function ActividadesTable({ orgId, slug, canOpenAttendance, canManage, audiences, renderRowAction }: ActividadesTableProps) {
   const [status, setStatus] = useState<EntityEventStatus | "">("");
   const [preset, setPreset] = useState<PeriodPreset>("proximos");
   // El periodo inicial se calcula una vez (no en cada render): `useQuery`
@@ -230,10 +237,11 @@ export function ActividadesTable({ orgId, slug, canOpenAttendance, canManage }: 
                   <td className="px-3 py-1.5 text-text-base">{formatCount(event.no_show, event.suppressed)}</td>
                   {canManage ? (
                     <td className="px-3 py-1.5 text-text-base">
-                      <div className="flex gap-2">
+                      <div className="flex flex-wrap gap-2">
                         <Button type="button" variant="secondary" onClick={() => setEditingId(event.id)}>
                           {t("edit")}
                         </Button>
+                        {renderRowAction?.(event)}
                         {event.status === "scheduled" ? (
                           <Button
                             type="button"
@@ -268,6 +276,7 @@ export function ActividadesTable({ orgId, slug, canOpenAttendance, canManage }: 
             <ActividadForm
               orgId={orgId}
               editing="new"
+              audiences={audiences}
               onDone={cerrarFormulario}
               onPendingChange={setCreatePending}
             />

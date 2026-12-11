@@ -16,7 +16,7 @@
  * - su primer segmento es una de las tres áreas del panel, el área
  *   personal `/cuenta` o la pantalla de elección de entidad — nunca `/login` (bucle) ni cualquier otra.
  */
-const ALLOWED_FIRST_SEGMENTS = new Set(["entidad", "paraguas", "plataforma", "elegir-entidad", "cuenta"]);
+const ALLOWED_FIRST_SEGMENTS = new Set(["entidad", "paraguas", "plataforma", "elegir-entidad", "cuenta", "negocio"]);
 
 /** Sin expresión regular: `no-control-regex` prohíbe escribir esos rangos. */
 function hasControlChars(value: string): boolean {

@@ -66,11 +66,21 @@ export const PAGE_HELP: readonly PageHelpEntry[] = [
   { route: "/entidad/[slug]/informes", key: "entidad.informes" },
   { route: "/entidad/[slug]/configuracion", key: "entidad.configuracion" },
 
+  // Negocio (secciones propias dentro de `/entidad/[slug]/…`)
+  { route: "/entidad/[slug]/equipo", key: "negocio.equipo" },
+  { route: "/entidad/[slug]/marca", key: "negocio.marca" },
+  { route: "/entidad/[slug]/suscripcion", key: "negocio.suscripcion" },
+
   // Paraguas (`/paraguas/[slug]/…`)
   { route: "/paraguas/[slug]", key: "paraguas.inicio" },
   { route: "/paraguas/[slug]/territorio", key: "paraguas.territorio" },
   { route: "/paraguas/[slug]/red-financiada", key: "paraguas.redFinanciada" },
+  { route: "/paraguas/[slug]/actividades", key: "paraguas.actividades" },
+  { route: "/paraguas/[slug]/actividades/importar", key: "paraguas.importar" },
+  { route: "/paraguas/[slug]/actividades/cifras", key: "paraguas.cifras" },
   { route: "/paraguas/[slug]/informes", key: "paraguas.informes" },
+  { route: "/paraguas/[slug]/perfil", key: "paraguas.perfil" },
+  { route: "/paraguas/[slug]/equipo", key: "paraguas.equipo" },
 
   // Plataforma (`/plataforma/…`)
   { route: "/plataforma", key: "plataforma.inicio" },
@@ -87,6 +97,7 @@ export const PAGE_HELP: readonly PageHelpEntry[] = [
   { route: "/plataforma/comercial/oportunidades", key: "plataforma.comercialOportunidades" },
   { route: "/plataforma/comercial/oportunidades/[id]", key: "plataforma.comercialOportunidadFicha" },
   { route: "/plataforma/comercial/documentos", key: "plataforma.comercialDocumentos" },
+  { route: "/plataforma/comercial/buzon", key: "plataforma.comercialBuzon" },
   { route: "/plataforma/comercial/informes", key: "plataforma.comercialInformes" },
   { route: "/plataforma/comercial/atencion", key: "plataforma.comercialAtencion" },
   { route: "/plataforma/comercial/configuracion", key: "plataforma.comercialConfiguracion" },
@@ -114,6 +125,8 @@ export const PAGE_HELP: readonly PageHelpEntry[] = [
   { route: "/plataforma/auditoria", key: "plataforma.auditoria" },
   { route: "/plataforma/metricas", key: "plataforma.metricas" },
   { route: "/plataforma/suscripciones", key: "plataforma.suscripciones" },
+  { route: "/plataforma/negocios", key: "plataforma.negocios" },
+  { route: "/plataforma/cobros", key: "plataforma.cobros" },
 ];
 
 /** Segmentos entre `[` y `]`, p. ej. `[slug]`, `[userId]`, `[eventId]`. */

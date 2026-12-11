@@ -12,6 +12,7 @@ import type { CrmExportResource, CrmSalespersonRow } from "@/lib/api/crmTypes";
 import { formatDate, formatMoney } from "@/lib/crm/format";
 import { CRM_ACTIVITY_KIND_LABELS, CRM_LOST_REASON_LABELS, crmLabel } from "@/lib/crm/labels";
 
+import { AiReportSection } from "./reports/AiReportSection";
 import { FilterBar, PeriodControls } from "./insights/Controls";
 import { FunnelTable } from "./insights/FunnelTable";
 import { KpiCard } from "./insights/KpiCard";
@@ -20,6 +21,8 @@ import { useInsightFormat } from "./insights/useInsightFormat";
 
 export interface CrmReportsViewProps {
   isManager: boolean;
+  /** Solo `superadmin`: el bloque «Informe con IA» (el backend da 403 al resto). */
+  canUseAi?: boolean;
   userId: number;
 }
 
@@ -27,7 +30,7 @@ type ReportExport = Extract<CrmExportResource, "accounts" | "opportunities" | "a
 const EXPORTS: ReportExport[] = ["accounts", "opportunities", "activities"];
 
 /** Informes (`/plataforma/comercial/informes`): actividad, embudo, comerciales y pérdidas. */
-export function CrmReportsView({ isManager }: CrmReportsViewProps) {
+export function CrmReportsView({ isManager, canUseAi = false }: CrmReportsViewProps) {
   const t = useTranslations("crm.reports");
   const tAll = useTranslations();
   const tc = useTranslations("crm.common");
@@ -36,7 +39,8 @@ export function CrmReportsView({ isManager }: CrmReportsViewProps) {
   const [filters, setFilters] = useState<FilterValues>(EMPTY_FILTERS);
   const [exporting, setExporting] = useState<ReportExport | null>(null);
   const [exportError, setExportError] = useState(false);
-  const report = useCrmReport({ ...periodParams(period.applied), ...filterParams(filters) });
+  const queryParams = { ...periodParams(period.applied), ...filterParams(filters) };
+  const report = useCrmReport(queryParams);
   const data = report.data;
 
   const exportLabels: Record<ReportExport, string> = {
@@ -116,6 +120,8 @@ export function CrmReportsView({ isManager }: CrmReportsViewProps) {
           </p>
         ) : null}
       </section>
+
+      {canUseAi ? <AiReportSection params={queryParams} /> : null}
 
       {report.isLoading ? <p className="text-sm text-text-secondary">{tc("loading")}</p> : null}
       {report.isError ? <ErrorState title={t("error")} /> : null}

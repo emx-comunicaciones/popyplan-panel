@@ -66,3 +66,19 @@ describe("SearchPicker", () => {
     expect(screen.getByText("Nada coincide con la búsqueda.")).toBeInTheDocument();
   });
 });
+
+describe("SearchPicker compact", () => {
+  it("el aviso de mínimo de caracteres queda como descripción accesible, no visible", () => {
+    setup({ compact: true, minChars: 2, query: "a", options: undefined });
+    const input = screen.getByLabelText("Persona");
+    const hint = screen.getByText("Escribe al menos 2 caracteres para buscar.");
+    expect(hint).toHaveClass("sr-only");
+    expect(input).toHaveAttribute("aria-describedby", hint.id);
+    expect(input).toHaveClass("h-9");
+  });
+
+  it("con opción elegida mantiene la misma altura", () => {
+    setup({ compact: true, value: OPTIONS[0] });
+    expect(screen.getByText("Ane")).toHaveClass("h-9");
+  });
+});

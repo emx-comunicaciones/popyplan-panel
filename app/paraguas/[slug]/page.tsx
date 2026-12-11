@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
+import { AgendaResumen } from "@/components/paraguas/AgendaResumen";
 import { ParaguasHomeDashboard } from "@/components/metrics/ParaguasHomeDashboard";
 import { isEntidadPanelRole } from "@/lib/auth/area";
 import { getServerOrganization } from "@/lib/auth/organization";
@@ -39,6 +40,7 @@ export default async function ParaguasInicioPage({
     <div className="flex flex-col gap-4">
       <h1 className="text-xl font-semibold text-text-base">{t("paraguas.inicio.heading")}</h1>
       <ParaguasHomeDashboard orgId={membership.organization_id} slug={slug} orgName={orgName} />
+      <AgendaResumen orgId={membership.organization_id} slug={slug} />
     </div>
   );
 }

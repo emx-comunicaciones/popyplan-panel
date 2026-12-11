@@ -77,6 +77,28 @@ describe("useCreateEvent", () => {
     expect(withoutLevel.body).not.toHaveProperty("level");
   });
 
+  it("registration_mode solo viaja si no es «signup»; external_url solo si hay enlace", async () => {
+    apiFetchMock.mockResolvedValue(EVENT_DETAIL);
+
+    const { result } = renderHook(() => useCreateEvent(7), { wrapper });
+    result.current.mutate({ ...FULL_FIELDS, registration_mode: "signup", external_url: "" });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    const plain = apiFetchMock.mock.calls[0][1] as { body: Record<string, unknown> };
+    expect(plain.body).not.toHaveProperty("registration_mode");
+    expect(plain.body).not.toHaveProperty("external_url");
+
+    result.current.mutate({
+      ...FULL_FIELDS,
+      capacity: null,
+      registration_mode: "info",
+      external_url: "https://club.test/x",
+    });
+    await waitFor(() => expect(apiFetchMock).toHaveBeenCalledTimes(2));
+    const info = apiFetchMock.mock.calls[1][1] as { body: Record<string, unknown> };
+    expect(info.body).toMatchObject({ registration_mode: "info", external_url: "https://club.test/x" });
+    expect(info.body).not.toHaveProperty("capacity");
+  });
+
   it("con audience=community solo manda community si hay una elegida", async () => {
     apiFetchMock.mockResolvedValueOnce(EVENT_DETAIL);
 
@@ -248,6 +270,18 @@ describe("useUpdateEvent", () => {
         body: { level: "advanced" },
       }),
     );
+  });
+
+  it("registration_mode y external_url viajan en el PATCH solo si vienen (también vacío)", async () => {
+    apiFetchMock.mockResolvedValue(EVENT_DETAIL);
+
+    const { result } = renderHook(() => useUpdateEvent(7), { wrapper });
+    result.current.mutate({ eventId: "e1", registration_mode: "info", capacity: null, external_url: "" });
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(apiFetchMock).toHaveBeenLastCalledWith(EVENTS.DETAIL("e1"), {
+      method: "PATCH",
+      body: { registration_mode: "info", capacity: null, external_url: "" },
+    });
   });
 
   it("capacity: null borra el aforo explícitamente", async () => {

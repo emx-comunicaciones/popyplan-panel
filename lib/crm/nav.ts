@@ -21,6 +21,7 @@ export const CRM_SECTIONS = [
   "mapa",
   "oportunidades",
   "documentos",
+  "buzon",
   "informes",
   "configuracion",
 ] as const;
@@ -38,6 +39,7 @@ export const CRM_SECTION_LABELS: Record<CrmSection, string> = {
   mapa: "crm.nav.mapa",
   oportunidades: "crm.nav.oportunidades",
   documentos: "crm.nav.documentos",
+  buzon: "crm.nav.buzon",
   informes: "crm.nav.informes",
   configuracion: "crm.nav.configuracion",
 };

@@ -26,7 +26,7 @@ import { useOrgScope, type OrgScopeErrorKind } from "@/hooks/useOrgScope";
 import { useUpdateOrganization } from "@/hooks/useUpdateOrganization";
 import type { OrgMembershipFull, OrgMembershipRole, Reference } from "@/lib/api/types";
 import { errorKindText } from "@/lib/i18n/errorKindText";
-import { ORG_ROLE_LABEL_KEYS, enumLabel } from "@/lib/i18n/enumLabels";
+import { BUSINESS_ROLE_LABEL_KEYS, ORG_ROLE_LABEL_KEYS, enumLabel } from "@/lib/i18n/enumLabels";
 import { RolesHelp } from "./RolesHelp";
 import { isValidPhone } from "@/lib/organizations/phone";
 import {
@@ -36,6 +36,7 @@ import {
   type LogoFileErrorKind,
 } from "@/lib/organizations/validateLogo";
 
+import { DirectorioEntidad } from "@/components/entidad/DirectorioEntidad";
 import { PersonPicker } from "@/components/entidad/PersonPicker";
 import type { PickerOption } from "@/components/ui/SearchPicker";
 import { SedeSelector } from "@/components/plataforma/SedeSelector";
@@ -335,7 +336,27 @@ function DatosEntidad({ orgId }: { orgId: number | string }) {
   );
 }
 
-function Equipo({ orgId, currentUserId }: { orgId: number | string; currentUserId: number }) {
+/**
+ * Equipo de la entidad. Con `business` (un negocio) no se añade desde un
+ * buscador de personas —el listado de personas está cerrado a los negocios
+ * y a su equipo se entra por invitación (`InvitarEquipo`)—, los roles
+ * llevan las etiquetas del negocio («Administrador», «Publicador», «Solo
+ * estadísticas») y la persona titular no se puede quitar (solo cambia por
+ * el traspaso). `inviteOnly` da lo mismo para el equipo de un ayuntamiento
+ * (`/paraguas/[slug]/equipo`): se entra por invitación con rol.
+ */
+export function Equipo({
+  orgId,
+  currentUserId,
+  business: isBusiness = false,
+  inviteOnly = false,
+}: {
+  orgId: number | string;
+  currentUserId: number;
+  business?: boolean;
+  inviteOnly?: boolean;
+}) {
+  const business = isBusiness || inviteOnly;
   const t = useTranslations();
   const members = useOrgMembers(orgId);
   const addMember = useAddOrgMember(orgId);
@@ -354,36 +375,38 @@ function Equipo({ orgId, currentUserId }: { orgId: number | string; currentUserI
 
   return (
     <Card title={t("entidad.configuracion.teamTitle")}>
-      <form onSubmit={handleSubmit} className="mb-4 flex flex-wrap items-end gap-3">
-        <PersonPicker
-          orgId={orgId}
-          id="equipo-user-id"
-          label={t("entidad.configuracion.userIdLabel")}
-          value={person}
-          onChange={setPerson}
-        />
-        <div>
-          <label htmlFor="equipo-role" className="mb-1 block text-sm font-medium text-text-form">
-            {t("entidad.configuracion.roleLabel")}
-          </label>
-          <select
-            id="equipo-role"
-            value={role}
-            onChange={(event) => setRole(event.target.value as OrgMembershipRole)}
-            className="rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
-          >
-            {ROLE_OPTIONS.map((value) => (
-              <option key={value} value={value}>
-                {enumLabel(ORG_ROLE_LABEL_KEYS, value, t)}
-              </option>
-            ))}
-          </select>
-        </div>
-        <Button type="submit" disabled={addMember.isPending || !person}>
-          {t("entidad.configuracion.addButton")}
-        </Button>
-      </form>
-      <RolesHelp />
+      {business ? null : (
+        <form onSubmit={handleSubmit} className="mb-4 flex flex-wrap items-end gap-3">
+          <PersonPicker
+            orgId={orgId}
+            id="equipo-user-id"
+            label={t("entidad.configuracion.userIdLabel")}
+            value={person}
+            onChange={setPerson}
+          />
+          <div>
+            <label htmlFor="equipo-role" className="mb-1 block text-sm font-medium text-text-form">
+              {t("entidad.configuracion.roleLabel")}
+            </label>
+            <select
+              id="equipo-role"
+              value={role}
+              onChange={(event) => setRole(event.target.value as OrgMembershipRole)}
+              className="rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
+            >
+              {ROLE_OPTIONS.map((value) => (
+                <option key={value} value={value}>
+                  {enumLabel(ORG_ROLE_LABEL_KEYS, value, t)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <Button type="submit" disabled={addMember.isPending || !person}>
+            {t("entidad.configuracion.addButton")}
+          </Button>
+        </form>
+      )}
+      {business ? null : <RolesHelp />}
       {addMember.isError ? (
         <p role="alert" className="mb-2 text-sm text-error">
           {errorKindText(addMember.error, ADD_ORG_MEMBER_ERROR_KEYS, t, "errors.addOrgMember.desconocido")}
@@ -420,18 +443,22 @@ function Equipo({ orgId, currentUserId }: { orgId: number | string; currentUserI
               {members.data.map((member) => (
                 <tr key={member.id} className="border-b border-border-light">
                   <td className="px-3 py-1.5 text-text-base">{member.public_name}</td>
-                  <td className="px-3 py-1.5 text-text-base">{enumLabel(ORG_ROLE_LABEL_KEYS, member.role, t)}</td>
                   <td className="px-3 py-1.5 text-text-base">
-                    <Button
-                      type="button"
-                      variant="danger"
-                      onClick={() => {
-                        removeMember.reset();
-                        setRemoving(member);
-                      }}
-                    >
-                      {t("entidad.configuracion.remove")}
-                    </Button>
+                    {enumLabel(business ? BUSINESS_ROLE_LABEL_KEYS : ORG_ROLE_LABEL_KEYS, member.role, t)}
+                  </td>
+                  <td className="px-3 py-1.5 text-text-base">
+                    {business && member.role === "titular" ? null : (
+                      <Button
+                        type="button"
+                        variant="danger"
+                        onClick={() => {
+                          removeMember.reset();
+                          setRemoving(member);
+                        }}
+                      >
+                        {t("entidad.configuracion.remove")}
+                      </Button>
+                    )}
                   </td>
                 </tr>
               ))}
@@ -774,6 +801,9 @@ export function ConfiguracionPanel({ orgId, role, currentUserId }: Configuracion
   return (
     <div className="flex flex-col gap-4">
       <DatosEntidad orgId={orgId} />
+      {/* `equipo` es solo titular en el backend (también el `PATCH` de la
+          ficha pública): el resto de roles no ve la tarjeta. */}
+      {role === "titular" ? <DirectorioEntidad orgId={orgId} /> : null}
       {role === "titular" ? <Equipo orgId={orgId} currentUserId={currentUserId} /> : null}
       <Referencias orgId={orgId} canSeeTeam={role === "titular" || role === "moderador"} />
       <Ambito orgId={orgId} />

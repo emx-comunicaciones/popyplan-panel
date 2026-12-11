@@ -10,6 +10,8 @@ export interface TableColumn<Row> {
    */
   header: ReactNode;
   render: (row: Row) => ReactNode;
+  /** Clases extra de la cabecera y de las celdas (ancho, alineación, `whitespace-nowrap`). */
+  className?: string;
 }
 
 export interface TableProps<Row> {
@@ -33,7 +35,7 @@ export function Table<Row>({ caption, columns, rows, getRowKey }: TableProps<Row
         <thead>
           <tr className="border-b border-border text-text-secondary">
             {columns.map((column) => (
-              <th key={column.key} scope="col" className="px-3 py-1.5 font-semibold">
+              <th key={column.key} scope="col" className={`px-3 py-1.5 font-semibold ${column.className ?? ""}`}>
                 {column.header}
               </th>
             ))}
@@ -43,7 +45,7 @@ export function Table<Row>({ caption, columns, rows, getRowKey }: TableProps<Row
           {rows.map((row) => (
             <tr key={getRowKey(row)} className="border-b border-border-light">
               {columns.map((column) => (
-                <td key={column.key} className="px-3 py-1.5 text-text-base">
+                <td key={column.key} className={`px-3 py-1.5 text-text-base ${column.className ?? ""}`}>
                   {column.render(row)}
                 </td>
               ))}

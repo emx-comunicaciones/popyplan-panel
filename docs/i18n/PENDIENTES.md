@@ -240,3 +240,28 @@ español, y no se toca en esta ronda):
 - `entidad.reporteDetalle.confirmIrreversible*` (confirmar una resolución
   irreversible de un reporte): eu/ca de borrador, pendientes de revisión
   nativa.
+
+## Negocios, tanda 2 (2026-12-09)
+
+- Claves nuevas escritas en `es`/`en` y traducidas a `eu`/`ca` de forma
+  asistida: `auth.register.*`, `auth.login.register*`, `pages.registro`,
+  `enums.businessRole.*`, `negocio.{transfer,trial,suspended,fiscal,cobros}.*`,
+  `negocio.alta.{trial*,chooseNow}`, `cuenta.suscripcion.status.trial*`,
+  `plataforma.{negocios,cobros}.*`, `menu.plataforma.{negocios,cobros}` y
+  `help.plataforma.{negocios,cobros}`. **Pendientes de revisión nativa.** Dudas:
+  los plurales de `eu` repiten «# egun» en `one` y `other` (el test exige la
+  misma palabra tras el numeral), y las etiquetas de rol «Argitaratzailea» /
+  «Publicador» conviene alinearlas con las de la app.
+
+## Ayuntamiento y plan destacado, tanda 2 (2026-12-09)
+
+- Claves nuevas escritas en `es`/`en` y traducidas a `eu`/`ca` de forma
+  asistida: `paraguas.{cifras,feed,perfil,equipo}.*`, `paraguas.inicio.agenda*`,
+  `paraguas.agenda.stats`, `menu.paraguas.{perfil,equipo}`,
+  `pages.paraguas.{perfil,equipo,cifras}`, `help.paraguas.{cifras,perfil,equipo}`,
+  `negocio.destacar.*`, `negocio.alta.{trialTitleDays,trialBodyDays,noTrial*}`,
+  `negocio.cobros.{kind.promotion,promotionFor}`, `negocio.stats.promotedViews*`,
+  `errors.promotion.*`, `errors.agendaFeed.*` y `errors.negocioStats.sinAccesoAgenda`.
+  **Pendientes de revisión nativa.** Texto legal por revisar con el propietario:
+  `negocio.destacar.consent` (copia la mención al desistimiento de 14 días del
+  consentimiento de la suscripción).

@@ -44,10 +44,15 @@ Tres áreas por rol, cada una bajo su propia ruta, más la web pública:
 - **`/cuenta/*`** — área personal de **cualquier** cuenta con sesión (también
   sin roles; `resolveArea` sigue dando `sin-acceso`, el layout `app/cuenta`
   solo exige sesión). `/cuenta/suscripcion[?plan=organizer|community_owner]`
-  (planes, estado, checkout y portal de Stripe vía `/api/memberships/`,
-  casilla de consentimiento obligatoria antes de «Suscribirme») y
-  `/cuenta/suscripcion/gracias` (sondea `/me/` cada 2 s hasta 30 s: solo el
-  webhook activa el acceso). El backend debe listar el origen del panel en
+  (planes, estado y pago con Redsys vía `/api/memberships/`: el checkout
+  devuelve `{redsys:{url,params},order}` y el panel envía un formulario POST
+  oculto al TPV —solo `https://`, `lib/memberships/redsys.ts`—; gestión en la
+  propia página: cancelar con confirmación, reanudar, bajar de plan por
+  `/change-plan/`, subir de plan y «Pagar ahora con otra tarjeta» (si
+  `last_charge_failed`) por un checkout nuevo; casilla de consentimiento
+  obligatoria antes de cualquier pago; sin portal) y
+  `/cuenta/suscripcion/gracias` (sondea `/me/` cada 2 s hasta 30 s, puede llegar con `?order=`: solo la
+  notificación de Redsys activa el acceso). El backend debe listar el origen del panel en
   `MEMBERSHIP_RETURN_ORIGINS`. `returnTo` admite `/cuenta`.
 - **`/`** — sin sesión, la landing pública (`components/landing/`); con
   sesión, repartidor de áreas; con sesión sin rol de panel,
@@ -279,6 +284,26 @@ entidades normales, `/elegir-entidad`.
   la fecha nueva (`periodIncluding`). El municipio lo deriva el backend
   de las coordenadas: el panel nunca manda código INE. Mensajes de
   validación copiados literalmente del `.po` del backend.
+- **Actividades informativas** (`registration_mode`: `signup`|`info`, y
+  `external_url` https, `docs/DIRECTORIO_Y_FAVORITOS.md` del backend): en
+  `ActividadForm` «Solo informativa» oculta el aforo y no lo manda (al
+  editar, el mismo `PATCH` lleva `capacity: null`); modo y enlace solo
+  viajan al editar si cambiaron; el 400 de pasar a informativa con gente
+  apuntada sale literal (`detailOf`). **La fila de `panel/.../events/` no
+  trae `registration_mode`**, así que la tabla no puede etiquetar
+  «Informativa»; lo hace `AttendanceView` con `useEvent` (el backend da 400
+  a `attendance/`, `checkin/` y `attendees/` de una informativa): sin
+  conocer el modo no monta nada que pida asistentes, y con 403/404 del
+  detalle sigue con la vista normal. Los tipos van a mano en
+  `lib/api/types.ts` (el esquema generado aún no los trae).
+- **Directorio del municipio** (Configuración, solo titular:
+  `components/entidad/DirectorioEntidad.tsx`): `listed_in_directory` +
+  ficha pública (`public_description|website|email|phone`) por el mismo
+  `PATCH /api/organizations/{id}/`. Encender pide `ConfirmDialog` (error del
+  backend dentro, cierre en `onSuccess`); apagar va directo. Las
+  administraciones nacen listadas y pueden apagarlo. El teléfono es el de la
+  entidad, nunca el de una persona; web solo https (`lib/net/httpsUrl.ts`).
+  Nunca personas, comunidades ni cifras: el texto de la tarjeta lo dice.
 - **Comunidades**: el código de invitación existe para `private` y
   `private_listed` (backend 75a8b85; `InviteCode.tsx::hasInviteCode`);
   no montes el hook con otra visibilidad (400). También sale en Familias
@@ -330,6 +355,55 @@ entidades normales, `/elegir-entidad`.
 - **Exportación**: `ExportPanel` con `group_by=year` **sustituye** al
   desglose del dashboard, nunca lo combina. `Content-Disposition` llega
   porque el backend declara `CORS_EXPOSE_HEADERS`.
+
+- **Negocios (tanda 2, `docs/NEGOCIOS.md` §5-§6 del backend)**: el área
+  `/entidad/[slug]` de un negocio usa `negocioMenuFor`. Roles del equipo:
+  solo `moderador` («Administrador»), `dinamizador` («Publicador») y
+  `analista` («Solo estadísticas») con `BUSINESS_ROLE_LABEL_KEYS`
+  (`lib/i18n/enumLabels.ts`); `referente`/`voluntario`/`titular` los rechaza
+  el backend (400). `Equipo` con `business` no usa el buscador de personas
+  (cerrado a negocios: 403) y no deja quitar a la persona titular. La
+  titularidad solo cambia por el traspaso
+  (`hooks/useBusinessTransfer.ts`, `TransferirTitularidad`: casilla +
+  diálogo con las consecuencias; el traspaso `team_role: 'titular'` no sale
+  en «Invitaciones pendientes»). Suscripción: `trial_ends_at` de
+  `/memberships/me/` da la cuenta atrás (`lib/memberships/trial.ts`; el
+  panel nunca fija los días de prueba, que son del backend); en prueba no se
+  gestiona nada pero se puede suscribir. Datos fiscales
+  (`PATCH businesses/mine`) y cobros con factura (`/memberships/charges/`,
+  lista plana; sin factura, «La factura estará disponible aquí»). Un negocio
+  `suspended` (`me.org_memberships[].business_review`: lo ve **todo el
+  equipo**; el motivo, `business_review_reason`, solo la persona titular por
+  `businesses/mine`, `useBusinessSuspensionReason`) enseña su aviso en vez
+  del de suscripción y no ofrece publicar. Plataforma: `/plataforma/negocios` (superadmin/moderator/
+  verifier, lista **paginada** de verdad (el esquema ya lo declara así); suspender
+  exige motivo) y `/plataforma/cobros` (solo superadmin, CSV + número y PDF
+  de factura). Registro público en `/registro` (`hooks/useRegistration.ts`):
+  la verificación del correo es un **código de 6 dígitos**, no un enlace.
+- **Ayuntamiento y plan destacado (tanda 2, `docs/NEGOCIOS.md` §6.8-§6.12)**:
+  `/paraguas/[slug]` suma «Cifras» (`actividades/cifras`, y resumen del mes en
+  Inicio: `AgendaResumen`), que **reutiliza** `NegocioStatsDashboard`/
+  `useNegocioStats` con `scope: "agenda"` (`actividades/stats/` tiene la misma
+  forma que `negocio/stats`; las visualizaciones de días destacados solo se
+  pintan para negocios), «Sincronización del calendario» en Importar agenda
+  (`feed/`; un 404 es «sin configurar», no error; un fallo del calendario
+  llega como 200 `status: error`, se lee en la última sincronización),
+  «Perfil público» (`perfil`, solo titular, solo viajan los campos que
+  cambiaron) y «Equipo» (`equipo`, solo titular: `InvitarEquipo` con
+  `variant="administracion"` y `Equipo inviteOnly`, mismos tres roles que un
+  negocio). «Destacar» (`negocio.destacar.*`, solo la persona titular de un
+  negocio **activo y aprobado**, calculado en la page desde la membresía):
+  acción por fila de `ActividadesTable` (`renderRowAction`) en planes futuros,
+  programados y abiertos; `DestacarDialog` pide consentimiento y paga por
+  Redsys con `submitRedsysForm`; el checkout vuelve a
+  `/entidad/<slug>/actividades?order=` (solo la notificación firmada de Redsys
+  activa, así que se sondea la lista hasta 10 veces). **El contrato no expone
+  el precio**: el panel no pone cifra (la muestra el TPV). Cada 409 tiene texto
+  propio (`errors.promotion.*`). Los cobros `kind: promotion` se distinguen en
+  «Cobros y facturas» y en `/plataforma/cobros`.
+- `npm run gen:types` resuelve `../popyplan/docs/schema.yaml` desde la raíz
+  del checkout principal; desde un worktree pasa la ruta del esquema a
+  `openapi-typescript` a mano.
 
 ## Deuda conocida (no son bugs)
 

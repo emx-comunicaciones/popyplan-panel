@@ -154,3 +154,21 @@ body {
   outline: 3px solid var(--color-primary-700);
   outline-offset: 2px;
 }
+
+/*
+ * Impresión del informe con IA: `AiReportDialog` añade `printing-ai-report`
+ * al `<body>` mientras imprime y deja visible solo su copia
+ * `#ai-report-print` (oculta en pantalla).
+ */
+#ai-report-print {
+  display: none;
+}
+@media print {
+  body.printing-ai-report > *:not(#ai-report-print) {
+    display: none !important;
+  }
+  body.printing-ai-report #ai-report-print {
+    display: block;
+    padding: 0;
+  }
+}

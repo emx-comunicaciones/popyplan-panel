@@ -25,6 +25,9 @@ import type {
   CrmAccountRelation,
   CrmAccountSummary,
   CrmAccountWrite,
+  CrmAiReport,
+  CrmAiReportRow,
+  CrmAiReportStatus,
   CrmActivity,
   CrmAttention,
   CrmCalendarItem,
@@ -40,6 +43,10 @@ import type {
   CrmExportResource,
   CrmFunnelRow,
   CrmImportRow,
+  CrmMailAssignInput,
+  CrmMailCreateAccountsResult,
+  CrmMailMessage,
+  CrmMailboxStatus,
   CrmMapPoint,
   CrmMe,
   CrmNote,
@@ -63,10 +70,21 @@ import type {
 } from "@/lib/api/crmTypes";
 import { detailOf } from "@/lib/api/drfError";
 import { CRM } from "@/lib/api/endpoints";
+import { MAILBOX_POLL_MS, shouldPollMailbox, type MailboxWatch } from "@/lib/crm/mailbox";
 import { filenameFromContentDisposition } from "@/lib/download/filenameFrom";
 import { triggerDownload } from "@/lib/download/triggerDownload";
 
-export type CrmErrorKind = "sin_acceso" | "invalido" | "duplicado" | "no_encontrado" | "desconocido";
+export type CrmErrorKind =
+  | "sin_acceso"
+  | "invalido"
+  | "duplicado"
+  | "no_encontrado"
+  | "ocupado"
+  | "demasiado_pronto"
+  | "ia_no_disponible"
+  | "limite_diario"
+  | "en_curso"
+  | "desconocido";
 
 export class CrmError extends Error {
   readonly kind: CrmErrorKind;
@@ -143,6 +161,9 @@ export function toQuery(params?: QueryParams): string {
 }
 
 export const CRM_KEY = ["crm"] as const;
+
+/** Pausa entre consultas de un informe con IA pendiente. */
+export const AI_REPORT_POLL_MS = 3000;
 
 export function useCrmQuery<T>(key: QueryKey, path: string | null, options: { enabled?: boolean } = {}) {
   return useQuery<T, CrmError>({
@@ -434,6 +455,128 @@ export const useMarkNotificationRead = () =>
   useCrmMutation<number, void>((id) => apiFetch(CRM.NOTIFICATION_READ(id), { method: "POST" }));
 export const useMarkAllNotificationsRead = () =>
   useCrmMutation<void, void>(() => apiFetch(CRM.NOTIFICATIONS_READ_ALL, { method: "POST" }));
+
+// ─── Buzón comercial ────────────────────────────────────────────────────────
+
+/**
+ * Las acciones del buzón usan 409 y 429 con otro sentido que el alta de
+ * cuentas: 409 = «ahora no» (sin conectar, pasada en marcha, correo ya
+ * tratado) y 429 = «demasiado pronto» (otra lectura manual hace <5 min).
+ * Se traducen aquí, antes de `toCrmError`, que leería el 409 como duplicado.
+ */
+function useMailboxAction<TVars, TResult>(fn: (vars: TVars) => Promise<TResult>) {
+  return useCrmMutation<TVars, TResult>(async (vars) => {
+    try {
+      return await fn(vars);
+    } catch (error) {
+      if (error instanceof ApiError && (error.status === 409 || error.status === 429)) {
+        const detail = detailOf(error) ?? undefined;
+        throw new CrmError(error.status === 409 ? "ocupado" : "demasiado_pronto", detail ?? "No se pudo hacer ahora.", {
+          detail,
+        });
+      }
+      throw error;
+    }
+  });
+}
+
+/**
+ * Informes con IA. El backend distingue por `code` (503 `ai_unavailable`,
+ * 429 `daily_limit`, 409 `in_progress`); se traducen antes de `toCrmError`,
+ * que leería el 409 como duplicado.
+ */
+const AI_REPORT_ERRORS: Record<number, { kind: CrmErrorKind; message: string }> = {
+  503: { kind: "ia_no_disponible", message: "El informe con IA no está disponible ahora." },
+  429: { kind: "limite_diario", message: "Se ha alcanzado el límite diario de informes con IA." },
+  409: { kind: "en_curso", message: "Ya hay un informe generándose." },
+};
+
+export const useCrmAiReports = (params?: QueryParams) =>
+  useCrmQuery<Paginated<CrmAiReportRow>>(["ai-reports", params ?? {}], `${CRM.AI_REPORTS}${toQuery(params)}`);
+
+/**
+ * Un informe con IA. Con `poll` se vuelve a pedir cada `pollMs` mientras
+ * siga pendiente; al terminar se refresca la lista de informes.
+ */
+export function useCrmAiReport(
+  id: number | null,
+  options: { poll?: boolean; pollMs?: number } = {},
+) {
+  const { poll = false, pollMs = AI_REPORT_POLL_MS } = options;
+  const queryClient = useQueryClient();
+  return useQuery<CrmAiReport, CrmError>({
+    queryKey: [...CRM_KEY, "ai-report", id],
+    queryFn: async () => {
+      try {
+        const report = await apiFetch<CrmAiReport>(CRM.AI_REPORT(id as number));
+        if (report.status !== "pending") {
+          void queryClient.invalidateQueries({ queryKey: [...CRM_KEY, "ai-reports"] });
+        }
+        return report;
+      } catch (error) {
+        throw toCrmError(error);
+      }
+    },
+    enabled: id !== null,
+    refetchInterval: (query) => (poll && query.state.data?.status === "pending" ? pollMs : false),
+  });
+}
+
+export const useCreateAiReport = () =>
+  useCrmMutation<QueryParams, { id: number; status: CrmAiReportStatus }>(async (params) => {
+    try {
+      // Mismos parámetros que `GET reports/`: en la query y repetidos en el cuerpo.
+      return await apiFetch(`${CRM.AI_REPORTS}${toQuery(params)}`, json("POST", params));
+    } catch (error) {
+      const mapped = error instanceof ApiError ? AI_REPORT_ERRORS[error.status] : undefined;
+      if (mapped) {
+        // Sin `detail`: el cuerpo es solo un `code` técnico, no un texto para pintar.
+        throw new CrmError(mapped.kind, mapped.message);
+      }
+      throw error;
+    }
+  });
+
+export const useDeleteAiReport = () =>
+  useCrmMutation<number, void>((id) => apiFetch(CRM.AI_REPORT(id), { method: "DELETE" }));
+
+/**
+ * Estado del buzón. Con `watch` (tras «Leer ahora») o con una pasada en
+ * marcha se vuelve a preguntar cada `pollMs` hasta que acabe.
+ */
+export function useCrmMailbox(
+  options: { enabled?: boolean; watch?: MailboxWatch | null; pollMs?: number } = {},
+) {
+  const { enabled = true, watch = null, pollMs = MAILBOX_POLL_MS } = options;
+  return useQuery<CrmMailboxStatus, CrmError>({
+    queryKey: [...CRM_KEY, "mailbox"],
+    queryFn: async () => {
+      try {
+        return await apiFetch<CrmMailboxStatus>(CRM.MAILBOX);
+      } catch (error) {
+        throw toCrmError(error);
+      }
+    },
+    enabled,
+    refetchInterval: (query) => (shouldPollMailbox(query.state.data, watch, Date.now()) ? pollMs : false),
+  });
+}
+
+/** El esquema dice array, pero el backend pagina (`docs/CRM.md`): tipo a mano. */
+export const useCrmMailMessages = (params?: QueryParams, options: { enabled?: boolean } = {}) =>
+  useCrmQuery<Paginated<CrmMailMessage>>(["mailbox-messages", params ?? {}],
+    `${CRM.MAILBOX_MESSAGES}${toQuery(params)}`, options);
+
+export const useMailboxSync = () =>
+  useMailboxAction<void, { queued: boolean }>(() => apiFetch(CRM.MAILBOX_SYNC, { method: "POST" }));
+export const useAssignMailMessage = () =>
+  useMailboxAction<{ id: number } & CrmMailAssignInput, CrmMailMessage>(({ id, ...data }) =>
+    apiFetch(CRM.MAILBOX_ASSIGN(id), json("POST", data)));
+export const useIgnoreMailMessage = () =>
+  useMailboxAction<number, CrmMailMessage>((id) => apiFetch(CRM.MAILBOX_IGNORE(id), { method: "POST" }));
+export const useCreateAccountsFromMail = () =>
+  useMailboxAction<number[], CrmMailCreateAccountsResult>((ids) =>
+    apiFetch(CRM.MAILBOX_CREATE_ACCOUNTS, json("POST", { ids })));
 
 // ─── Importación y exportación ──────────────────────────────────────────────
 

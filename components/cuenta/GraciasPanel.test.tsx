@@ -23,7 +23,7 @@ describe("GraciasPanel", () => {
   it("consulta /me/ cada 2 s hasta ver el acceso activo", async () => {
     apiFetchMock
       .mockResolvedValueOnce(NONE)
-      .mockResolvedValue({ ...NONE, plan: "organizer", status: "active", can_create_events: true });
+      .mockResolvedValue({ ...NONE, plan: "business", status: "active", can_create_events: true });
     render(<GraciasPanel />);
     expect(await screen.findByText("Confirmando tu pago…")).toBeInTheDocument();
 
@@ -31,7 +31,7 @@ describe("GraciasPanel", () => {
       await vi.advanceTimersByTimeAsync(2100);
     });
     expect(await screen.findByText("Tu suscripción está activa")).toBeInTheDocument();
-    expect(screen.getByText("Ya puedes crear actividades desde la app.")).toBeInTheDocument();
+    expect(screen.getByText("Tu negocio ya puede publicar actividades con su marca.")).toBeInTheDocument();
     const calls = apiFetchMock.mock.calls.length;
     await act(async () => {
       await vi.advanceTimersByTimeAsync(6000);
@@ -40,9 +40,9 @@ describe("GraciasPanel", () => {
   });
 
   it("comunidad: menciona ser propietario de comunidades", async () => {
-    apiFetchMock.mockResolvedValue({ ...NONE, plan: "community_owner", status: "trialing", can_own_community: true });
+    apiFetchMock.mockResolvedValue({ ...NONE, plan: "business_plus", status: "trialing", can_own_community: true });
     render(<GraciasPanel />);
-    expect(await screen.findByText(/ser propietario de comunidades desde la app/)).toBeInTheDocument();
+    expect(await screen.findByText(/crear comunidades con su marca/)).toBeInTheDocument();
   });
 
   it("si no se activa en 30 s, dice que se está confirmando", async () => {

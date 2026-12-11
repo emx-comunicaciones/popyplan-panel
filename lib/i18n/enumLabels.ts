@@ -15,6 +15,19 @@ export const ORG_ROLE_LABEL_KEYS: Record<string, string> = {
   voluntario: "enums.orgRole.voluntario",
 };
 
+/**
+ * Roles de un **negocio** (`NEGOCIOS.md` §6.3): solo `moderador`
+ * («Administrador»), `dinamizador` («Publicador») y `analista` («Solo
+ * estadísticas») además de la persona titular. Mismo valor del contrato
+ * que en una entidad, otra etiqueta. Los demás caen a las de entidad.
+ */
+export const BUSINESS_ROLE_LABEL_KEYS: Record<string, string> = {
+  ...ORG_ROLE_LABEL_KEYS,
+  moderador: "enums.businessRole.moderador",
+  dinamizador: "enums.businessRole.dinamizador",
+  analista: "enums.businessRole.analista",
+};
+
 export const COMMUNITY_ROLE_LABEL_KEYS: Record<string, string> = {
   owner: "enums.communityRole.owner",
   moderator: "enums.communityRole.moderator",

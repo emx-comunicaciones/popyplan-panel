@@ -25,7 +25,10 @@ export interface NuevaEntidadDialogProps {
   onClose: () => void;
 }
 
-const ORG_TYPE_LABEL_KEYS: Record<OrgTypeEnum, string> = {
+// Los negocios se dan de alta solos en `/negocio/alta`, nunca desde plataforma.
+type PlatformOrgType = Exclude<OrgTypeEnum, "negocio">;
+
+const ORG_TYPE_LABEL_KEYS: Record<PlatformOrgType, string> = {
   asociacion: "plataforma.entidades.orgTypeAsociacion",
   ong: "plataforma.entidades.orgTypeOng",
   administracion: "plataforma.entidades.orgTypeAdministracion",
@@ -47,7 +50,7 @@ export function NuevaEntidadDialog({ onClose }: NuevaEntidadDialogProps) {
   // El slug se saca del nombre mientras nadie lo toque a mano (informe del
   // propietario, 2026-09-30: el botón quedaba gris sin decir que faltaba).
   const [slugEdited, setSlugEdited] = useState(false);
-  const [orgType, setOrgType] = useState<OrgTypeEnum>("asociacion");
+  const [orgType, setOrgType] = useState<PlatformOrgType>("asociacion");
   const [cif, setCif] = useState("");
   const [parent, setParent] = useState<PickerOption | null>(null);
   const [description, setDescription] = useState("");
@@ -153,10 +156,10 @@ export function NuevaEntidadDialog({ onClose }: NuevaEntidadDialogProps) {
           <select
             id="nueva-entidad-tipo"
             value={orgType}
-            onChange={(event) => setOrgType(event.target.value as OrgTypeEnum)}
+            onChange={(event) => setOrgType(event.target.value as PlatformOrgType)}
             className="rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
           >
-            {(Object.keys(ORG_TYPE_LABEL_KEYS) as OrgTypeEnum[]).map((value) => (
+            {(Object.keys(ORG_TYPE_LABEL_KEYS) as PlatformOrgType[]).map((value) => (
               <option key={value} value={value}>
                 {t(ORG_TYPE_LABEL_KEYS[value])}
               </option>
