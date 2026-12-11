@@ -3,9 +3,10 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { ActividadesTable } from "@/components/entidad/ActividadesTable";
+import { NegocioActividades } from "@/components/negocio/NegocioActividades";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { isEntidadPanelRole } from "@/lib/auth/area";
-import { entidadMenuFor } from "@/lib/auth/entidadMenu";
+import { isNegocioMembership, sectionsForMembership } from "@/lib/auth/negocioMenu";
 import { getServerSession } from "@/lib/auth/session";
 
 /**
@@ -23,10 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function EntidadActividadesPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  /** `?order=`: así vuelve el banco tras pagar un plan destacado (solo negocios). */
+  searchParams?: Promise<{ order?: string | string[] }>;
 }) {
   const { slug } = await params;
+  const order = (await searchParams)?.order;
   const session = await getServerSession();
   if (!session) {
     redirect("/login");
@@ -39,11 +44,30 @@ export default async function EntidadActividadesPage({
     redirect("/");
   }
 
-  const menu = entidadMenuFor(membership.role);
+  const menu = sectionsForMembership(membership);
   const t = await getTranslations();
   if (!menu.includes("actividades")) {
     return (
       <EmptyState title={t("common.noAccess")} description={t("entidad.actividades.noAccessDescription")} />
+    );
+  }
+
+  if (isNegocioMembership(membership)) {
+    const isOwner = membership.role === "titular";
+    return (
+      <div className="flex flex-col gap-4">
+        <h1 className="text-xl font-semibold text-text-base">{t("entidad.actividades.heading")}</h1>
+        <NegocioActividades
+          orgId={membership.organization_id}
+          slug={slug}
+          canManage={ENTITY_EVENT_MANAGE_ROLES.has(membership.role)}
+          plan={membership.business_plan}
+          suspended={membership.business_review === "suspended"}
+          canPromote={isOwner && membership.business_active !== false && membership.business_review === "approved"}
+          awaitingApproval={isOwner && membership.business_review === "pending"}
+          returnedOrder={typeof order === "string" && order !== "" ? order : null}
+        />
+      </div>
     );
   }
 

@@ -12,7 +12,7 @@ describe("robots", () => {
     const rule = Array.isArray(rules) ? rules[0] : rules;
 
     expect(rule.userAgent).toBe("*");
-    expect(rule.allow).toEqual(["/", "/accesibilidad"]);
+    expect(rule.allow).toEqual(["/", "/registro", "/accesibilidad"]);
     expect(rule.disallow).toEqual([
       "/entidad",
       "/paraguas",

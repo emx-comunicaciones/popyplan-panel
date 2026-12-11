@@ -3,7 +3,9 @@ import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 
 import { EntityHomeDashboard } from "@/components/entidad/EntityHomeDashboard";
+import { NegocioStatsDashboard } from "@/components/negocio/NegocioStatsDashboard";
 import { isEntidadPanelRole } from "@/lib/auth/area";
+import { isNegocioMembership } from "@/lib/auth/negocioMenu";
 import { getServerSession } from "@/lib/auth/session";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,6 +29,21 @@ export default async function EntidadInicioPage({
   );
   if (!membership) {
     redirect("/");
+  }
+
+  // Un negocio no tiene guardia, reportes ni programas: su inicio son sus
+  // estadísticas (`exportar_informes`: titular, moderador y analista).
+  if (isNegocioMembership(membership)) {
+    const tNegocio = await getTranslations("negocio.stats");
+    return (
+      <div className="flex flex-col gap-4">
+        <h1 className="text-xl font-semibold text-text-base">{tNegocio("heading")}</h1>
+        <NegocioStatsDashboard
+          orgId={membership.organization_id}
+          canExport={["titular", "moderador", "analista"].includes(membership.role)}
+        />
+      </div>
+    );
   }
 
   const t = await getTranslations("entidad.inicio");

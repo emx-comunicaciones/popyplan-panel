@@ -7,6 +7,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { LinkButton } from "@/components/ui/LinkButton";
 import { ApiError } from "@/lib/api/client";
 import type { MembershipMe, MembershipPlan, MembershipPlanCode } from "@/lib/api/types";
 import {
@@ -17,7 +18,8 @@ import {
   useResumeSubscription,
   useStartCheckout,
 } from "@/hooks/useMemberships";
-import { FALLBACK_PLANS, formatPlanPrice, hasActiveSubscription } from "@/lib/memberships/plans";
+import { FALLBACK_PLANS, TERMS_URL, formatPlanPrice, hasActiveSubscription } from "@/lib/memberships/plans";
+import { isTrialing, trialDaysLeft } from "@/lib/memberships/trial";
 import { submitRedsysForm } from "@/lib/memberships/redsys";
 
 function bodyCode(error: unknown): string | undefined {
@@ -27,8 +29,6 @@ function bodyCode(error: unknown): string | undefined {
   }
   return undefined;
 }
-
-const TERMS_URL = "https://popyplan.com/terms";
 
 type Notice =
   | "alreadySubscribed"
@@ -41,11 +41,13 @@ type Notice =
   | "samePlan"
   | "upgradeRequiresPayment"
   | "exempt"
+  | "businessRequired"
   | null;
 
 const CONFLICT_NOTICES: Record<string, Notice> = {
   already_subscribed: "alreadySubscribed",
   exempt: "exempt",
+  business_required: "businessRequired",
   no_subscription: "noSubscription",
   already_canceled: "alreadyCanceled",
   not_canceled: "notCanceled",
@@ -101,6 +103,9 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
   const plans: MembershipPlan[] = plansQuery.data && plansQuery.data.length > 0 ? plansQuery.data : FALLBACK_PLANS;
   const me = meQuery.data;
   const subscribed = hasActiveSubscription(me);
+  // Durante el mes de prueba no hay nada que cancelar ni cambiar (no hay
+  // tarjeta): se puede elegir tarifa y pagar (`checkout/` se admite).
+  const trialing = isTrialing(me);
   const busy =
     checkout.isPending || cancel.isPending || resume.isPending || changePlan.isPending || redirecting;
 
@@ -147,7 +152,7 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
 
   function doDowngrade() {
     setNotice(null);
-    changePlan.mutate("organizer", { onError: (error) => handleError(error, "actionError") });
+    changePlan.mutate("business", { onError: (error) => handleError(error, "actionError") });
   }
 
   if (meQuery.isPending) {
@@ -167,8 +172,12 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
   }
 
   const exempt = me?.exempt === true || notice === "exempt";
-  const showManage = !exempt && subscribed && !!me;
+  const showManage = !exempt && subscribed && !trialing && !!me;
   const noticeIsError = notice !== null && notice !== "alreadySubscribed";
+  // Sin negocio no hay nada que cobrar: las personas usan Popyplan gratis y
+  // la tarifa es del negocio (`business: null`; un backend antiguo que no
+  // manda el campo deja `undefined` y no entra aquí).
+  const needsBusiness = !exempt && (me?.business === null || notice === "businessRequired");
 
   return (
     <div className="flex flex-col gap-4">
@@ -178,15 +187,26 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
         </Card>
       ) : null}
 
-      {me && !exempt ? <StatusCard me={me} subscribed={subscribed} locale={locale} /> : null}
+      {me && !exempt && !needsBusiness ? <StatusCard me={me} subscribed={subscribed} locale={locale} /> : null}
 
-      {notice && notice !== "exempt" ? (
+      {notice && notice !== "exempt" && notice !== "businessRequired" ? (
         <p role={noticeIsError ? "alert" : "status"} className={`text-[15px] ${noticeIsError ? "text-error" : "text-text-base"}`}>
           {t(`notices.${notice}`)}
         </p>
       ) : null}
 
-      {showManage && me ? (
+      {needsBusiness ? (
+        <Card title={t("business.requiredTitle")}>
+          <div className="flex flex-col gap-3">
+            <p className="text-[15px] text-text-base">{t("business.requiredDescription")}</p>
+            <LinkButton href="/negocio/alta" className="w-full sm:w-auto sm:self-start">
+              {t("business.registerCta")}
+            </LinkButton>
+          </div>
+        </Card>
+      ) : null}
+
+      {showManage && !needsBusiness && me ? (
         <ManageCard
           me={me}
           locale={locale}
@@ -208,7 +228,7 @@ export function SubscriptionPanel({ initialPlan }: { initialPlan: MembershipPlan
         />
       ) : null}
 
-      {!exempt && !subscribed ? (
+      {!exempt && !needsBusiness && (!subscribed || trialing) ? (
         <section aria-labelledby="plans-heading" className="flex flex-col gap-3">
           <h2 id="plans-heading" className="text-base font-semibold text-text-base">
             {t("plans.heading")}
@@ -281,10 +301,10 @@ function ManageCard(props: ManageCardProps) {
   const date = formatDate(me.current_period_end, locale) ?? "";
   const plan = me.plan === "none" ? null : me.plan;
   const failed = me.last_charge_failed === true;
-  const canUpgrade = plan === "organizer";
-  const canDowngrade = plan === "community_owner" && !me.pending_plan;
+  const canUpgrade = plan === "business";
+  const canDowngrade = plan === "business_plus" && !me.pending_plan;
   const needsConsent = failed || canUpgrade;
-  const upgradeWorking = props.paying && props.payingPlan === "community_owner";
+  const upgradeWorking = props.paying && props.payingPlan === "business_plus";
   const payNowWorking = props.paying && props.payingPlan === plan;
 
   return (
@@ -308,7 +328,7 @@ function ManageCard(props: ManageCardProps) {
             <Button
               variant="secondary"
               className="w-full sm:w-auto sm:self-start"
-              onClick={() => props.onPay("community_owner")}
+              onClick={() => props.onPay("business_plus")}
               disabled={busy || !accepted}
             >
               {upgradeWorking ? t("plans.redirecting") : t("manage.upgrade.button")}
@@ -326,7 +346,7 @@ function ManageCard(props: ManageCardProps) {
           </div>
         ) : null}
 
-        {plan === "community_owner" && me.pending_plan ? (
+        {plan === "business_plus" && me.pending_plan ? (
           <p role="status" className="text-[15px] text-text-base">
             {t("manage.pending", { date, plan: t(`plans.${me.pending_plan}.name`) })}
           </p>
@@ -364,9 +384,13 @@ function ManageCard(props: ManageCardProps) {
 
 function StatusCard({ me, subscribed, locale }: { me: MembershipMe; subscribed: boolean; locale: string }) {
   const t = useTranslations("cuenta.suscripcion");
+  const businessLine = me.business ? (
+    <p className="text-[15px] font-semibold text-text-base">{t("status.business", { name: me.business.name })}</p>
+  ) : null;
   if (!subscribed) {
     return (
       <Card title={t("status.title")}>
+        {businessLine}
         {me.last_charge_failed ? (
           <p role="alert" className="text-[15px] text-error">
             {t("status.chargeFailed")}
@@ -379,10 +403,27 @@ function StatusCard({ me, subscribed, locale }: { me: MembershipMe; subscribed: 
       </Card>
     );
   }
+  if (isTrialing(me)) {
+    const days = trialDaysLeft(me.trial_ends_at) ?? 0;
+    const trialDate = formatDate(me.trial_ends_at, locale) ?? "";
+    const trialPlan = me.plan === "none" ? null : t(`plans.${me.plan}.name`);
+    return (
+      <Card title={t("status.title")}>
+        {businessLine}
+        <p className="text-[15px] font-semibold text-text-base">{t("status.trialTitle")}</p>
+        <p role="status" className="mt-1 text-[15px] text-text-base">
+          {days === 0 ? t("status.trialLastDay", { date: trialDate }) : t("status.trialRemaining", { count: days, date: trialDate })}
+        </p>
+        {trialPlan ? <p className="mt-1 text-[15px] text-text-base">{t("status.trialPlan", { plan: trialPlan })}</p> : null}
+        <p className="mt-1 text-[15px] text-text-secondary">{t("status.trialChoose")}</p>
+      </Card>
+    );
+  }
   const date = formatDate(me.current_period_end, locale);
   const plan = me.plan === "none" ? null : t(`plans.${me.plan}.name`);
   return (
     <Card title={t("status.title")}>
+      {businessLine}
       <p className="text-[15px] font-semibold text-text-base">{t("status.currentPlan", { plan: plan ?? "" })}</p>
       {me.last_charge_failed ? (
         <p role="alert" className="mt-1 text-[15px] text-error">

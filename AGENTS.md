@@ -344,6 +344,55 @@ entidades normales, `/elegir-entidad`.
   desglose del dashboard, nunca lo combina. `Content-Disposition` llega
   porque el backend declara `CORS_EXPOSE_HEADERS`.
 
+- **Negocios (tanda 2, `docs/NEGOCIOS.md` §5-§6 del backend)**: el área
+  `/entidad/[slug]` de un negocio usa `negocioMenuFor`. Roles del equipo:
+  solo `moderador` («Administrador»), `dinamizador` («Publicador») y
+  `analista` («Solo estadísticas») con `BUSINESS_ROLE_LABEL_KEYS`
+  (`lib/i18n/enumLabels.ts`); `referente`/`voluntario`/`titular` los rechaza
+  el backend (400). `Equipo` con `business` no usa el buscador de personas
+  (cerrado a negocios: 403) y no deja quitar a la persona titular. La
+  titularidad solo cambia por el traspaso
+  (`hooks/useBusinessTransfer.ts`, `TransferirTitularidad`: casilla +
+  diálogo con las consecuencias; el traspaso `team_role: 'titular'` no sale
+  en «Invitaciones pendientes»). Suscripción: `trial_ends_at` de
+  `/memberships/me/` da la cuenta atrás (`lib/memberships/trial.ts`; el
+  panel nunca fija los días de prueba, que son del backend); en prueba no se
+  gestiona nada pero se puede suscribir. Datos fiscales
+  (`PATCH businesses/mine`) y cobros con factura (`/memberships/charges/`,
+  lista plana; sin factura, «La factura estará disponible aquí»). Un negocio
+  `suspended` (`me.org_memberships[].business_review`: lo ve **todo el
+  equipo**; el motivo, `business_review_reason`, solo la persona titular por
+  `businesses/mine`, `useBusinessSuspensionReason`) enseña su aviso en vez
+  del de suscripción y no ofrece publicar. Plataforma: `/plataforma/negocios` (superadmin/moderator/
+  verifier, lista **paginada** de verdad (el esquema ya lo declara así); suspender
+  exige motivo) y `/plataforma/cobros` (solo superadmin, CSV + número y PDF
+  de factura). Registro público en `/registro` (`hooks/useRegistration.ts`):
+  la verificación del correo es un **código de 6 dígitos**, no un enlace.
+- **Ayuntamiento y plan destacado (tanda 2, `docs/NEGOCIOS.md` §6.8-§6.12)**:
+  `/paraguas/[slug]` suma «Cifras» (`actividades/cifras`, y resumen del mes en
+  Inicio: `AgendaResumen`), que **reutiliza** `NegocioStatsDashboard`/
+  `useNegocioStats` con `scope: "agenda"` (`actividades/stats/` tiene la misma
+  forma que `negocio/stats`; las visualizaciones de días destacados solo se
+  pintan para negocios), «Sincronización del calendario» en Importar agenda
+  (`feed/`; un 404 es «sin configurar», no error; un fallo del calendario
+  llega como 200 `status: error`, se lee en la última sincronización),
+  «Perfil público» (`perfil`, solo titular, solo viajan los campos que
+  cambiaron) y «Equipo» (`equipo`, solo titular: `InvitarEquipo` con
+  `variant="administracion"` y `Equipo inviteOnly`, mismos tres roles que un
+  negocio). «Destacar» (`negocio.destacar.*`, solo la persona titular de un
+  negocio **activo y aprobado**, calculado en la page desde la membresía):
+  acción por fila de `ActividadesTable` (`renderRowAction`) en planes futuros,
+  programados y abiertos; `DestacarDialog` pide consentimiento y paga por
+  Redsys con `submitRedsysForm`; el checkout vuelve a
+  `/entidad/<slug>/actividades?order=` (solo la notificación firmada de Redsys
+  activa, así que se sondea la lista hasta 10 veces). **El contrato no expone
+  el precio**: el panel no pone cifra (la muestra el TPV). Cada 409 tiene texto
+  propio (`errors.promotion.*`). Los cobros `kind: promotion` se distinguen en
+  «Cobros y facturas» y en `/plataforma/cobros`.
+- `npm run gen:types` resuelve `../popyplan/docs/schema.yaml` desde la raíz
+  del checkout principal; desde un worktree pasa la ruta del esquema a
+  `openapi-typescript` a mano.
+
 ## Deuda conocida (no son bugs)
 
 - Refresco sin caché compartida entre runtimes/instancias (ver sesión);

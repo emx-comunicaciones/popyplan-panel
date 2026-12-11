@@ -28,17 +28,28 @@ describe("plataformaMenuFor", () => {
       "auditoria",
       "metricas",
       "suscripciones",
+      "negocios",
+      "cobros",
       "nomencladores",
       "busca-del-tesoro",
     ]);
   });
 
-  it("verifier ve inicio, entidades y verificaciones", () => {
-    expect(plataformaMenuFor("verifier")).toEqual(["inicio", "entidades", "verificaciones"]);
+  it("verifier ve inicio, entidades, verificaciones y la revisión de negocios", () => {
+    expect(plataformaMenuFor("verifier")).toEqual(["inicio", "entidades", "verificaciones", "negocios"]);
   });
 
-  it("moderator ve inicio, reportes, ayuda y métricas", () => {
-    expect(plataformaMenuFor("moderator")).toEqual(["inicio", "reportes", "ayuda", "metricas"]);
+  it("moderator ve inicio, reportes, ayuda, métricas y la revisión de negocios", () => {
+    expect(plataformaMenuFor("moderator")).toEqual(["inicio", "reportes", "ayuda", "metricas", "negocios"]);
+  });
+
+  it("Cobros (datos fiscales y facturas) es solo del superadmin; Negocios, no del soporte ni de ventas", () => {
+    for (const role of ["verifier", "moderator", "support", "sales_lead", "sales"]) {
+      expect(plataformaMenuFor(role)).not.toContain("cobros");
+    }
+    expect(plataformaMenuFor("superadmin")).toContain("cobros");
+    expect(plataformaMenuFor("support")).not.toContain("negocios");
+    expect(plataformaMenuFor("sales")).not.toContain("negocios");
   });
 
   it("support ve lo mismo que moderator más Suscripciones (lectura de facturación, W4)", () => {

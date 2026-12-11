@@ -8,14 +8,17 @@
  */
 import { useMutation, useQuery, useQueryClient, type UseQueryResult } from "@tanstack/react-query";
 
-import { apiFetch } from "@/lib/api/client";
+import { apiFetch, fetchWithAuth } from "@/lib/api/client";
 import { MEMBERSHIPS } from "@/lib/api/endpoints";
 import type {
+  MembershipCharge,
   MembershipCheckoutResponse,
   MembershipMe,
   MembershipPlan,
   MembershipPlanCode,
 } from "@/lib/api/types";
+import { filenameFromContentDisposition } from "@/lib/download/filenameFrom";
+import { triggerDownload } from "@/lib/download/triggerDownload";
 import { checkoutReturnUrls } from "@/lib/memberships/plans";
 
 const ME_KEY = ["memberships", "me"] as const;
@@ -69,4 +72,30 @@ export function useResumeSubscription() {
 
 export function useChangePlan() {
   return useMeAction<MembershipPlanCode>(MEMBERSHIPS.CHANGE_PLAN, (plan) => ({ plan }));
+}
+
+/** Mis cobros pagados (`GET /api/memberships/charges/`, lista plana), con su factura si ya existe. */
+export function useMyCharges(): UseQueryResult<MembershipCharge[]> {
+  return useQuery({
+    queryKey: ["memberships", "charges"],
+    queryFn: () => apiFetch<MembershipCharge[]>(MEMBERSHIPS.CHARGES),
+  });
+}
+
+/**
+ * Descarga el PDF de la factura de un cobro mío. La petición va por
+ * `fetchWithAuth` (la respuesta es un PDF adjunto, no JSON); un 404 (sin
+ * factura, o no es mío) llega como `ApiError`.
+ */
+export async function downloadChargeInvoice(chargeId: number, fallbackName: string): Promise<void> {
+  const response = await fetchWithAuth(MEMBERSHIPS.CHARGE_INVOICE(chargeId));
+  const blob = await response.blob();
+  triggerDownload(blob, filenameFromContentDisposition(response.headers.get("Content-Disposition"), fallbackName));
+}
+
+export function useDownloadChargeInvoice() {
+  return useMutation({
+    mutationFn: ({ chargeId, fallbackName }: { chargeId: number; fallbackName: string }) =>
+      downloadChargeInvoice(chargeId, fallbackName),
+  });
 }

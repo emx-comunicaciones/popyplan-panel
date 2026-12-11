@@ -34,6 +34,7 @@ import {
   useCreateEvent,
   useUpdateEvent,
   type EventMutationErrorKind,
+  type EventScope,
 } from "@/hooks/useEventMutations";
 import { useSearchPlaces } from "@/hooks/usePlaces";
 import type { EventAudience, EventDetail, EventLevel, RegistrationMode } from "@/lib/api/types";
@@ -62,7 +63,19 @@ export interface ActividadFormProps {
    */
   onDone: (startsAt?: string) => void;
   onPendingChange?: (pending: boolean) => void;
+  /**
+   * `agenda`: agenda municipal de una administración (siempre abierta a
+   * cualquiera, sin comunidad ni «solo la entidad»). Por defecto `entidad`.
+   */
+  scope?: EventScope;
+  /**
+   * Espacios que se ofrecen al crear (por defecto los tres). Un negocio sin
+   * el plan «con comunidades» no ofrece `community`, y nunca `organization`.
+   */
+  audiences?: readonly EventAudience[];
 }
+
+const ALL_AUDIENCES: readonly EventAudience[] = ["anyone", "community", "organization"];
 
 const EVENT_ERROR_KEYS: Record<EventErrorKind, string> = {
   sin_acceso: "errors.event.sinAcceso",
@@ -70,7 +83,14 @@ const EVENT_ERROR_KEYS: Record<EventErrorKind, string> = {
 };
 
 /** Carga el detalle a editar (si hace falta) antes de montar el formulario real. */
-export function ActividadForm({ orgId, editing, onDone, onPendingChange }: ActividadFormProps) {
+export function ActividadForm({
+  orgId,
+  editing,
+  onDone,
+  onPendingChange,
+  scope = "entidad",
+  audiences = ALL_AUDIENCES,
+}: ActividadFormProps) {
   const t = useTranslations();
   const eventQuery = useEvent(editing !== "new" ? editing : "", editing !== "new");
 
@@ -82,6 +102,8 @@ export function ActividadForm({ orgId, editing, onDone, onPendingChange }: Activ
         editing="new"
         onDone={onDone}
         onPendingChange={onPendingChange}
+        scope={scope}
+        audiences={audiences}
       />
     );
   }
@@ -105,6 +127,8 @@ export function ActividadForm({ orgId, editing, onDone, onPendingChange }: Activ
       editing={eventQuery.data}
       onDone={onDone}
       onPendingChange={onPendingChange}
+      scope={scope}
+      audiences={audiences}
     />
   );
 }
@@ -114,6 +138,8 @@ interface ActividadFormFieldsProps {
   editing: "new" | EventDetail;
   onDone: (startsAt?: string) => void;
   onPendingChange?: (pending: boolean) => void;
+  scope: EventScope;
+  audiences: readonly EventAudience[];
 }
 
 const CREATE_EVENT_ERROR_KEYS: Record<EventMutationErrorKind, string> = {
@@ -153,11 +179,21 @@ function initialSelectedPlace(editing: "new" | EventDetail): SelectedPlace | nul
   };
 }
 
-function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: ActividadFormFieldsProps) {
+function ActividadFormFields({
+  orgId,
+  editing,
+  onDone,
+  onPendingChange,
+  scope,
+  audiences,
+}: ActividadFormFieldsProps) {
   const t = useTranslations();
-  const createEvent = useCreateEvent(orgId);
-  const updateEvent = useUpdateEvent(orgId);
-  const communities = useEntityCommunities(orgId);
+  const createEvent = useCreateEvent(orgId, scope);
+  const updateEvent = useUpdateEvent(orgId, scope);
+  // Solo si se puede elegir una comunidad: en la agenda municipal o en un
+  // negocio sin ese plan no hay nada que pedir.
+  const communities = useEntityCommunities(orgId, scope === "entidad" && audiences.includes("community"));
+  const showAudience = scope === "entidad" && audiences.length > 1;
 
   const isEditing = editing !== "new";
   const originalStartsAtIso = isEditing ? editing.starts_at : undefined;
@@ -170,7 +206,7 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
   const [endsAtLocal, setEndsAtLocal] = useState(
     isEditing && editing.ends_at ? isoToLocalInput(editing.ends_at) : "",
   );
-  const [audience, setAudience] = useState<EventAudience>(isEditing ? editing.audience : "anyone");
+  const [audience, setAudience] = useState<EventAudience>(isEditing ? editing.audience : (audiences[0] ?? "anyone"));
   const [community, setCommunity] = useState(
     isEditing && editing.community ? editing.community.id : "",
   );
@@ -468,7 +504,7 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
         </p>
       ) : null}
 
-      {isEditing ? (
+      {isEditing && scope === "agenda" ? null : isEditing ? (
         <div className="text-sm text-text-secondary">
           <p>
             {t("entidad.actividadForm.audienceLabel")}: {t(AUDIENCE_KEYS[editing.audience])}
@@ -480,7 +516,7 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
           ) : null}
           <p className="text-xs">{t("entidad.actividadForm.audienceLockedHint")}</p>
         </div>
-      ) : (
+      ) : !showAudience ? null : (
         <>
           <div>
             <label htmlFor="actividad-audience" className="mb-1 block text-sm font-medium text-text-form">
@@ -492,9 +528,11 @@ function ActividadFormFields({ orgId, editing, onDone, onPendingChange }: Activi
               onChange={(event) => setAudience(event.target.value as EventAudience)}
               className="w-full rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
             >
-              <option value="anyone">{t(AUDIENCE_KEYS.anyone)}</option>
-              <option value="community">{t(AUDIENCE_KEYS.community)}</option>
-              <option value="organization">{t(AUDIENCE_KEYS.organization)}</option>
+              {audiences.map((value) => (
+                <option key={value} value={value}>
+                  {t(AUDIENCE_KEYS[value])}
+                </option>
+              ))}
             </select>
           </div>
 
