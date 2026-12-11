@@ -30,6 +30,12 @@ export interface SearchPickerProps {
   errorText?: string;
   /** Caracteres mínimos para que `options` tenga sentido (por defecto 0). */
   minChars?: number;
+  /**
+   * Para filas de filtros: el control mide 36px como un `<select>` vecino y
+   * el aviso de «mínimo de caracteres» no se pinta debajo (descolocaría la
+   * fila) sino que queda como descripción accesible del campo.
+   */
+  compact?: boolean;
 }
 
 export function SearchPicker({
@@ -44,10 +50,13 @@ export function SearchPicker({
   error = false,
   errorText,
   minChars = 0,
+  compact = false,
 }: SearchPickerProps) {
   const t = useTranslations("common.picker");
   const tooShort = query.trim().length < minChars;
   const labelClass = "mb-1 block text-sm font-medium text-text-form";
+  const height = compact ? "h-9" : "";
+  const hintId = `${id}-hint`;
 
   if (value) {
     return (
@@ -56,8 +65,12 @@ export function SearchPicker({
           {label}
         </span>
         <div className="flex items-center gap-2 text-sm" aria-labelledby={`${id}-label`} role="group">
-          <span className="rounded-md border border-border bg-border-light px-3 py-1.5">{value.label}</span>
-          <Button type="button" variant="secondary" onClick={() => onChange(null)}>
+          <span
+            className={`inline-flex min-w-0 items-center truncate rounded-md border border-border bg-border-light px-3 py-1.5 ${height}`}
+          >
+            {value.label}
+          </span>
+          <Button type="button" variant="secondary" className={height} onClick={() => onChange(null)}>
             {t("change")}
           </Button>
         </div>
@@ -77,10 +90,13 @@ export function SearchPicker({
         onChange={(event) => onQueryChange(event.target.value)}
         placeholder={t("placeholder")}
         autoComplete="off"
-        className="w-full rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700"
+        aria-describedby={compact && tooShort ? hintId : undefined}
+        className={`w-full rounded-md border border-border px-3 py-1.5 text-sm focus-visible:outline-primary-700 ${height}`}
       />
       {tooShort ? (
-        <p className="mt-1 text-xs text-text-secondary">{t("minChars", { count: minChars })}</p>
+        <p id={hintId} className={compact ? "sr-only" : "mt-1 text-xs text-text-secondary"}>
+          {t("minChars", { count: minChars })}
+        </p>
       ) : error ? (
         <p role="alert" className="mt-1 text-xs text-error">
           {errorText ?? t("error")}

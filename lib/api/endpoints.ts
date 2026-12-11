@@ -832,6 +832,10 @@ export const CRM = {
   /** `GET` plano. */
   FUNNEL: "/api/crm/funnel/",
   REPORTS: "/api/crm/reports/",
+  /** Informes de dirección redactados con IA: `GET` paginado, `POST` encola (202). */
+  AI_REPORTS: "/api/crm/reports/ai/",
+  /** `GET` (con `content` y `error`) y `DELETE`. */
+  AI_REPORT: (id: number | string) => `/api/crm/reports/ai/${id}/`,
   /** `GET` plano: actividad por comercial. */
   TEAM: "/api/crm/team/",
   /** `GET` plano. */
@@ -843,6 +847,14 @@ export const CRM = {
   MAP: "/api/crm/map/",
   SEARCH: "/api/crm/search/",
   NOTIFICATIONS: "/api/crm/notifications/",
+  /** Buzón comercial: `GET` estado de la última pasada, `POST sync/` la lanza (202/409/429). */
+  MAILBOX: "/api/crm/mailbox/",
+  MAILBOX_SYNC: "/api/crm/mailbox/sync/",
+  /** `GET` paginado (el esquema dice array; ver `CrmMailMessagesPage`). */
+  MAILBOX_MESSAGES: "/api/crm/mailbox/messages/",
+  MAILBOX_ASSIGN: (id: number | string) => `/api/crm/mailbox/messages/${id}/assign/`,
+  MAILBOX_IGNORE: (id: number | string) => `/api/crm/mailbox/messages/${id}/ignore/`,
+  MAILBOX_CREATE_ACCOUNTS: "/api/crm/mailbox/messages/create-accounts/",
   NOTIFICATION_READ: (id: number | string) => `/api/crm/notifications/${id}/read/`,
   NOTIFICATIONS_READ_ALL: "/api/crm/notifications/read-all/",
   IMPORT_PREVIEW: "/api/crm/import/preview/",

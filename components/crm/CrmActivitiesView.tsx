@@ -184,7 +184,13 @@ export function CrmActivitiesView({ isManager }: CrmActivitiesViewProps) {
             rows={rows}
             columns={[
               { key: "when", header: t("crm.activities.columns.when"), render: (a) => formatDateTime(a.occurred_at) },
-              { key: "kind", header: t("crm.activities.columns.kind"), render: (a) => crmLabel(CRM_ACTIVITY_KIND_LABELS, a.kind, t) },
+              { key: "kind", header: t("crm.activities.columns.kind"), render: (a) => (
+                  <>
+                    {crmLabel(CRM_ACTIVITY_KIND_LABELS, a.kind, t)}
+                    {a.source === "mailbox" ? <Badge tone="info" className="ml-1">{t("crm.mailbox.fromMailbox")}</Badge> : null}
+                  </>
+                ),
+              },
               {
                 key: "account",
                 header: t("crm.activities.columns.account"),

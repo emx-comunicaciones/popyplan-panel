@@ -6,9 +6,10 @@
  * ficheros viajan siempre por la API con permiso, nunca por su URL.
  */
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
+import { ActionMenu } from "@/components/ui/ActionMenu";
 import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -22,9 +23,9 @@ import { formatDate } from "@/lib/crm/format";
 import { CRM_DOCUMENT_CATEGORIES, CRM_DOCUMENT_CATEGORY_LABELS, crmLabel } from "@/lib/crm/labels";
 import { crmAccountHref, crmOpportunityHref } from "@/lib/crm/nav";
 
-import { CrmAccountPicker, crmLabelClass } from "./common";
+import { CrmAccountPicker, crmInputClass, crmLabelClass } from "./common";
 import { NewVersionDialog, UploadDocumentDialog, VersionsDialog } from "./work/DocumentDialogs";
-import { CRM_PAGE_SIZE, Pager, crmFilterInputClass, useCrmErrorText } from "./work/shared";
+import { CRM_PAGE_SIZE, Pager, useCrmErrorText } from "./work/shared";
 
 export interface CrmDocumentsViewProps {
   isManager: boolean;
@@ -32,6 +33,32 @@ export interface CrmDocumentsViewProps {
 }
 
 const latestOf = (doc: CrmDocument) => doc.latest as unknown as CrmDocumentVersion | null;
+
+/** Botón cuadrado de icono (32px, el mínimo del panel) con nombre accesible y `title`. */
+function IconButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={onClick}
+      className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-white text-text-form transition-colors hover:bg-border-light"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 16 16"
+        className="size-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {children}
+      </svg>
+    </button>
+  );
+}
 
 export function CrmDocumentsView(props: CrmDocumentsViewProps) {
   void props;
@@ -78,7 +105,7 @@ export function CrmDocumentsView(props: CrmDocumentsViewProps) {
         </Button>
       </div>
 
-      <div className="flex flex-wrap items-end gap-2 rounded-lg border border-border bg-border-light p-2">
+      <div className="grid items-start gap-3 rounded-lg border border-border bg-border-light p-3 sm:grid-cols-[13rem_16rem_minmax(12rem,20rem)]">
         <div>
           <label htmlFor="crm-doc-f-category" className={crmLabelClass}>
             {t("crm.documents.filters.category")}
@@ -90,7 +117,7 @@ export function CrmDocumentsView(props: CrmDocumentsViewProps) {
               setCategory(e.target.value);
               setPage(1);
             }}
-            className={crmFilterInputClass}
+            className={`${crmInputClass} h-9`}
           >
             <option value="">{t("crm.documents.filters.allCategories")}</option>
             {CRM_DOCUMENT_CATEGORIES.map((c) => (
@@ -100,18 +127,17 @@ export function CrmDocumentsView(props: CrmDocumentsViewProps) {
             ))}
           </select>
         </div>
-        <div className="min-w-48">
-          <CrmAccountPicker
-            id="crm-doc-f-account"
-            label={t("crm.documents.filters.account")}
-            value={account}
-            onChange={(value) => {
-              setAccount(value);
-              setPage(1);
-            }}
-          />
-        </div>
-        <div className="min-w-40 flex-1">
+        <CrmAccountPicker
+          id="crm-doc-f-account"
+          label={t("crm.documents.filters.account")}
+          value={account}
+          compact
+          onChange={(value) => {
+            setAccount(value);
+            setPage(1);
+          }}
+        />
+        <div>
           <label htmlFor="crm-doc-f-q" className={crmLabelClass}>
             {t("crm.documents.filters.search")}
           </label>
@@ -123,7 +149,7 @@ export function CrmDocumentsView(props: CrmDocumentsViewProps) {
               setQ(e.target.value);
               setPage(1);
             }}
-            className="w-full rounded-md border border-border bg-white px-2 py-1.5 text-sm"
+            className={`${crmInputClass} h-9`}
           />
         </div>
       </div>
@@ -149,10 +175,28 @@ export function CrmDocumentsView(props: CrmDocumentsViewProps) {
             getRowKey={(d) => String(d.id)}
             rows={rows}
             columns={[
-              { key: "name", header: t("crm.documents.columns.name"), render: (d) => <span className="font-medium">{d.name}</span> },
+              {
+                key: "name",
+                header: t("crm.documents.columns.name"),
+                className: "min-w-40",
+                render: (d) => {
+                  const latest = latestOf(d);
+                  return (
+                    <span className="font-medium">
+                      {d.name}
+                      {latest ? (
+                        <span className="ml-1.5 whitespace-nowrap rounded bg-border-light px-1.5 py-0.5 text-xs font-normal text-text-secondary">
+                          {t("crm.documents.version", { n: latest.version })}
+                        </span>
+                      ) : null}
+                    </span>
+                  );
+                },
+              },
               {
                 key: "category",
                 header: t("crm.documents.columns.category"),
+                className: "whitespace-nowrap",
                 render: (d) => crmLabel(CRM_DOCUMENT_CATEGORY_LABELS, d.category, t),
               },
               {
@@ -180,61 +224,59 @@ export function CrmDocumentsView(props: CrmDocumentsViewProps) {
                   ),
               },
               {
-                key: "version",
-                header: t("crm.documents.columns.version"),
-                render: (d) => {
-                  const latest = latestOf(d);
-                  return latest ? t("crm.documents.version", { n: latest.version }) : t("crm.common.none");
-                },
-              },
-              {
                 key: "date",
                 header: t("crm.documents.columns.date"),
-                render: (d) => formatDate(latestOf(d)?.created_at ?? d.created_at),
+                className: "whitespace-nowrap",
+                render: (d) => (
+                  <span className="inline-flex items-center gap-1.5">
+                    {formatDate(latestOf(d)?.created_at ?? d.created_at)}
+                    <span className="rounded-full border border-border px-1.5 py-0.5 text-xs text-text-secondary">
+                      {d.received ? t("crm.documents.received") : t("crm.documents.sent")}
+                    </span>
+                  </span>
+                ),
               },
               {
                 key: "by",
                 header: t("crm.documents.columns.uploadedBy"),
+                className: "whitespace-nowrap",
                 render: (d) => latestOf(d)?.uploaded_by_name || d.created_by_name || t("crm.common.none"),
-              },
-              {
-                key: "direction",
-                header: t("crm.documents.columns.direction"),
-                render: (d) => (d.received ? t("crm.documents.received") : t("crm.documents.sent")),
               },
               {
                 key: "actions",
                 header: <span className="sr-only">{t("common.actions")}</span>,
+                className: "w-px whitespace-nowrap text-right",
                 render: (d) => {
                   const latest = latestOf(d);
                   return (
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex items-center justify-end gap-1">
                       {latest ? (
                         <>
-                          <Button type="button" variant="secondary" onClick={() => open(d.id, latest.id, true)}>
-                            {t("crm.documents.view")}
-                          </Button>
-                          <Button type="button" variant="secondary" onClick={() => open(d.id, latest.id, false)}>
-                            {t("crm.documents.download")}
-                          </Button>
+                          <IconButton label={t("crm.documents.view")} onClick={() => open(d.id, latest.id, true)}>
+                            <path d="M1.5 8s2.3-4.5 6.5-4.5S14.5 8 14.5 8 12.2 12.5 8 12.5 1.5 8 1.5 8Z" />
+                            <circle cx="8" cy="8" r="2" />
+                          </IconButton>
+                          <IconButton label={t("crm.documents.download")} onClick={() => open(d.id, latest.id, false)}>
+                            <path d="M8 2v8m0 0L5 7m3 3 3-3M3 13h10" />
+                          </IconButton>
                         </>
                       ) : null}
-                      <Button type="button" variant="secondary" onClick={() => setVersioning(d)}>
-                        {t("crm.documents.addVersion")}
-                      </Button>
-                      <Button type="button" variant="secondary" onClick={() => setHistory(d)}>
-                        {t("crm.documents.history")}
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="secondary"
-                        onClick={() => {
-                          remove.reset();
-                          setDeleting(d);
-                        }}
-                      >
-                        {t("crm.documents.delete")}
-                      </Button>
+                      <ActionMenu
+                        label={t("crm.documents.more")}
+                        items={[
+                          { key: "version", label: t("crm.documents.addVersion"), onSelect: () => setVersioning(d) },
+                          { key: "history", label: t("crm.documents.history"), onSelect: () => setHistory(d) },
+                          {
+                            key: "delete",
+                            label: t("crm.documents.delete"),
+                            destructive: true,
+                            onSelect: () => {
+                              remove.reset();
+                              setDeleting(d);
+                            },
+                          },
+                        ]}
+                      />
                     </div>
                   );
                 },

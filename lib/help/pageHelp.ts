@@ -97,6 +97,7 @@ export const PAGE_HELP: readonly PageHelpEntry[] = [
   { route: "/plataforma/comercial/oportunidades", key: "plataforma.comercialOportunidades" },
   { route: "/plataforma/comercial/oportunidades/[id]", key: "plataforma.comercialOportunidadFicha" },
   { route: "/plataforma/comercial/documentos", key: "plataforma.comercialDocumentos" },
+  { route: "/plataforma/comercial/buzon", key: "plataforma.comercialBuzon" },
   { route: "/plataforma/comercial/informes", key: "plataforma.comercialInformes" },
   { route: "/plataforma/comercial/atencion", key: "plataforma.comercialAtencion" },
   { route: "/plataforma/comercial/configuracion", key: "plataforma.comercialConfiguracion" },

@@ -1,5 +1,5 @@
 /**
- * Lo común de las 15 pantallas del CRM comercial (cada una tiene además su
+ * Lo común de las 16 pantallas del CRM comercial (cada una tiene además su
  * propio `page.test.tsx` con su comportamiento): título, sesión, quién entra.
  */
 import type React from "react";
@@ -25,6 +25,7 @@ import * as Mapa from "./mapa/page";
 import * as Oportunidades from "./oportunidades/page";
 import * as OportunidadFicha from "./oportunidades/[id]/page";
 import * as Documentos from "./documentos/page";
+import * as Buzon from "./buzon/page";
 import * as Informes from "./informes/page";
 import * as Atencion from "./atencion/page";
 import * as Configuracion from "./configuracion/page";
@@ -47,6 +48,7 @@ const PAGES: [string, PageModule, string][] = [
   ["oportunidades", Oportunidades as unknown as PageModule, "Oportunidades"],
   ["ficha de oportunidad", OportunidadFicha as unknown as PageModule, "Oportunidad"],
   ["documentos", Documentos as unknown as PageModule, "Documentos"],
+  ["buzón", Buzon as unknown as PageModule, "Buzón"],
   ["informes", Informes as unknown as PageModule, "Informes"],
   ["necesitan atención", Atencion as unknown as PageModule, "Necesitan atención"],
   ["configuración", Configuracion as unknown as PageModule, "Configuración"],

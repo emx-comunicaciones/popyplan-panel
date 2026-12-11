@@ -464,6 +464,9 @@
       },
       "cobros": {
         "title": "Payments"
+      },
+      "comercialBuzon": {
+        "title": "Mailbox"
       }
     },
     "negocio": {
@@ -1824,7 +1827,12 @@
       "invalido": "Check the data: something is not valid.",
       "duplicado": "Something similar already exists.",
       "noEncontrado": "It does not exist or it is not one of yours.",
-      "desconocido": "It could not be completed. Try again."
+      "desconocido": "It could not be completed. Try again.",
+      "ocupado": "Not possible right now: the mailbox is not connected, a read is already running or the email was already handled.",
+      "demasiadoPronto": "A manual read was started a moment ago. Wait a few minutes before asking for another.",
+      "iaNoDisponible": "AI reports are not available right now. Try again later.",
+      "limiteDiario": "The daily limit of AI reports has been reached. Try again tomorrow.",
+      "enCurso": "A report is already being generated. Wait for it to finish."
     },
     "negocioStats": {
       "periodoInvalido": "The chosen period is not valid.",
@@ -3212,6 +3220,26 @@
           "plataforma.suscripciones"
         ],
         "audience": "Superadmin only."
+      },
+      "comercialBuzon": {
+        "title": "Mailbox",
+        "summary": "The emails of info@popyplan.com, summarised and added to the history of the right entity.",
+        "details": "Once a day the sales mailbox is read and each email is matched to its entity by contact, thread or domain. Only a summary of the email is kept, never the full text. Whatever cannot be matched stays in “Unassigned” so that sales management can assign it, ignore it or create the entity. An email that asks for a reply creates a task.",
+        "actions": [
+          "See the status of the last read and start another",
+          "Assign an email to an entity or ignore it",
+          "Create entities from sent emails"
+        ],
+        "tips": [
+          "Two manual reads must be 5 minutes apart.",
+          "Salespeople only see the emails of their own entities."
+        ],
+        "audience": "The whole sales team can look; only sales management and administration can act.",
+        "related": [
+          "plataforma.comercial",
+          "plataforma.comercialEntidades",
+          "plataforma.comercialTareas"
+        ]
       }
     },
     "negocio": {
@@ -5010,7 +5038,8 @@
       "oportunidades": "Opportunities",
       "documentos": "Documents",
       "informes": "Reports",
-      "configuracion": "Settings"
+      "configuracion": "Settings",
+      "buzon": "Mailbox"
     },
     "shell": {
       "noAccess": "The sales CRM is only for sales management, the sales team and platform administration.",
@@ -5455,7 +5484,8 @@
         "conversion": "Conversion from previous stage",
         "averageDays": "Average days in stage",
         "days": "{count, plural, one {# day} other {# days}}"
-      }
+      },
+      "mailboxNotice": "{count, plural, one {# unassigned email in the mailbox} other {# unassigned emails in the mailbox}}"
     },
     "reports": {
       "error": "Not available: the report could not be loaded. Try again.",
@@ -5513,6 +5543,55 @@
         "caption": "Lost opportunities by reason",
         "reason": "Reason",
         "count": "Opportunities"
+      },
+      "ai": {
+        "heading": "AI report",
+        "note": "Claude writes a management report with the figures on this screen for the chosen period and filters.",
+        "create": "Create AI report",
+        "generating": "Generating report…",
+        "timeout": "This is taking longer than usual. You can keep working: the report will appear under “Previous reports” when it finishes.",
+        "failed": "The report could not be generated. Try again.",
+        "previous": "Previous reports",
+        "empty": "There are no AI reports yet.",
+        "loading": "Loading reports…",
+        "listError": "Previous reports could not be loaded.",
+        "caption": "Previous AI reports",
+        "untitled": "AI report",
+        "period": "{from} – {to}",
+        "open": "Open",
+        "delete": "Delete",
+        "openNamed": "Open {name}",
+        "deleteNamed": "Delete {name}",
+        "deleteTitle": "Delete report",
+        "deleteBody": "“{name}” will be deleted. This cannot be undone.",
+        "deleteConfirm": "Delete report",
+        "columns": {
+          "date": "Created",
+          "period": "Period",
+          "author": "Author",
+          "status": "Status",
+          "actions": "Actions"
+        },
+        "status": {
+          "pending": "Generating",
+          "done": "Ready",
+          "error": "Failed"
+        },
+        "pager": {
+          "previous": "Previous",
+          "next": "Next",
+          "summary": "Page {page} of {pages} · {count, plural, one {# report} other {# reports}}"
+        },
+        "viewer": {
+          "loading": "Loading report…",
+          "by": "Created by {author} on {date}",
+          "copy": "Copy",
+          "copied": "Copied",
+          "copyError": "Could not copy.",
+          "download": "Download (.md)",
+          "print": "Print",
+          "pending": "This report is still being generated."
+        }
       }
     },
     "map": {
@@ -5770,10 +5849,8 @@
         "category": "Category",
         "account": "Organisation",
         "opportunity": "Opportunity",
-        "version": "Version",
         "date": "Date",
-        "uploadedBy": "Uploaded by",
-        "direction": "Received or sent"
+        "uploadedBy": "Uploaded by"
       },
       "version": "v{n}",
       "received": "Received",
@@ -5813,7 +5890,8 @@
         "note": "Older versions are never deleted; the most recent one is what is shown and downloaded by default.",
         "meta": "{date} · {by} · {size} KB",
         "download": "Download version {n}"
-      }
+      },
+      "more": "More actions"
     },
     "accounts": {
       "title": "Accounts",
@@ -6179,7 +6257,8 @@
           "result": "result",
           "occurred_at": "date",
           "duration_minutes": "duration"
-        }
+        },
+        "fromMailbox": "From the mailbox"
       },
       "contacts": {
         "empty": "This account has no contacts yet.",
@@ -6310,6 +6389,123 @@
         "next": "Next",
         "page": "Page {page} of {pages}"
       }
+    },
+    "mailbox": {
+      "loading": "Loading…",
+      "loadError": "Unavailable: the mailbox status could not be loaded. Try again.",
+      "notConfigured": {
+        "title": "The mailbox is not connected",
+        "description": "The emails of info@popyplan.com are not being read yet. The technical team connects it; once it is ready, the emails will appear here and summarised in each entity's history."
+      },
+      "status": {
+        "heading": "Mailbox status",
+        "never": "The mailbox has not been read yet.",
+        "running": "Reading the mailbox right now…",
+        "last": "Last read: {date} ({trigger}).",
+        "trigger": {
+          "schedule": "automatic",
+          "manual": "manual"
+        },
+        "result": {
+          "ok": "Result: successful.",
+          "error": "Result: with an error. What had already been read is kept.",
+          "running": "Result: in progress."
+        }
+      },
+      "counters": {
+        "heading": "What happened in that read",
+        "fetched": "Emails checked",
+        "new": "New emails",
+        "known": "Already known",
+        "matched": "Matched to an entity",
+        "unmatched": "Unassigned",
+        "bounces": "Bounces",
+        "auto_replies": "Automatic replies",
+        "ai_summaries": "AI summaries",
+        "fallback_summaries": "Basic summaries",
+        "tasks": "Tasks created"
+      },
+      "syncNow": "Read now",
+      "syncing": "Reading…",
+      "syncQueued": "Read started. This screen will update by itself.",
+      "tabs": {
+        "label": "Email status",
+        "unmatched": "Unassigned",
+        "unmatchedCount": "Unassigned ({count})",
+        "matched": "Being followed",
+        "ignored": "Ignored"
+      },
+      "direction": {
+        "label": "Show",
+        "all": "Received and sent",
+        "in": "Received",
+        "out": "Sent"
+      },
+      "list": {
+        "caption": "Mailbox emails",
+        "loadError": "Unavailable: the emails could not be loaded. Try again.",
+        "empty": {
+          "unmatched": "There are no unassigned emails.",
+          "matched": "There are no emails being followed yet.",
+          "ignored": "There are no ignored emails."
+        }
+      },
+      "message": {
+        "from": "From {name}",
+        "to": "To {name}",
+        "noSubject": "(no subject)",
+        "noSummary": "No summary yet.",
+        "needsReply": "Needs a reply",
+        "contact": "Contact: {name}",
+        "select": "Select the email “{subject}”",
+        "assignFor": "Assign to an entity: {subject}",
+        "ignoreFor": "Ignore: {subject}"
+      },
+      "category": {
+        "reply": "Reply",
+        "auto_reply": "Automatic reply",
+        "bounce": "Bounce",
+        "outgoing": "Sent",
+        "other": "Other"
+      },
+      "actions": {
+        "assign": "Assign to an entity",
+        "ignore": "Ignore",
+        "createAccounts": "Create entities from sent emails ({count})",
+        "selectHint": "Tick sent emails to create their entities."
+      },
+      "assign": {
+        "title": "Assign the email to an entity",
+        "account": "Entity",
+        "rememberIn": "Remember this sender as a contact",
+        "rememberOut": "Remember the recipient as a contact",
+        "submit": "Assign",
+        "pending": "Assigning…"
+      },
+      "ignore": {
+        "title": "Ignore this email",
+        "description": "It leaves “Unassigned” and its summary will not be kept. It cannot be undone from the panel.",
+        "confirm": "Ignore"
+      },
+      "createAccounts": {
+        "title": "Create entities from sent emails",
+        "description": "{count, plural, one {A town council entity will be created for the recipient of the selected email.} other {A town council entity will be created for each recipient of the # selected emails.}} They will carry the “Review name” tag and existing ones are not duplicated.",
+        "confirm": "Create entities"
+      },
+      "result": {
+        "created": "{count, plural, one {# entity was created.} other {# entities were created.}}",
+        "processed": "{count, plural, one {# email was handled.} other {# emails were handled.}}",
+        "skipped": "{count, plural, one {# email was skipped:} other {# emails were skipped:}}",
+        "skippedItem": "{subject}: {reason}",
+        "dismiss": "Close notice"
+      },
+      "pagination": {
+        "label": "Pagination",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page} of {pages}"
+      },
+      "fromMailbox": "From the mailbox"
     }
   },
   "cuenta": {

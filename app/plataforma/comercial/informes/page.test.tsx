@@ -134,4 +134,25 @@ describe("Informes del CRM", () => {
     await userEvent.click(screen.getByRole("button", { name: "Exportar entidades (CSV)" }));
     expect(await screen.findByText("No se pudo exportar. Inténtalo de nuevo.")).toBeInTheDocument();
   });
+
+  it("el bloque «Informe con IA» solo lo ve superadmin y el resto ni lo pide", async () => {
+    for (const role of ["sales_lead", "sales"]) {
+      apiFetchMock.mockClear();
+      const view = await renderPage(role);
+      await view.findByText("Resumen de actividad");
+      expect(screen.queryByRole("button", { name: "Crear informe con IA" })).not.toBeInTheDocument();
+      expect(requestedPaths(apiFetchMock).filter((path) => path.includes("/reports/ai/"))).toHaveLength(0);
+      view.unmount();
+    }
+    apiFetchMock.mockClear();
+    await renderPage("superadmin");
+    expect(await screen.findByRole("button", { name: "Crear informe con IA" })).toBeInTheDocument();
+    expect(requestedPaths(apiFetchMock).some((path) => path.includes("/reports/ai/"))).toBe(true);
+  });
+
+  it("«Filtros» es el título de la tarjeta, dentro y encima de la rejilla", async () => {
+    await renderPage();
+    const group = await screen.findByRole("group", { name: "Filtros" });
+    expect(group.querySelector("legend")).toHaveClass("float-left", "w-full");
+  });
 });

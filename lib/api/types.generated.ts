@@ -2895,6 +2895,120 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/crm/mailbox/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET /api/crm/mailbox/`: estado del buzón y de la última pasada. */
+        get: operations["crm_mailbox_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/crm/mailbox/messages/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET /api/crm/mailbox/messages/?status=&account=&direction=`, paginado. */
+        get: operations["crm_mailbox_messages_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/crm/mailbox/messages/{id}/assign/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description `POST /api/crm/mailbox/messages/{id}/assign/`: empareja el correo con una
+         *     cuenta, lo resume y crea la actividad (`remember`: guarda el correo de la
+         *     otra parte como contacto de la cuenta).
+         */
+        post: operations["crm_mailbox_messages_assign_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/crm/mailbox/messages/{id}/ignore/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description `POST /api/crm/mailbox/messages/{id}/ignore/`: lo saca de la cola de sin asignar. */
+        post: operations["crm_mailbox_messages_ignore_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/crm/mailbox/messages/create-accounts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description `POST /api/crm/mailbox/messages/create-accounts/ {ids}`: para enviados sin
+         *     asignar, crea una cuenta de ayuntamiento por destinatario (sin duplicar las
+         *     existentes) y procesa esos correos.
+         */
+        post: operations["crm_mailbox_messages_create_accounts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/crm/mailbox/sync/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * @description `POST /api/crm/mailbox/sync/`: lanza una pasada ahora (solo dirección y
+         *     administración). Como mucho una cada 5 minutos (429) y una a la vez (409);
+         *     sin contraseña configurada, 409.
+         */
+        post: operations["crm_mailbox_sync_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/crm/map/": {
         parameters: {
             query?: never;
@@ -3157,6 +3271,46 @@ export interface paths {
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/crm/reports/ai/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET /api/crm/reports/ai/`: los informes con IA (solo `superadmin`). */
+        get: operations["crm_reports_ai_list"];
+        put?: never;
+        /**
+         * @description `POST /api/crm/reports/ai/`: encola un informe general con IA del periodo y
+         *     los filtros indicados (los mismos que `GET /api/crm/reports/`, en la query o en
+         *     el cuerpo JSON). Solo `superadmin`.
+         */
+        post: operations["crm_reports_ai_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/crm/reports/ai/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description `GET /api/crm/reports/ai/{id}/`: el informe con su contenido en Markdown. */
+        get: operations["crm_reports_ai_retrieve"];
+        put?: never;
+        post?: never;
+        /** @description `DELETE /api/crm/reports/ai/{id}/`: borra el informe (solo `superadmin`). */
+        delete: operations["crm_reports_ai_destroy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -11647,6 +11801,9 @@ export interface components {
             /** Comentarios internos */
             internal_comments?: string;
             readonly has_follow_up: boolean;
+            /** @description `mailbox` si la creó la lectura del buzón; si no, `manual`. */
+            readonly source: string;
+            readonly mail_message: number | null;
             /** Format: date-time */
             readonly created_at: string;
             /** Format: date-time */
@@ -11714,6 +11871,76 @@ export interface components {
          * @enum {string}
          */
         CrmActivityResultEnum: "very_positive" | "positive" | "neutral" | "negative" | "very_negative" | "pending" | "none";
+        CrmAiReport: {
+            readonly id: number;
+            /** Estado */
+            readonly status: components["schemas"]["CrmAiReportStatusEnum"];
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly finished_at: string | null;
+            /**
+             * Inicio del periodo
+             * Format: date
+             */
+            readonly period_from: string;
+            /**
+             * Fin del periodo
+             * Format: date
+             */
+            readonly period_to: string;
+            readonly filters: unknown;
+            readonly created_by_name: string;
+            /** Título */
+            readonly title: string;
+        };
+        CrmAiReportCreated: {
+            id: number;
+            status: components["schemas"]["CrmAiReportStatusEnum"];
+        };
+        CrmAiReportDetail: {
+            readonly id: number;
+            /** Estado */
+            readonly status: components["schemas"]["CrmAiReportStatusEnum"];
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly finished_at: string | null;
+            /**
+             * Inicio del periodo
+             * Format: date
+             */
+            readonly period_from: string;
+            /**
+             * Fin del periodo
+             * Format: date
+             */
+            readonly period_to: string;
+            readonly filters: unknown;
+            readonly created_by_name: string;
+            /** Título */
+            readonly title: string;
+            readonly content: string;
+            readonly error: string;
+        };
+        CrmAiReportError: {
+            code: components["schemas"]["CrmAiReportErrorCodeEnum"];
+            detail: string;
+        };
+        /**
+         * @description * `ai_unavailable` - ai_unavailable
+         *     * `daily_limit` - daily_limit
+         *     * `in_progress` - in_progress
+         * @enum {string}
+         */
+        CrmAiReportErrorCodeEnum: "ai_unavailable" | "daily_limit" | "in_progress";
+        /**
+         * @description * `pending` - Pendiente
+         *     * `done` - Hecho
+         *     * `error` - Fallida
+         * @enum {string}
+         */
+        CrmAiReportStatusEnum: "pending" | "done" | "error";
         CrmCatalogItem: {
             readonly id: number;
             /** Tipo */
@@ -12084,6 +12311,112 @@ export interface components {
          * @enum {string}
          */
         CrmLostReasonEnum: "price" | "no_budget" | "no_interest" | "competitor" | "not_priority" | "technical" | "procurement" | "postponed" | "no_response" | "people_changed" | "other";
+        CrmMailAssignRequest: {
+            account: number;
+            contact?: number | null;
+            /** @default false */
+            remember: boolean;
+        };
+        /**
+         * @description * `reply` - Respuesta
+         *     * `auto_reply` - Respuesta automática
+         *     * `bounce` - Rebote
+         *     * `outgoing` - Correo enviado
+         *     * `other` - Otro
+         * @enum {string}
+         */
+        CrmMailCategoryEnum: "reply" | "auto_reply" | "bounce" | "outgoing" | "other";
+        CrmMailCreateAccountsRequest: {
+            ids: number[];
+        };
+        CrmMailCreateAccountsResult: {
+            created: number[];
+            processed: number;
+            skipped: {
+                [key: string]: unknown;
+            }[];
+        };
+        /**
+         * @description * `in` - Recibido
+         *     * `out` - Enviada
+         * @enum {string}
+         */
+        CrmMailDirectionEnum: "in" | "out";
+        CrmMailMessage: {
+            readonly id: number;
+            /** Sentido */
+            readonly direction: components["schemas"]["CrmMailDirectionEnum"];
+            /** Carpeta */
+            readonly folder: string;
+            /** De */
+            readonly from_email: string;
+            /** Para */
+            readonly to_emails: string;
+            /** Asunto */
+            readonly subject: string;
+            /**
+             * Fecha
+             * Format: date-time
+             */
+            readonly sent_at: string;
+            readonly account: number | null;
+            /** @default  */
+            readonly account_name: string;
+            readonly contact: number | null;
+            readonly contact_name: string;
+            readonly activity: number | null;
+            /** Resumen */
+            readonly summary: string;
+            /** Categoría */
+            readonly category: components["schemas"]["CrmMailCategoryEnum"];
+            /** Necesita respuesta */
+            readonly needs_reply: boolean;
+            /** Estado */
+            readonly status: components["schemas"]["CrmMailStatusEnum"];
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        /**
+         * @description * `matched` - Emparejado
+         *     * `unmatched` - Sin asignar
+         *     * `ignored` - Ignored
+         * @enum {string}
+         */
+        CrmMailStatusEnum: "matched" | "unmatched" | "ignored";
+        /** @description Contadores de la última pasada (`{}` si aún no hubo ninguna). */
+        CrmMailboxCounters: {
+            fetched?: number;
+            new?: number;
+            known?: number;
+            matched?: number;
+            unmatched?: number;
+            bounces?: number;
+            auto_replies?: number;
+            ai_summaries?: number;
+            fallback_summaries?: number;
+            tasks?: number;
+        };
+        /**
+         * @description * `running` - En curso
+         *     * `ok` - Finalizada
+         *     * `error` - Fallida
+         * @enum {string}
+         */
+        CrmMailboxRunStatusEnum: "running" | "ok" | "error";
+        CrmMailboxStatus: {
+            configured: boolean;
+            running: boolean;
+            /** Format: date-time */
+            last_run_at: string | null;
+            last_status: (components["schemas"]["CrmMailboxRunStatusEnum"] | components["schemas"]["NullEnum"]) | null;
+            last_error: string;
+            last_trigger: string | null;
+            counters: components["schemas"]["CrmMailboxCounters"];
+            unmatched_count: number;
+        };
+        CrmMailboxSync: {
+            queued: boolean;
+        };
         CrmMe: {
             role: string | null;
             is_manager: boolean;
@@ -16364,6 +16697,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["CrmActivity"][];
         };
+        PaginatedCrmAiReportList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CrmAiReport"][];
+        };
         PaginatedCrmContactList: {
             /** @example 123 */
             count: number;
@@ -16393,6 +16741,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["CrmDocument"][];
+        };
+        PaginatedCrmMailMessageList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CrmMailMessage"][];
         };
         PaginatedCrmNoteList: {
             /** @example 123 */
@@ -26810,6 +27173,142 @@ export interface operations {
             };
         };
     };
+    crm_mailbox_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmMailboxStatus"];
+                };
+            };
+        };
+    };
+    crm_mailbox_messages_list: {
+        parameters: {
+            query?: {
+                account?: number;
+                direction?: string;
+                page?: number;
+                page_size?: number;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCrmMailMessageList"];
+                };
+            };
+        };
+    };
+    crm_mailbox_messages_assign_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CrmMailAssignRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CrmMailAssignRequest"];
+                "multipart/form-data": components["schemas"]["CrmMailAssignRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmMailMessage"];
+                };
+            };
+        };
+    };
+    crm_mailbox_messages_ignore_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmMailMessage"];
+                };
+            };
+        };
+    };
+    crm_mailbox_messages_create_accounts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CrmMailCreateAccountsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CrmMailCreateAccountsRequest"];
+                "multipart/form-data": components["schemas"]["CrmMailCreateAccountsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmMailCreateAccountsResult"];
+                };
+            };
+        };
+    };
+    crm_mailbox_sync_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmMailboxSync"];
+                };
+            };
+        };
+    };
     crm_map_retrieve: {
         parameters: {
             query?: never;
@@ -27354,6 +27853,118 @@ export interface operations {
                         [key: string]: unknown;
                     };
                 };
+            };
+        };
+    };
+    crm_reports_ai_list: {
+        parameters: {
+            query?: {
+                /** @description Un número de página dentro del conjunto de resultados paginado. */
+                page?: number;
+                /** @description Número de resultados a devolver por página. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCrmAiReportList"];
+                };
+            };
+        };
+    };
+    crm_reports_ai_create: {
+        parameters: {
+            query?: {
+                period?: string;
+                since?: string;
+                until?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmAiReportCreated"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmAiReportError"];
+                };
+            };
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmAiReportError"];
+                };
+            };
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmAiReportError"];
+                };
+            };
+        };
+    };
+    crm_reports_ai_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CrmAiReportDetail"];
+                };
+            };
+        };
+    };
+    crm_reports_ai_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

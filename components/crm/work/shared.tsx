@@ -37,13 +37,15 @@ export function Pager({
   count,
   onPage,
   labels,
+  pageSize = CRM_PAGE_SIZE,
 }: {
   page: number;
   count: number;
   onPage: (page: number) => void;
   labels: PagerLabels;
+  pageSize?: number;
 }) {
-  const pages = Math.max(1, Math.ceil(count / CRM_PAGE_SIZE));
+  const pages = Math.max(1, Math.ceil(count / pageSize));
   if (pages <= 1) return null;
   return (
     <div className="mt-2 flex items-center justify-end gap-2 text-sm text-text-secondary">

@@ -464,6 +464,9 @@
       },
       "cobros": {
         "title": "Kobrantzak"
+      },
+      "comercialBuzon": {
+        "title": "Postontzia"
       }
     },
     "negocio": {
@@ -1824,7 +1827,12 @@
       "invalido": "Berrikusi datuak: baten bat ez da baliozkoa.",
       "duplicado": "Antzeko zerbait badago jada.",
       "noEncontrado": "Ez da existitzen edo ez da zurea.",
-      "desconocido": "Ezin izan da osatu. Saiatu berriro."
+      "desconocido": "Ezin izan da osatu. Saiatu berriro.",
+      "ocupado": "Orain ezin da: postontzia ez dago konektatuta, irakurketa bat abian dago jada edo mezua tratatuta zegoen.",
+      "demasiadoPronto": "Duela gutxi eskuz irakurketa bat abiarazi da. Itxaron minutu batzuk beste bat eskatu aurretik.",
+      "iaNoDisponible": "IAren txostena ez dago eskuragarri orain. Saiatu berriro geroago.",
+      "limiteDiario": "IAren txostenen eguneko muga gainditu da. Saiatu berriro bihar.",
+      "enCurso": "Txosten bat sortzen ari da dagoeneko. Itxaron amaitu arte."
     },
     "negocioStats": {
       "periodoInvalido": "Aukeratutako aldia ez da baliozkoa.",
@@ -3212,6 +3220,26 @@
           "plataforma.suscripciones"
         ],
         "audience": "Superadmina bakarrik."
+      },
+      "comercialBuzon": {
+        "title": "Postontzia",
+        "summary": "info@popyplan.com helbideko mezuak, laburbilduta eta dagokion erakundearen historialean jarrita.",
+        "details": "Egunean behin merkataritza-postontzia irakurtzen da, eta mezu bakoitza bere erakundearekin lotzen da kontaktuaren, harien edo domeinuaren bidez. Mezuaren laburpena bakarrik gordetzen da, inoiz ez testu osoa. Norena den jakiten ez denak «Esleitu gabe» zerrendan jarraitzen du, merkataritza-zuzendaritzak esleitu, ez ikusi egin edo erakundea sor dezan. Erantzuna eskatzen duen mezu batek zeregin bat sortzen du.",
+        "actions": [
+          "Ikusi azken irakurketaren egoera eta abiarazi beste bat",
+          "Esleitu mezu bat erakunde bati edo egin ez ikusi",
+          "Sortu erakundeak bidalitako mezuetatik"
+        ],
+        "tips": [
+          "Eskuzko bi irakurketaren artean 5 minutu pasatu behar dira.",
+          "Merkatarien taldeak bere erakundeen mezuak bakarrik ikusten ditu."
+        ],
+        "audience": "Merkataritza-talde osoak kontsulta dezake; merkataritza-zuzendaritzak eta administrazioak bakarrik jardun dezakete.",
+        "related": [
+          "plataforma.comercial",
+          "plataforma.comercialEntidades",
+          "plataforma.comercialTareas"
+        ]
       }
     },
     "negocio": {
@@ -5010,7 +5038,8 @@
       "oportunidades": "Aukerak",
       "documentos": "Dokumentuak",
       "informes": "Txostenak",
-      "configuracion": "Konfigurazioa"
+      "configuracion": "Konfigurazioa",
+      "buzon": "Postontzia"
     },
     "shell": {
       "noAccess": "Merkataritza-CRMa merkataritza-zuzendaritzarentzat, komertzialentzat eta plataformaren administraziorako baino ez da.",
@@ -5455,7 +5484,8 @@
         "conversion": "Aurreko fasetik bihurtzea",
         "averageDays": "Fasean emandako batez besteko egunak",
         "days": "{count, plural, one {# egun} other {# egun}}"
-      }
+      },
+      "mailboxNotice": "{count, plural, one {Esleitu gabeko # mezu postontzian} other {Esleitu gabeko # mezu postontzian}}"
     },
     "reports": {
       "error": "Ez dago eskuragarri: ezin izan da txostena kargatu. Saiatu berriro.",
@@ -5513,6 +5543,55 @@
         "caption": "Galdutako aukerak arrazoiaren arabera",
         "reason": "Arrazoia",
         "count": "Aukerak"
+      },
+      "ai": {
+        "heading": "IAren txostena",
+        "note": "Claudek zuzendaritza-txosten bat idazten du pantaila honetako zifrekin, aukeratutako aldirako eta iragazkiekin.",
+        "create": "Sortu IAren txostena",
+        "generating": "Txostena sortzen…",
+        "timeout": "Ohi baino gehiago ari da tardatzen. Lanean jarrai dezakezu: amaitzean txostena «Aurreko txostenak» zerrendan agertuko da.",
+        "failed": "Ezin izan da txostena sortu. Saiatu berriro.",
+        "previous": "Aurreko txostenak",
+        "empty": "Oraindik ez dago IAren txostenik.",
+        "loading": "Txostenak kargatzen…",
+        "listError": "Ezin izan dira aurreko txostenak kargatu.",
+        "caption": "IAren aurreko txostenak",
+        "untitled": "IAren txostena",
+        "period": "{from} – {to}",
+        "open": "Ireki",
+        "delete": "Ezabatu",
+        "openNamed": "Ireki {name}",
+        "deleteNamed": "Ezabatu {name}",
+        "deleteTitle": "Ezabatu txostena",
+        "deleteBody": "«{name}» ezabatuko da. Ezin da desegin.",
+        "deleteConfirm": "Ezabatu txostena",
+        "columns": {
+          "date": "Sortua",
+          "period": "Aldia",
+          "author": "Egilea",
+          "status": "Egoera",
+          "actions": "Ekintzak"
+        },
+        "status": {
+          "pending": "Sortzen",
+          "done": "Prest",
+          "error": "Errorearekin"
+        },
+        "pager": {
+          "previous": "Aurrekoa",
+          "next": "Hurrengoa",
+          "summary": "{page}. orria, {pages} orritatik · {count, plural, one {# txosten} other {# txosten}}"
+        },
+        "viewer": {
+          "loading": "Txostena kargatzen…",
+          "by": "{author}(e)k sortua, {date}",
+          "copy": "Kopiatu",
+          "copied": "Kopiatuta",
+          "copyError": "Ezin izan da kopiatu.",
+          "download": "Deskargatu (.md)",
+          "print": "Inprimatu",
+          "pending": "Txosten hau oraindik sortzen ari da."
+        }
       }
     },
     "map": {
@@ -5770,10 +5849,8 @@
         "category": "Kategoria",
         "account": "Erakundea",
         "opportunity": "Aukera",
-        "version": "Bertsioa",
         "date": "Data",
-        "uploadedBy": "Igotzailea",
-        "direction": "Jasoa edo bidalia"
+        "uploadedBy": "Igotzailea"
       },
       "version": "{n}. bertsioa",
       "received": "Jasoa",
@@ -5813,7 +5890,8 @@
         "note": "Aurreko bertsioak ez dira inoiz ezabatzen; azkenekoa da lehenespenez ikusten eta deskargatzen dena.",
         "meta": "{date} · {by} · {size} KB",
         "download": "Deskargatu {n}. bertsioa"
-      }
+      },
+      "more": "Ekintza gehiago"
     },
     "accounts": {
       "title": "Erakundeak",
@@ -6179,7 +6257,8 @@
           "result": "emaitza",
           "occurred_at": "data",
           "duration_minutes": "iraupena"
-        }
+        },
+        "fromMailbox": "Postontzitik"
       },
       "contacts": {
         "empty": "Erakunde honek ez du oraindik kontakturik.",
@@ -6310,6 +6389,123 @@
         "next": "Hurrengoa",
         "page": "{page}. orria, {pages} orritatik"
       }
+    },
+    "mailbox": {
+      "loading": "Kargatzen…",
+      "loadError": "Ez dago erabilgarri: ezin izan da postontziaren egoera kargatu. Saiatu berriro.",
+      "notConfigured": {
+        "title": "Postontzia ez dago konektatuta",
+        "description": "info@popyplan.com helbideko mezuak ez dira oraindik irakurtzen. Talde teknikoak konektatzen du; prest dagoenean, mezuak hemen agertuko dira, eta laburbilduta erakunde bakoitzaren historialean."
+      },
+      "status": {
+        "heading": "Postontziaren egoera",
+        "never": "Postontzia ez da oraindik irakurri.",
+        "running": "Postontzia irakurtzen ari da orain…",
+        "last": "Azken irakurketa: {date} ({trigger}).",
+        "trigger": {
+          "schedule": "automatikoa",
+          "manual": "eskuz"
+        },
+        "result": {
+          "ok": "Emaitza: zuzena.",
+          "error": "Emaitza: errore batekin. Ordurako irakurritakoa gordetzen da.",
+          "running": "Emaitza: abian."
+        }
+      },
+      "counters": {
+        "heading": "Zer gertatu zen irakurketa horretan",
+        "fetched": "Aztertutako mezuak",
+        "new": "Mezu berriak",
+        "known": "Ezagunak ziren jada",
+        "matched": "Erakunde batekin lotuta",
+        "unmatched": "Esleitu gabe",
+        "bounces": "Errebotak",
+        "auto_replies": "Erantzun automatikoak",
+        "ai_summaries": "AA bidezko laburpenak",
+        "fallback_summaries": "Oinarrizko laburpenak",
+        "tasks": "Sortutako zereginak"
+      },
+      "syncNow": "Irakurri orain",
+      "syncing": "Irakurtzen…",
+      "syncQueued": "Irakurketa abiarazi da. Pantaila hau berez eguneratuko da.",
+      "tabs": {
+        "label": "Mezuen egoera",
+        "unmatched": "Esleitu gabe",
+        "unmatchedCount": "Esleitu gabe ({count})",
+        "matched": "Jarraipenean",
+        "ignored": "Ez ikusi egindakoak"
+      },
+      "direction": {
+        "label": "Erakutsi",
+        "all": "Jasotakoak eta bidalitakoak",
+        "in": "Jasotakoak",
+        "out": "Bidalitakoak"
+      },
+      "list": {
+        "caption": "Postontziko mezuak",
+        "loadError": "Ez dago erabilgarri: ezin izan dira mezuak kargatu. Saiatu berriro.",
+        "empty": {
+          "unmatched": "Ez dago esleitu gabeko mezurik.",
+          "matched": "Oraindik ez dago jarraipeneko mezurik.",
+          "ignored": "Ez dago ez ikusi egindako mezurik."
+        }
+      },
+      "message": {
+        "from": "Nork: {name}",
+        "to": "Nori: {name}",
+        "noSubject": "(gairik gabe)",
+        "noSummary": "Oraindik laburpenik ez.",
+        "needsReply": "Erantzuna eskatzen du",
+        "contact": "Kontaktua: {name}",
+        "select": "Hautatu «{subject}» mezua",
+        "assignFor": "Esleitu erakunde bati: {subject}",
+        "ignoreFor": "Ez ikusi egin: {subject}"
+      },
+      "category": {
+        "reply": "Erantzuna",
+        "auto_reply": "Erantzun automatikoa",
+        "bounce": "Errebotea",
+        "outgoing": "Bidalia",
+        "other": "Bestelakoa"
+      },
+      "actions": {
+        "assign": "Esleitu erakunde bati",
+        "ignore": "Ez ikusi egin",
+        "createAccounts": "Sortu erakundeak bidalitakoetatik ({count})",
+        "selectHint": "Markatu bidalitako mezuak haien erakundeak sortzeko."
+      },
+      "assign": {
+        "title": "Esleitu mezua erakunde bati",
+        "account": "Erakundea",
+        "rememberIn": "Gogoratu igorle hau kontaktu gisa",
+        "rememberOut": "Gogoratu hartzailea kontaktu gisa",
+        "submit": "Esleitu",
+        "pending": "Esleitzen…"
+      },
+      "ignore": {
+        "title": "Egin ez ikusi mezu honi",
+        "description": "«Esleitu gabe» zerrendatik ateratzen da eta bere laburpena ez da gordeko. Panelatik ezin da desegin.",
+        "confirm": "Ez ikusi egin"
+      },
+      "createAccounts": {
+        "title": "Sortu erakundeak bidalitakoetatik",
+        "description": "{count, plural, one {Udal-erakunde bat sortuko da hautatutako mezuaren hartzailearentzat.} other {Udal-erakunde bat sortuko da hautatutako # mezuen hartzaile bakoitzarentzat.}} «Berrikusi izena» etiketa izango dute, eta lehendik daudenak ez dira bikoiztuko.",
+        "confirm": "Sortu erakundeak"
+      },
+      "result": {
+        "created": "{count, plural, one {# erakunde sortu da.} other {# erakunde sortu dira.}}",
+        "processed": "{count, plural, one {# mezu tratatu da.} other {# mezu tratatu dira.}}",
+        "skipped": "{count, plural, one {# mezu saltatu da:} other {# mezu saltatu dira:}}",
+        "skippedItem": "{subject}: {reason}",
+        "dismiss": "Itxi oharra"
+      },
+      "pagination": {
+        "label": "Orrikatzea",
+        "previous": "Aurrekoa",
+        "next": "Hurrengoa",
+        "page": "{page}. orria, guztira {pages}"
+      },
+      "fromMailbox": "Postontzitik"
     }
   },
   "cuenta": {
